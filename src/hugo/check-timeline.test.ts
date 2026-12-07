@@ -273,6 +273,16 @@ describe("checkTimeline", () => {
     ]);
   });
 
+  test("a Trigger Claim added after publish passes on agent: pass with owner empty (#287)", async () => {
+    expect(await check("trigger-agent-pass")).toEqual([]);
+  });
+
+  test("a Trigger Claim with owner empty still needs agent: pass (#287)", async () => {
+    expect(await check("trigger-agent-flag")).toEqual([
+      `timeline/fall: review triggers.32@00:24:33 has agent "flag", not pass`,
+    ]);
+  });
+
   test("fails a non-draft entry whose review omits an entry rule", async () => {
     expect(await check("missing-rule")).toEqual([
       `timeline/fall: review has no rules.split-shown entry`,

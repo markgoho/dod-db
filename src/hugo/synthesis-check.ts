@@ -407,7 +407,8 @@ export type RequiredReviewKeys = Record<
 /**
  * #93 publish gate: every required citation, Trigger Claim, cited source and
  * rule has a review entry, and every entry has `owner: pass`; under a
- * `delegation` block, `agent: pass` and no `owner: fail` instead.
+ * `delegation` block, `agent: pass` and no `owner: fail` instead. Without
+ * one, a Trigger Claim with `owner: ""` needs `agent: pass` (#287).
  */
 export function checkPublishGate(
   at: string,
@@ -440,6 +441,16 @@ export function checkPublishGate(
         }
         if (item.owner === "fail") {
           errors.push(`${at}: review ${section}.${key} has owner "fail"`);
+        }
+        continue;
+      }
+      // #287: a Trigger Claim added after publish (process-next-episode)
+      // passes on the agent's check until the owner rules on it.
+      if (section === "triggers" && item.owner === "") {
+        if (item.agent !== "pass") {
+          errors.push(
+            `${at}: review ${section}.${key} has agent "${item.agent ?? ""}", not pass`,
+          );
         }
         continue;
       }

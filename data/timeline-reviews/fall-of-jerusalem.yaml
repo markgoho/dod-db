@@ -31,6 +31,12 @@ triggers:
       owner: pass,
       note: "states: critical. Substring of the 00:33:23 turn, after “When?”. The show says 586; the entry shows the split “587 or 586” and doesn't choose (#99). E34's “605, 604 BCE” is a reading of Daniel 9, not a tradition's date, so no Tradition Date (#100).",
     }
+  191@00:08:47:
+    {
+      agent: pass,
+      owner: "",
+      note: "states: critical. Substring of the 00:08:47 turn, after “But also. But also the. The.”. Gives 587 for the temple's destruction, inside the entry's “587 or 586”; Ep 126 says 586. Added after publish (#287).",
+    }
 rules:
   critical-scope:
     {
