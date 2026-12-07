@@ -34584,15 +34584,26 @@
         "type": "intro",
         "startTimestamp": "[00:00:00.000]",
         "endTimestamp": "[00:02:26.295]",
-        "confidence": "auto",
+        "confidence": "verified",
         "detectionMethod": "audio"
       },
       {
-        "type": "segment",
+        "type": "freaky-zeke",
         "startTimestamp": "[00:02:26.295]",
+        "endTimestamp": "[00:30:41.500]",
+        "confidence": "verified",
+        "detectionMethod": "audio",
+        "topicLabel": "Ezekiel 4",
+        "summary": "Ezekiel's siege sign acts and dung-baked bread"
+      },
+      {
+        "type": "taking-issue",
+        "startTimestamp": "[00:30:41.500]",
         "endTimestamp": "[00:56:25.640]",
-        "confidence": "auto",
-        "detectionMethod": "audio"
+        "confidence": "verified",
+        "detectionMethod": "manual",
+        "topicLabel": "Firstborn of Creation",
+        "summary": "McClellan argues Colossians 1:15 places Jesus within creation"
       }
     ],
     "speakers": ["Dan McClellan", "Dan Beecher"],

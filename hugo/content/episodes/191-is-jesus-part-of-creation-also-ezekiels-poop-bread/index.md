@@ -32,6 +32,22 @@ books:
   - John
   - Matthew
   - 1 Corinthians
+segments:
+  - Freaky Zeke
+  - Taking Issue
+segmentData:
+  - type: freaky-zeke
+    anchor: freaky-zeke-1
+    label: Freaky Zeke
+    topicLabel: Ezekiel 4
+    summary: "Ezekiel's siege sign acts and dung-baked bread"
+    startSeconds: 146.295
+  - type: taking-issue
+    anchor: taking-issue-1
+    label: Taking Issue
+    topicLabel: Firstborn of Creation
+    summary: McClellan argues Colossians 1:15 places Jesus within creation
+    startSeconds: 1841.5
 draft: false
 ---
 
