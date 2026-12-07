@@ -10302,6 +10302,22 @@ export const tagVocabulary: TagDefinition[] = [
     addedInEpisode: 190,
     episodes: [190],
   },
+  {
+    canonical: "Sign actions",
+    variations: [
+      "sign acts",
+      "sign-acts",
+      "sign-actions",
+      "sign act",
+      "sign action",
+    ],
+    category: "scholarship",
+    description:
+      "Symbolic, performative acts carried out by biblical prophets to dramatize and communicate a divine message to their audience.",
+    status: "proposed",
+    addedInEpisode: 191,
+    episodes: [191],
+  },
 ];
 
 export function getAllSearchableTerms(

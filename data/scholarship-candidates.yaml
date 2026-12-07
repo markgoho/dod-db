@@ -306,6 +306,11 @@ subjects:
       - "Gerhard May, Creatio ex nihilo: The Doctrine of 'Creation out of Nothing' in Early Christian Thought (T&T Clark, 1994): the second-century thesis; named by McClellan (Ep 70 00:27:20); not read."
       - "Scottish Journal of Theology article “Creatio ex nihilo in Palestinian Judaism and Early Christianity” (Cambridge Core): a search summary says it describes a near-consensus that the doctrine originated in a second-century Christian reaction against Gnosticism, and disputes it; paywalled; not read."
       - "Paul Copan, “Is Creatio Ex Nihilo a Post-Biblical Invention?”, Trinity Journal 17 (1996): open PDF at gospelstudies.org.uk; argues against May; class (Scholarly or Tradition) not yet judged; not read."
+    triggers:
+      - episode: 191
+        speaker: "Dan McClellan"
+        timestamp: "00:43:56.900"
+        text: "I took a issue with the argument that the Bible endorses creation ex nihilo, creation out of nothing. Because the New Testament says that God created all things, and so all things must include all things. And therefore, you know, there wouldn't be anything uncreated that was used for creation because God created all things. And, and what I argued is that all things is rhetorically bound."
 
   - slug: gospel-of-john-composition
     subject: "How the Gospel of John was composed"
@@ -815,3 +820,15 @@ statements:
         speaker: "Dan McClellan"
         timestamp: "00:33:50.360"
         text: "But the same, you know, and when it comes to representation, presentations of things like hell, like Dante's Inferno and Divine Comedy and things like this were so phenomenally influential. They became the paint and palette with which people brought these things to life. And they confused the art for what is actually within the received tradition."
+  - page: the-origins-of-the-trinity
+    question: "Does Colossians 1:15 make Jesus part of creation?"
+    triggers:
+      - episode: 191
+        speaker: "Dan McClellan"
+        timestamp: "00:38:59.690"
+        text: "this would be the only occurrence in all Greek literature where the word firstborn is modified by a genitive phrase and the firstborn is not a part of that category."
+      - episode: 191
+        speaker: "Dan McClellan"
+        timestamp: "00:50:25.630"
+        text: "I don't think I've seen that argument from anybody. I rarely ever see any scholar suggest that. That Jesus is a part of creation in Colossians 1:15."
+    notes: "McClellan's own reading against the majority (Ep 191 Taking Issue); he says he rarely sees a scholar argue it and plans a paper. A statement needs 2+ Scholarly sources on the majority reading and any dissent. Logged by process-next-episode, Ep 191."

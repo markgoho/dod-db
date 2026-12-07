@@ -20,6 +20,7 @@ export type SegmentType =
   | "data-after-dark"
   | "eschatological"
   | "ex-eventu"
+  | "freaky-zeke"
   | "getting-angelic"
   | "getting-demonic"
   | "get-topical"
@@ -81,6 +82,7 @@ export const SEGMENT_LABELS: Record<SegmentType, string> = {
   "data-after-dark": "Data After Dark",
   eschatological: "Eschatological",
   "ex-eventu": "Ex Eventu",
+  "freaky-zeke": "Freaky Zeke",
   "getting-angelic": "Getting Angelic",
   "getting-demonic": "Getting Demonic",
   "get-topical": "Get Topical",
@@ -143,6 +145,7 @@ export const SEGMENT_COLORS: Record<SegmentType, string> = {
   "data-after-dark": "#3730a3", // indigo-900 (dark/nighttime theme)
   eschatological: "#5b21b6", // violet-800 (apocalyptic/end times)
   "ex-eventu": "#6366f1", // indigo-500 (scholarly/prophecy)
+  "freaky-zeke": "#a3e635", // lime-400 (weird/strange Ezekiel)
   "getting-angelic": "#fbbf24", // amber-400 (golden/heavenly)
   "getting-demonic": "#b91c1c", // red-700 (dark red)
   "get-topical": "#22c55e", // green-500 (topical focus)
@@ -409,6 +412,7 @@ export const SEGMENT_PATTERNS: Record<
     /segment.*opportunities for growth/i,
   ],
   "ex-eventu": [/ex eventu/i, /welcome to.*ex eventu/i, /segment.*ex eventu/i],
+  "freaky-zeke": [/freaky zeke/i, /dive in.*freaky zeke/i],
   advertisement: [
     /support the (data over dogma )?podcast/i,
     /become a patron/i,
@@ -475,6 +479,8 @@ export const SEGMENT_DESCRIPTIONS: Record<SegmentType, string> = {
     "Discussing end times theology, apocalyptic literature, prophecy about the end of the world, and eschatological beliefs",
   "ex-eventu":
     "Discussing prophecy written after the fact (prophecy after the event)",
+  "freaky-zeke":
+    "Exploring the strangest passages and sign acts in the book of Ezekiel",
   "getting-angelic":
     "Exploring angels, heavenly beings, and divine messengers in scripture",
   "getting-demonic":

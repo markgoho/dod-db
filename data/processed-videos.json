@@ -34509,5 +34509,135 @@
       }
     ],
     "episodeTopic": "Political Demonology"
+  },
+  {
+    "videoId": "176669662",
+    "audioUrl": "https://www.patreon.com/api/rss/u/7jEISTZJGt74MZiCm1DWXkobEEQlIAZ7/e/176669662.mp3?sig=lvVH_9eFBHUjB54CbIeylisFO0-DHPiHpHG5k4gPPWg%3D",
+    "title": "Is Jesus Part of Creation? Also, Ezekiel's Poop Bread",
+    "publishedAt": "2026-11-29T07:00:09.000Z",
+    "processedAt": "2026-12-07T04:32:26.503Z",
+    "transcriptPath": "data/transcripts/2026-11-29-is-jesus-part-of-creation-also-ezekiels-poop-bread.txt",
+    "tags": [
+      {
+        "tag": "Ritual Purity",
+        "mentions": 1
+      },
+      {
+        "tag": "Monotheism",
+        "mentions": 1
+      },
+      {
+        "tag": "Jerusalem",
+        "mentions": 13
+      },
+      {
+        "tag": "Moabites",
+        "mentions": 1
+      },
+      {
+        "tag": "Babylon",
+        "mentions": 1
+      },
+      {
+        "tag": "Judah",
+        "mentions": 4
+      },
+      {
+        "tag": "Adam",
+        "mentions": 1
+      },
+      {
+        "tag": "Hell",
+        "mentions": 1
+      },
+      {
+        "tag": "Creation ex nihilo",
+        "mentions": 1
+      },
+      {
+        "tag": "Elohim",
+        "mentions": 1
+      },
+      {
+        "tag": "Pontius Pilate",
+        "mentions": 1
+      },
+      {
+        "tag": "Elijah",
+        "mentions": 1
+      },
+      {
+        "tag": "David",
+        "mentions": 1
+      },
+      {
+        "tag": "Paul",
+        "mentions": 17
+      },
+      {
+        "tag": "Abel",
+        "mentions": 1
+      }
+    ],
+    "segments": [
+      {
+        "type": "intro",
+        "startTimestamp": "[00:00:00.000]",
+        "endTimestamp": "[00:02:26.295]",
+        "confidence": "auto",
+        "detectionMethod": "audio"
+      },
+      {
+        "type": "segment",
+        "startTimestamp": "[00:02:26.295]",
+        "endTimestamp": "[00:56:25.640]",
+        "confidence": "auto",
+        "detectionMethod": "audio"
+      }
+    ],
+    "speakers": ["Dan McClellan", "Dan Beecher"],
+    "episodeNumber": 191,
+    "scriptures": [
+      {
+        "book": "Ezekiel",
+        "references": ["Ezekiel", "Ezekiel 3", "Ezekiel 4", "Ezekiel 4:9"],
+        "mentions": 6
+      },
+      {
+        "book": "Colossians",
+        "references": ["Colossians 1", "Colossians 1:15"],
+        "mentions": 4
+      },
+      {
+        "book": "Luke",
+        "references": ["Luke 13:2", "Luke 21"],
+        "mentions": 2
+      },
+      {
+        "book": "2 Thessalonians",
+        "references": ["2 Thessalonians"],
+        "mentions": 1
+      },
+      {
+        "book": "Psalms",
+        "references": ["Psalms 89"],
+        "mentions": 1
+      },
+      {
+        "book": "John",
+        "references": ["John"],
+        "mentions": 1
+      },
+      {
+        "book": "Matthew",
+        "references": ["Matthew 17:11"],
+        "mentions": 1
+      },
+      {
+        "book": "1 Corinthians",
+        "references": ["1 Corinthians 15"],
+        "mentions": 1
+      }
+    ]
   }
 ]

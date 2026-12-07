@@ -357,6 +357,18 @@ triggers:
       owner: "",
       note: "Ephesians; keeps “I happen to think … probably”. Second pass 2026-11-23: verified.",
     }
+  191@00:31:30:
+    {
+      agent: pass,
+      owner: "",
+      note: "Pastorals; “a good, strong majority”. Matches the statement's “most scholars agree”.",
+    }
+  191@00:31:50:
+    {
+      agent: pass,
+      owner: "",
+      note: "One turn, three items. hebrews: opening sentences; “most scholars would say we don't even think about that one” (as Paul's), keeps “I think”, consistent with the statement. disputed: names Ephesians, 2 Thessalonians and Colossians, keeps the hedge on how many scholars accept them. ephesians-colossians: “our text today” is Colossians; keeps “probably”, consistent with “Contested”.",
+    }
 rules:
   publish-rule:
     {
