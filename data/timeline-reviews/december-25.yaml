@@ -59,6 +59,18 @@ triggers:
       owner: "",
       note: "states: critical. Substring (first four sentences) of the 00:34:56.680 Dan McClellan turn in data/transcripts/2024-11-25-episode-86-november-25-2024-debunking-jesus.txt (E86). Hedges kept inside the quote (“as best we can tell”, “there's still debate about when this originates”, “seems to”). Trimmed off: the March 25 death and ancient birth/death alignment. Read 00:32:05 to 00:39:25. Its Hippolytus c. 210 differs from the row (221 or 336); shown verbatim, gap unexplained (#99). Second pass: re-matched by script: one line at 00:34:56.680, speaker Dan McClellan, text a substring (the turn opens “Yeah.”, left off the quote; otherwise from the turn's start). Read 00:32:33 to 00:39:25; the 00:35:59 and 00:36:31 turns carry the calculation and Sol Invictus “273 or 274”, no further date for the naming. Pass.",
     }
+  192@00:55:59:
+    {
+      agent: pass,
+      owner: "",
+      note: "states: critical. Added by process-next-episode (Ep 192). Substring (last three sentences) of the 00:55:59.080 Dan McClellan turn in data/transcripts/2026-12-06-the-12-ish-claims-of-mythmas.txt; speaker and text matched by script. Hedges kept (“I think”, “probably”, “it looks like”, “around 210 CE”). Trimmed off: the Sol Invictus temple and solstice calendar drift. Read 00:52:19 to 00:59:27; the next turn (00:57:24) gives the March 25 conception calculation, no hedge on the date dropped. Its Hippolytus c. 210 differs from the row (221 or 336), like the Ep 86 claim; added as any other (a new Episode never changes a date). Pass.",
+    }
+  192@00:58:38:
+    {
+      agent: pass,
+      owner: "",
+      note: "states: critical. Added by process-next-episode (Ep 192). Substring (second sentence) of the 00:58:38.100 Dan McClellan turn in data/transcripts/2026-12-06-the-12-ish-claims-of-mythmas.txt; speaker and text matched by script. Hedges kept (“probably” twice, “squirrely calculations”). Trimmed off: the solstice alignment and Sun God aside that follow. Read 00:55:59 to 00:59:27. Beginning of the third century CE differs from the row (221 or 336); shown verbatim. Pass.",
+    }
 rules:
   critical-scope:
     {

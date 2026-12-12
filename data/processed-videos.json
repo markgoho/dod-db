@@ -34650,5 +34650,202 @@
         "mentions": 1
       }
     ]
+  },
+  {
+    "videoId": "177387766",
+    "audioUrl": "https://www.patreon.com/api/rss/u/7jEISTZJGt74MZiCm1DWXkobEEQlIAZ7/e/177387766.mp3?sig=jNabV32TaVF5Usa0kO-Na3EUKpwkKAKOxs_6VpH-P60%3D",
+    "title": "The 12-ish Claims of Mythmas",
+    "publishedAt": "2026-12-06T07:00:07.000Z",
+    "processedAt": "2026-12-12T22:06:22.489Z",
+    "transcriptPath": "data/transcripts/2026-12-06-the-12-ish-claims-of-mythmas.txt",
+    "tags": [
+      {
+        "tag": "Dead Sea Scrolls",
+        "mentions": 1
+      },
+      {
+        "tag": "Asherah Pole",
+        "mentions": 2
+      },
+      {
+        "tag": "Babylon",
+        "mentions": 3
+      },
+      {
+        "tag": "Septuagint",
+        "mentions": 2
+      },
+      {
+        "tag": "Monotheism",
+        "mentions": 1
+      },
+      {
+        "tag": "Jerusalem",
+        "mentions": 2
+      },
+      {
+        "tag": "Bethlehem",
+        "mentions": 10
+      },
+      {
+        "tag": "Canaanites",
+        "mentions": 1
+      },
+      {
+        "tag": "Christmas",
+        "mentions": 35
+      },
+      {
+        "tag": "Jeremiah",
+        "mentions": 5
+      },
+      {
+        "tag": "Catholicism",
+        "mentions": 1
+      },
+      {
+        "tag": "Nazareth",
+        "mentions": 4
+      },
+      {
+        "tag": "Marriage",
+        "mentions": 1
+      },
+      {
+        "tag": "Abraham",
+        "mentions": 1
+      },
+      {
+        "tag": "Asherah",
+        "mentions": 4
+      },
+      {
+        "tag": "Galilee",
+        "mentions": 1
+      },
+      {
+        "tag": "Atheism",
+        "mentions": 1
+      },
+      {
+        "tag": "Adam",
+        "mentions": 4
+      },
+      {
+        "tag": "Mary Magdalene",
+        "mentions": 9
+      },
+      {
+        "tag": "Eve",
+        "mentions": 1
+      },
+      {
+        "tag": "Gospel of James",
+        "mentions": 6
+      },
+      {
+        "tag": "Sukkot",
+        "mentions": 2
+      },
+      {
+        "tag": "John the Baptist",
+        "mentions": 3
+      },
+      {
+        "tag": "Annunciation",
+        "mentions": 2
+      },
+      {
+        "tag": "Elizabeth",
+        "mentions": 2
+      },
+      {
+        "tag": "Passover",
+        "mentions": 1
+      },
+      {
+        "tag": "Eusebius",
+        "mentions": 1
+      },
+      {
+        "tag": "Matthew",
+        "mentions": 3
+      },
+      {
+        "tag": "Josiah",
+        "mentions": 1
+      },
+      {
+        "tag": "Samuel",
+        "mentions": 1
+      },
+      {
+        "tag": "Isaiah",
+        "mentions": 1
+      },
+      {
+        "tag": "David",
+        "mentions": 17
+      },
+      {
+        "tag": "Luke",
+        "mentions": 2
+      }
+    ],
+    "segments": [
+      {
+        "type": "intro",
+        "startTimestamp": "[00:00:00.000]",
+        "endTimestamp": "[00:02:22.834]",
+        "confidence": "verified",
+        "detectionMethod": "audio"
+      },
+      {
+        "type": "lightning-round",
+        "startTimestamp": "[00:02:22.834]",
+        "endTimestamp": "[00:59:27.070]",
+        "confidence": "verified",
+        "detectionMethod": "audio",
+        "topicLabel": "Christmas Myths",
+        "summary": "Debunking popular Christmas claims from Xmas to December 25"
+      },
+      {
+        "type": "outro",
+        "startTimestamp": "[00:59:27.070]",
+        "endTimestamp": "[01:01:07.005]",
+        "confidence": "verified",
+        "detectionMethod": "manual"
+      }
+    ],
+    "speakers": ["Dan McClellan", "Dan Beecher"],
+    "episodeNumber": 192,
+    "scriptures": [
+      {
+        "book": "Isaiah",
+        "references": [
+          "Isaiah 1",
+          "Isaiah 4",
+          "Isaiah 9",
+          "Isaiah 9:6",
+          "Isaiah 16"
+        ],
+        "mentions": 5
+      },
+      {
+        "book": "Luke",
+        "references": ["Luke", "Luke 3"],
+        "mentions": 5
+      },
+      {
+        "book": "Matthew",
+        "references": ["Matthew", "Matthew 1"],
+        "mentions": 3
+      },
+      {
+        "book": "Jeremiah",
+        "references": ["Jeremiah", "Jeremiah 10"],
+        "mentions": 2
+      }
+    ]
   }
 ]

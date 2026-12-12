@@ -460,6 +460,12 @@ triggers:
       owner: "",
       note: "First pass 2026-11-24: re-matched at timestamp and speaker; read with the turns either side; hedges kept. Second pass 2026-11-24: verified. Re-matched by script at timestamp and speaker (full turn), verbatim; read the turns about two minutes either side; no hedge dropped.",
     }
+  192@00:24:35:
+    {
+      agent: pass,
+      owner: "",
+      note: "Added by process-next-episode (Ep 192), statement gospels. Substring of the 00:24:35.490 Dan McClellan turn in data/transcripts/2026-12-06-the-12-ish-claims-of-mythmas.txt (the turn opens “Yeah.”, left off); speaker and text matched by script. Read 00:19:21 to 00:26:42: the next McClellan turns spell out the Bethlehem/Nazareth difference and call the accounts “entirely irreconcilable”; no hedge dropped. Bears on the statement's Matthew/Luke birth-story example. Pass.",
+    }
 rules:
   publish-rule:
     {

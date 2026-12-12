@@ -35,6 +35,7 @@ export type SegmentType =
   | "know-your-bible"
   | "lay-of-the-land"
   | "left-behind"
+  | "lightning-round"
   | "magical-thinking"
   | "main-content"
   | "mcclellan-911"
@@ -96,6 +97,7 @@ export const SEGMENT_LABELS: Record<SegmentType, string> = {
   "know-your-bible": "Know Your Bible",
   "lay-of-the-land": "Lay of the Land",
   "left-behind": "Left Behind",
+  "lightning-round": "Lightning Round",
   "magical-thinking": "Magical Thinking",
   "main-content": "Main Content",
   "mcclellan-911": "McClellan 911",
@@ -159,6 +161,7 @@ export const SEGMENT_COLORS: Record<SegmentType, string> = {
   "know-your-bible": "#10b981", // emerald-500
   "lay-of-the-land": "#4d7c0f", // lime-700 (terrain/map, historical overview)
   "left-behind": "#7dd3fc", // sky-300 (ethereal/rapture theme)
+  "lightning-round": "#facc15", // yellow-400 (lightning)
   "magical-thinking": "#c026d3", // fuchsia-600 (mystical/supernatural)
   "main-content": "#64748b", // slate
   "mcclellan-911": "#ec4899", // pink
@@ -343,6 +346,11 @@ export const SEGMENT_PATTERNS: Record<
     /dive right into lay of the land/i,
     /that'?s the lay of the land/i,
   ],
+  "lightning-round": [
+    /lightning round/i,
+    /blitzen round/i,
+    /dive in.*lightning round/i,
+  ],
   "left-behind": [
     /left behind/i,
     /welcome to.*left behind/i,
@@ -506,6 +514,8 @@ export const SEGMENT_DESCRIPTIONS: Record<SegmentType, string> = {
     "Broad-strokes overview of historical periods and context to orient listeners in the biblical timeline",
   "left-behind":
     "Discussing rapture theology, end times beliefs, and the Left Behind cultural phenomenon",
+  "lightning-round":
+    "Rapid-fire takes on several popular claims, myths, or traditions in one segment",
   "magical-thinking":
     "Examining magical practices, supernatural beliefs, and ritualistic thinking in biblical and religious contexts",
   "main-content": "Primary discussion topic of the episode",

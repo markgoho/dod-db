@@ -3322,6 +3322,7 @@ export const tagVocabulary: TagDefinition[] = [
       "The day of the year with the fewest hours of sunlight, marking the sun's southernmost point",
     status: "proposed",
     addedInEpisode: 86,
+    episodes: [86, 192],
   },
   {
     canonical: "Mithra",
@@ -6124,6 +6125,7 @@ export const tagVocabulary: TagDefinition[] = [
     description:
       "Lists of ancestors, lines of descent; in the Bible, these are often used to establish lineage and connections between figures or groups.",
     status: "proposed",
+    episodes: [192],
   },
   {
     canonical: "samaritan pentateuch",
@@ -9970,6 +9972,7 @@ export const tagVocabulary: TagDefinition[] = [
       "Representations or manifestations of a deity, which in ancient Israelite religion could include cultic objects, statues, or sacred texts.",
     status: "proposed",
     addedInEpisode: 177,
+    episodes: [177, 192],
   },
   {
     canonical: "Asherah Pole",
@@ -10317,6 +10320,36 @@ export const tagVocabulary: TagDefinition[] = [
     status: "proposed",
     addedInEpisode: 191,
     episodes: [191],
+  },
+  {
+    canonical: "Nomina sacra",
+    variations: ["nomen sacrum"],
+    category: "scholarship",
+    description:
+      "Practice in early Christian Greek manuscripts of abbreviating sacred names and titles—such as God, Lord, Jesus, and Christ—with an overline.",
+    status: "proposed",
+    addedInEpisode: 192,
+    episodes: [192],
+  },
+  {
+    canonical: "Saturnalia",
+    variations: [],
+    category: "religion",
+    description:
+      "Ancient Roman mid-December harvest festival in honor of Saturn marked by feasting, gift-giving, and temporary social role reversals.",
+    status: "proposed",
+    addedInEpisode: 192,
+    episodes: [192],
+  },
+  {
+    canonical: "Sol Invictus",
+    variations: ["Invincible Sun", "Unconquered Sun"],
+    category: "character",
+    description:
+      "Roman sun deity whose official cult and December 25 festival were promoted in the late third century CE.",
+    status: "proposed",
+    addedInEpisode: 192,
+    episodes: [192],
   },
 ];
 

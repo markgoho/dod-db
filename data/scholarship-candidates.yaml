@@ -225,7 +225,6 @@ subjects:
     status: candidate
     core: "Jesus came from Nazareth, not Bethlehem; the virgin birth is a later tradition."
     basis: "Inventory short-page tier: 3 Episodes, 8 claims; mostly Ep 141."
-    notes: "Includes Isaiah 7:14."
     watch:
       [
         virgin birth,
@@ -247,6 +246,20 @@ subjects:
         Jesus's birth,
         Jesus was born,
       ]
+    triggers:
+      - episode: 192
+        speaker: "Dan McClellan"
+        timestamp: "00:24:47.330"
+        text: "With who knows what kind of relationship to any facts that were available to them at the time to say, here's how Jesus was born. We want him to be divine. We want him to be born of a virgin to some degree. And somehow he's got to be both born in Bethlehem and from Nazareth. And they go. And they have completely opposite ways of accounting for that."
+      - episode: 192
+        speaker: "Dan McClellan"
+        timestamp: "00:29:29.770"
+        text: "So I don't think that we can really confidently say much at all about those particular circumstances surrounding Jesus's birth. And again, all of the traditions surrounding Jesus's birth are secondary accretions to the Jesus tradition from decades after his death."
+      - episode: 192
+        speaker: "Dan McClellan"
+        timestamp: "00:18:30.600"
+        text: "And this is what the majority of scholars agree that you can look in the, the Jewish Study Bible, the JPS Tanakh, you can look in a variety of different critical commentaries. The majority of them are going to say, yeah, this is probably two names, each name being a sentence saying something about God. The last thing they're going to say is this is about Jesus and this is labeling Jesus the mighty God."
+    notes: "Includes Isaiah 7:14. Ep 192 adds Isaiah 9:6 (a symbolic throne name for a king born in Isaiah's day, not Jesus; 00:12:47, 00:18:30), the other Christmas prophecy text."
 
   - slug: asherah
     subject: "Asherah and Yahweh's consort"
@@ -266,6 +279,11 @@ subjects:
         sacred pole,
         pillar figurine,
       ]
+    triggers:
+      - episode: 192
+        speaker: "Dan McClellan"
+        timestamp: "00:46:24.610"
+        text: "But obviously based on the way the Hebrew Bible describes Asherah, like what do you do? What did they, what did Josiah do? They cut it down, they burned it. How do you set it up? You plant it. Like it was definitely some kind of stylized tree of some kind."
 
   - slug: deuteronomy-and-josiah
     subject: "Deuteronomy and Josiah's reform"
@@ -476,6 +494,40 @@ subjects:
         timestamp: "00:36:42.209"
         text: "Well, Moffatt also said it in the preface to his New Testament that you had to reject the idea of, uh, plenary verbal inspiration, mechanical inspiration, uh, however you want to phrase the thing."
     notes: '#125 gate-1 read (2026-11-23): every watch-term hit line in the 11 matching Transcripts, plus about two minutes either side of each recorded claim; the Ep 164 claim came from the inerrancy read. Substantive claims are almost all Ep 6 on 2 Timothy 3:16; the rest are passing mentions. The "overwhelming consensus" at 00:51:49 is among believing readers, not scholars. The life-giving reading rests on one scholar (John C. Poirier, The Invention of the Inspired, 2021), so the core may narrow to what theopneustos means in 2 Timothy 3:16. Core is the show''s thesis, not yet sourced.'
+
+  - slug: christmas-origins
+    subject: "The origins of Christmas and its customs"
+    status: candidate
+    core: "Christmas and its customs were not taken over from pagan festivals: December 25 came from a Christian calculation, and the Christmas tree is a late-medieval Christian development."
+    basis: "Ep 192, process-next-episode"
+    notes: "Ep 192 (a lightning round of Christmas claims). The December 25 date itself is the Timeline Entry december-25; this subject is the pagan-borrowing claim (Saturnalia, Sol Invictus, Christmas trees, Jeremiah 10). Sibling of easter-origins."
+    watch:
+      [
+        Christmas tree*,
+        Saturnalia,
+        Sol Invictus,
+        Yule*,
+        "Jeremiah 10",
+        Tannenbaum,
+        Xmas,
+      ]
+    triggers:
+      - episode: 192
+        speaker: "Dan McClellan"
+        timestamp: "00:47:44.590"
+        text: "And, and the, the thing to point out about a lot of these theories, particularly the everything came from paganism theory, is that it starts with folklorists and anthropologists in the 19th century who are primarily aimed at developing a unified heritage for the Germans. It's mainly German scholarship."
+      - episode: 192
+        speaker: "Dan McClellan"
+        timestamp: "00:51:16.820"
+        text: "I don't think that the Maypole theory is the best explanation, but the, the tree of life explanation I think makes the most sense. And so the Christmas tree, as near as we can tell, originates in it is an organic Christian development in the Upper Rhine region in the 1400s and then into the early 1500s."
+      - episode: 192
+        speaker: "Dan McClellan"
+        timestamp: "00:53:22.320"
+        text: "So like that there is scholarship that's like, no, they, they all recognized it was pagan and that's based pretty much entirely on misunderstanding. But Saturnalia doesn't even work because Saturnalia was a harvest festival that originates on the 17th of December."
+      - episode: 192
+        speaker: "Dan McClellan"
+        timestamp: "00:42:44.480"
+        text: "It's not a Christmas tree. It is. It is a divine image."
 
 statements:
   - page: 1-enoch-the-watchers-and-the-nephilim
