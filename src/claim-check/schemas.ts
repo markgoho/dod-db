@@ -192,6 +192,8 @@ export type Claim = z.infer<typeof ClaimSchema>;
 export const ClaimsFileSchema = z.object({
   videoId: z.string(),
   generatedAt: z.string(),
+  /** Where the opening teaser montage ends; set once teaser claims are resolved. */
+  teaserEndMs: z.number().optional(),
   claims: z.array(ClaimSchema),
 });
 export type ClaimsFile = z.infer<typeof ClaimsFileSchema>;

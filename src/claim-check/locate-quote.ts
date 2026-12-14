@@ -148,19 +148,25 @@ export function locateQuote(
   utterances: Utterance[],
   speakers: string[],
   hint: number,
+  options: { after?: number; minScore?: number } = {},
 ): QuoteLocation | undefined {
   const tokens = tokenize(quote);
   if (tokens.length === 0) return undefined;
+  const minScore = options.minScore ?? MIN_SCORE;
+  const after = options.after ?? -1;
 
   const own = utterances
     .map((utterance, index) => ({ utterance, index }))
-    .filter(({ utterance }) => speakers.includes(utterance.speaker))
+    .filter(
+      ({ utterance }) =>
+        speakers.includes(utterance.speaker) && utterance.start > after,
+    )
     .map(({ index }) => index);
 
   const near = own.filter(index => Math.abs(index - hint) <= 2);
   for (const indices of [near, own]) {
     const match = bestMatch(tokens, flatten(utterances, indices));
-    if (match && match.score >= MIN_SCORE) return match;
+    if (match && match.score >= minScore) return match;
   }
   return undefined;
 }

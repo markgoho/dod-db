@@ -31,7 +31,7 @@ export function findChrome(): string {
 export async function screenshot(
   url: string,
   out: string,
-  size: { width: number; height: number; scale: number },
+  size: { width: number; height: number; scale: number; transparent?: boolean },
   attempt = 1,
 ): Promise<void> {
   await rm(out, { force: true });
@@ -43,6 +43,8 @@ export async function screenshot(
       `--user-data-dir=${profile}`,
       "--headless=new",
       "--hide-scrollbars",
+      // A page with a transparent body photographs as a PNG with alpha.
+      ...(size.transparent ? ["--default-background-color=00000000"] : []),
       `--force-device-scale-factor=${size.scale}`,
       `--window-size=${size.width},${size.height}`,
       "--virtual-time-budget=5000",

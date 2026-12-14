@@ -13,7 +13,7 @@
  *                      the first stage without a file.
  *   --recheck          With --from=checks, check every claim again (default:
  *                      only claims without a check).
- *   --render=<modes>   sidebar,supercut (default), or none.
+ *   --render=<modes>   supercut (default), sidebar, both (comma-separated), or none.
  *   --draft            Render pending (unreviewed) claims too, stamped DRAFT.
  *                      Without it, only approved claims are rendered.
  *   --no-download      Don't try to download the video (transcribe from the
@@ -47,6 +47,10 @@ import {
   type RenderMode,
 } from "../claim-check/render-video.js";
 import {
+  analyzeTeaser,
+  resolvePreviews,
+} from "../claim-check/resolve-previews.js";
+import {
   ClaimsFileSchema,
   SpeakersSchema,
   TranscriptSchema,
@@ -79,7 +83,7 @@ function parseArgs(argv: string[]) {
   if (from && !STAGES.includes(from)) {
     throw new Error(`--from must be one of ${STAGES.join(", ")}`);
   }
-  const render = flag("render") ?? "sidebar,supercut";
+  const render = flag("render") ?? "supercut";
   return {
     input,
     from,
@@ -188,6 +192,28 @@ async function main() {
     };
     await writeStage(videoId, "claims", claims);
     console.log(`  ${extracted.length} claims`);
+  }
+
+  // Teaser clips at the start repeat claims made later: keep one of each.
+  // Done once per claims file (teaserEndMs records it).
+  if (claims.teaserEndMs === undefined) {
+    console.log("🎞️  Looking for a teaser...");
+    const teaser = await analyzeTeaser(claims.claims, transcript.utterances);
+    const previews = resolvePreviews(
+      claims.claims,
+      transcript.utterances,
+      speakers.apologistLabels,
+      teaser,
+    );
+    console.log(
+      `  Teaser ends ${previews.teaserEndMs / 1000}s; moved ${previews.moved.join(", ") || "none"}; dropped ${previews.dropped.join(", ") || "none"}`,
+    );
+    claims = {
+      ...claims,
+      teaserEndMs: previews.teaserEndMs,
+      claims: previews.claims,
+    };
+    await writeStage(videoId, "claims", claims);
   }
 
   // 5. Checks.

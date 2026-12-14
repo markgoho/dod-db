@@ -18,9 +18,11 @@ import {
   SIDEBAR_BOX,
   VIDEO_BOX,
   cardPanelHtml,
+  claimTagHtml,
   endCardHtml,
   frameHtml,
   idlePanelHtml,
+  overlayCardHtml,
   titleCardHtml,
 } from "./panels.js";
 import type { Claim, ClaimsFile, Speakers, VideoMetadata } from "./schemas.js";
@@ -92,6 +94,23 @@ export function sidebarFilter(windows: { from: number; to: number }[]): string {
   return lines.join(";\n");
 }
 
+const FULL_FIT = `scale=${FRAME.width}:${FRAME.height}:force_original_aspect_ratio=decrease,pad=${FRAME.width}:${FRAME.height}:(ow-iw)/2:(oh-ih)/2:black,setsar=1,fps=${FPS},setpts=PTS-STARTPTS`;
+
+/**
+ * One supercut segment. Inputs: 0 the clip, 1 the claim tag, 2 the card.
+ * The clip plays full-frame under the tag and quote caption; then its last
+ * frame holds for `hold` seconds, blurred and dimmed, under the card.
+ */
+export function overlayFilter(clipSeconds: number, hold: number): string {
+  const d = clipSeconds.toFixed(2);
+  return [
+    `[0:v]${FULL_FIT},tpad=stop_mode=clone:stop_duration=${hold.toFixed(2)},boxblur=14:enable='gte(t,${d})',eq=brightness=-0.22:enable='gte(t,${d})'[v]`,
+    `[v][1:v]overlay=0:0:shortest=1:enable='lt(t,${d})'[a]`,
+    `[a][2:v]overlay=0:0:shortest=1:enable='gte(t,${d})',format=yuv420p[out]`,
+    `[0:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,apad=pad_dur=${hold.toFixed(2)}[aud]`,
+  ].join(";");
+}
+
 async function run(args: string[]): Promise<void> {
   const proc = Bun.spawn(
     ["ffmpeg", "-y", "-hide_banner", "-v", "error", "-stats", ...args],
@@ -109,11 +128,16 @@ async function photograph(
   dir: string,
   name: string,
   size: { width: number; height: number },
+  transparent = false,
 ): Promise<string> {
   const htmlPath = path.resolve(dir, `${name}.html`);
   const pngPath = path.resolve(dir, `${name}.png`);
   await Bun.write(htmlPath, html);
-  await screenshot(`file://${htmlPath}`, pngPath, { ...size, scale: 1 });
+  await screenshot(`file://${htmlPath}`, pngPath, {
+    ...size,
+    scale: 1,
+    transparent,
+  });
   return pngPath;
 }
 
@@ -152,29 +176,57 @@ export async function renderVideo(options: {
   await mkdir(work, { recursive: true });
 
   console.log(`  Drawing ${claims.length} card(s)...`);
-  const frame = await photograph(
-    frameHtml(metadata, speakers),
-    work,
-    "frame",
-    FRAME,
-  );
-  const idle = await photograph(idlePanelHtml(), work, "idle", SIDEBAR_BOX);
+  const numbering = (i: number) => ({
+    index: i + 1,
+    total: claims.length,
+    draft,
+  });
   const panels: string[] = [];
+  const tags: string[] = [];
+  const cards: string[] = [];
   for (const [i, claim] of claims.entries()) {
-    panels.push(
-      await photograph(
-        cardPanelHtml(claim, { index: i + 1, total: claims.length, draft }),
-        work,
-        `card-${claim.id}`,
-        SIDEBAR_BOX,
-      ),
-    );
+    if (mode === "sidebar") {
+      panels.push(
+        await photograph(
+          cardPanelHtml(claim, numbering(i)),
+          work,
+          `card-${claim.id}`,
+          SIDEBAR_BOX,
+        ),
+      );
+    } else {
+      tags.push(
+        await photograph(
+          claimTagHtml(claim, numbering(i)),
+          work,
+          `tag-${claim.id}`,
+          FRAME,
+          true,
+        ),
+      );
+      cards.push(
+        await photograph(
+          overlayCardHtml(claim, numbering(i)),
+          work,
+          `card-${claim.id}`,
+          FRAME,
+          true,
+        ),
+      );
+    }
   }
 
   const suffix = draft ? "-draft" : "";
   const out = path.resolve(outDir, `${metadata.videoId}-${mode}${suffix}.mp4`);
 
   if (mode === "sidebar") {
+    const frame = await photograph(
+      frameHtml(metadata, speakers),
+      work,
+      "frame",
+      FRAME,
+    );
+    const idle = await photograph(idlePanelHtml(), work, "idle", SIDEBAR_BOX);
     const windows = cardWindows(claims, metadata.durationSeconds);
     const script = path.join(work, "filter.txt");
     await Bun.write(script, sidebarFilter(windows));
@@ -267,20 +319,15 @@ export async function renderVideo(options: {
       "-framerate",
       String(FPS),
       "-i",
-      frame,
+      tags[i]!,
       "-loop",
       "1",
       "-framerate",
       String(FPS),
       "-i",
-      panels[i]!,
+      cards[i]!,
       "-filter_complex",
-      [
-        `[0:v]${VIDEO_FIT},tpad=stop_mode=clone:stop_duration=${hold.toFixed(2)}[vid]`,
-        `[1:v][vid]overlay=${VIDEO_BOX.x}:${VIDEO_BOX.y}:shortest=1[f]`,
-        `[f][2:v]overlay=${SIDEBAR_BOX.x}:${SIDEBAR_BOX.y}:shortest=1,format=yuv420p[out]`,
-        `[0:a]aresample=48000,aformat=channel_layouts=stereo,apad=pad_dur=${hold.toFixed(2)}[aud]`,
-      ].join(";"),
+      overlayFilter(to - from, hold),
       "-map",
       "[out]",
       "-map",
