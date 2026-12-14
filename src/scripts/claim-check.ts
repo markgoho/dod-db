@@ -23,6 +23,7 @@
  *                      YouTube URL with Gemini; no video render).
  */
 
+import path from "node:path";
 import { checkClaims, loadCheckContext } from "../claim-check/check-claims.js";
 import { extractClaims } from "../claim-check/extract-claims.js";
 import {
@@ -313,6 +314,17 @@ async function main() {
     const description = out.replace(/\.mp4$/, ".description.txt");
     await Bun.write(description, descriptionText(metadata, toRender));
     console.log(`  ${out}\n  ${description}`);
+    // Also copy renders somewhere easy to open (e.g. a Windows folder from WSL).
+    const exportDir = process.env.CLAIM_CHECK_EXPORT_DIR;
+    if (exportDir) {
+      for (const file of [out, description]) {
+        await Bun.write(
+          path.join(exportDir, path.basename(file)),
+          Bun.file(file),
+        );
+      }
+      console.log(`  Copied to ${exportDir}`);
+    }
   }
 }
 
