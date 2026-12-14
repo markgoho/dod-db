@@ -8,6 +8,8 @@
     "emulators:start": "firebase emulators:start --only auth,firestore",
     "tools": "bash src/scripts/start-tools.sh",
     "tools:api": "bun run src/scripts/tools-server.ts",
+    "claim-check": "bun run src/scripts/claim-check.ts",
+    "claim-check:view": "bun run src/scripts/claim-check-view.ts",
     "typecheck": "tsc --noEmit --project tsconfig.json",
     "lint": "oxlint src tools experiments hugo",
     "format:prettier": "prettier --write \"hugo/**/*.html\"",

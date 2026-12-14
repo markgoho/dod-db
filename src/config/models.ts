@@ -27,3 +27,9 @@ export const embedderModel = "gemini-embedding-001";
  * Model used for Pass 2 review of marked corrections.
  */
 export const reviewModel = "gemini-4-hydrogen";
+
+/**
+ * Model used by Claim Check: transcribing a YouTube video when no audio can be
+ * downloaded, extracting an apologist's claims, and checking each claim.
+ */
+export const claimCheckModel = "gemini-4-hydrogen";

@@ -46,3 +46,6 @@ public
 
 hugo/public
 hugo/resources
+
+# Claim Check media (video, audio, renders)
+data/claim-checks/.media
