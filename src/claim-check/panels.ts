@@ -23,7 +23,6 @@ const VERDICT_COLOR: Record<string, string> = {
   disputed: "#3b82f6",
   supported: "#22c55e",
 };
-const FALLACY_COLOR = "#a855f7";
 
 function esc(text: string): string {
   return text
@@ -39,15 +38,6 @@ export function clockLabel(ms: number): string {
   const m = Math.floor((t % 3600) / 60);
   const s = String(t % 60).padStart(2, "0");
   return h ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
-}
-
-function hostOf(url: string | undefined): string | undefined {
-  if (!url) return undefined;
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return undefined;
-  }
 }
 
 const BASE_CSS = `
