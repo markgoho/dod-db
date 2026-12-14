@@ -33,3 +33,5 @@ export const reviewModel = "gemini-4-hydrogen";
  * downloaded, extracting an apologist's claims, and checking each claim.
  */
 export const claimCheckModel = "gemini-4-hydrogen";
+/** Nano Banana 3: Claim Check YouTube thumbnails. */
+export const claimCheckThumbnailModel = "gemini-nano-banana-3";
