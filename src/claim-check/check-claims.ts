@@ -76,7 +76,7 @@ export async function checkClaims(
         } else {
           sources.push({
             title: source.title,
-            url: source.url,
+            url: source.url ?? undefined,
             origin: "model",
           });
         }

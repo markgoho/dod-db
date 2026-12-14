@@ -147,10 +147,11 @@ export const CheckSchema = z.object({
   sources: z.array(
     z.object({
       title: z.string(),
-      url: z.string().optional(),
+      // Some models send null for "not set".
+      url: z.string().nullish(),
       scholarshipStatementId: z
         .string()
-        .optional()
+        .nullish()
         .describe("Set when citing one of the provided Scholarship statements"),
     }),
   ),
