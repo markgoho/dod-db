@@ -21,7 +21,9 @@ export function youtubeUrl(videoId: string): string {
 
 async function ytDlp(args: string[]): Promise<{ ok: boolean; out: string }> {
   if (!Bun.which("yt-dlp")) return { ok: false, out: "yt-dlp not installed" };
-  const proc = Bun.spawn(["yt-dlp", "--no-warnings", ...args], {
+  // YouTube needs a JS runtime to unlock all formats; Bun is always present.
+  const runtime = ["--js-runtimes", `bun:${process.execPath}`];
+  const proc = Bun.spawn(["yt-dlp", "--no-warnings", ...runtime, ...args], {
     stdout: "pipe",
     stderr: "pipe",
   });
@@ -108,7 +110,8 @@ export async function downloadVideo(
 
   const result = await ytDlpAnyClient([
     "-f",
-    "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]/b",
+    // The original-language track: dubbed videos carry several audio tracks.
+    "bv*[height<=1080][vcodec^=avc1]+ba[format_note*=original][ext=m4a]/bv*[height<=1080][ext=mp4]+ba[format_note*=original]/bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]/b",
     "--merge-output-format",
     "mp4",
     "-o",

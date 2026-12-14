@@ -1,0 +1,15 @@
+{
+  "speakers": [
+    {
+      "label": "A",
+      "name": "Dr Jeremiah Johnston",
+      "role": "apologist"
+    },
+    {
+      "label": "B",
+      "name": "Stephen",
+      "role": "interviewer"
+    }
+  ],
+  "apologistLabels": ["A"]
+}
