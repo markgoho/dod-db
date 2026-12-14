@@ -101,7 +101,7 @@ export function noteText(claim: Claim): string {
  */
 export function noteOverlayHtml(
   claim: Claim,
-  options: { number: number; draft: boolean },
+  options: { number: number; draft: boolean; top?: boolean },
 ): string {
   const check = claim.check!;
   const verdict =
@@ -125,7 +125,8 @@ export function noteOverlayHtml(
     : `Sources: description #${options.number}`;
   return page(
     `html, body { background: transparent; }
-.note { position: absolute; left: 0; right: 0; bottom: 0; }
+.note { position: absolute; left: 0; right: 0; ${options.top ? "top: 0; display: flex; flex-direction: column-reverse;" : "bottom: 0;"} }
+.note .tab { align-self: flex-start; }
 .tab { display: inline-flex; align-items: center; gap: 22px; background: #0b0d11; color: #fff; padding: 16px 30px; font-size: 32px; font-weight: 800; }
 .tab .brand { letter-spacing: .02em; }
 .tab .v { font-weight: 800; }

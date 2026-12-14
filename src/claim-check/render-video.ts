@@ -78,6 +78,40 @@ export function segmentFilter(
   ].join(";");
 }
 
+/**
+ * Whether the source shows its own lower third (e.g. DOAC's Community Notes,
+ * a white band) at any point in the clip: the bottom strip's mean luma jumps
+ * from under 110 on the set to over 170 on a white band.
+ */
+async function lowerThirdBusy(
+  videoFile: string,
+  from: number,
+  to: number,
+): Promise<boolean> {
+  const proc = Bun.spawn(
+    [
+      "ffmpeg",
+      "-hide_banner",
+      "-ss",
+      from.toFixed(2),
+      "-to",
+      to.toFixed(2),
+      "-i",
+      videoFile,
+      "-an",
+      "-vf",
+      "fps=2,crop=iw:ih*0.1:0:ih*0.86,signalstats,metadata=print:key=lavfi.signalstats.YAVG",
+      "-f",
+      "null",
+      "-",
+    ],
+    { stdout: "ignore", stderr: "pipe" },
+  );
+  const log = await new Response(proc.stderr).text();
+  await proc.exited;
+  return [...log.matchAll(/YAVG=([\d.]+)/g)].some(m => Number(m[1]) > 170);
+}
+
 async function run(args: string[]): Promise<void> {
   const proc = Bun.spawn(
     ["ffmpeg", "-y", "-hide_banner", "-v", "error", ...args],
@@ -183,13 +217,18 @@ export async function renderVideo(options: {
 
   for (const [i, claim] of claims.entries()) {
     console.log(`  Cutting ${claim.id} (${i + 1}/${claims.length})...`);
+    const plan = segmentPlan(claim);
+    const top = await lowerThirdBusy(videoFile, plan.from, plan.to);
+    if (top)
+      console.log(
+        `    ${claim.id}: the video has its own lower third; note goes on top`,
+      );
     const note = await photograph(
-      noteOverlayHtml(claim, { number: i + 1, draft }),
+      noteOverlayHtml(claim, { number: i + 1, draft, top }),
       work,
       `note-${claim.id}`,
       true,
     );
-    const plan = segmentPlan(claim);
     const file = path.join(work, `seg-${String(i + 1).padStart(3, "0")}.mp4`);
     await run([
       "-ss",
