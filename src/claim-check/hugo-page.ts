@@ -108,7 +108,7 @@ export function claimCheckPage(options: {
   const apologist = speakers.apologistLabels
     .map(l => names.get(l) ?? l)
     .join(" and ");
-  const published = publication.claims.map(({ n, id, supercutAt }) => {
+  const published = publication.claims.map(({ n, id, supercutAt }, i) => {
     const claim = byId.get(id);
     if (!claim?.check) throw new Error(`Published claim ${id} has no check`);
     const check = claim.check;
@@ -120,8 +120,11 @@ export function claimCheckPage(options: {
       fallacies: check.fallacies.map(f => f.name),
       note: noteText(claim),
       start: claim.start / 1000,
+      end: claim.end / 1000,
       clock: clock(claim.start / 1000),
       supercutAt,
+      supercutEnd: publication.claims[i + 1]?.supercutAt ?? supercutAt + 20,
+      supercutClock: clock(supercutAt),
       excerpt: excerpt(claim, words, names).map(t => ({
         ...t,
         clock: clock(t.start),

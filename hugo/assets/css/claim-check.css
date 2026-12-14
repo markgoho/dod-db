@@ -1,66 +1,147 @@
-/* Claim Check page: the episode page's player and transcript lines
-   (episode-single.css), with one card per checked claim. */
+/* Claim Check page: the original video as large as the screen allows, the
+   claims panel beside it at the same height, scrolling on its own. */
 
-.claim-check-intro > * + * {
-  margin-block-start: var(--space-s);
+.claim-player-page {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-s);
 }
 
-.claim-check-media-caption {
+.claim-player__header {
+  display: grid;
+  gap: var(--space-3xs);
+}
+
+.claim-player__header > * {
+  margin: 0;
+}
+
+.claim-player__title {
+  font-size: var(--step-3);
+  line-height: var(--line-height-tight);
+}
+
+.claim-player__dek {
+  color: var(--color-text-muted);
+}
+
+.claim-player {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.claim-player__stage {
+  display: grid;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.claim-player__video {
+  aspect-ratio: 16 / 9;
+  background: var(--tan-900);
+  border: var(--border-width-md) solid var(--tan-900);
+  inline-size: 100%;
+  position: relative;
+}
+
+.claim-player__video a,
+.claim-player__video img,
+.claim-player__video iframe {
+  block-size: 100%;
+  display: block;
+  inline-size: 100%;
+}
+
+.claim-player__video img {
+  object-fit: cover;
+}
+
+.claim-player__play-badge {
+  background: var(--color-accent);
+  border: var(--border-width-md) solid var(--tan-900);
+  color: var(--tan-900);
+  font-family: var(--font-family-display);
+  font-size: var(--step-1);
+  font-style: italic;
+  font-weight: var(--font-weight-boldest);
+  inset: 50% auto auto 50%;
+  padding: var(--space-2xs) var(--space-m);
+  position: absolute;
+  text-transform: uppercase;
+  translate: -50% -50%;
+}
+
+.claim-player__caption {
   color: var(--color-text-muted);
   font-size: var(--step--1);
   margin: 0;
 }
 
-.claim-check-claims {
-  display: grid;
-  gap: var(--space-m);
-  min-width: 0;
+.claim-player__panel {
+  background: var(--tan-000);
+  border: var(--border-width-md) solid var(--tan-900);
+  max-block-size: 70dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
-.claim-check-list {
-  display: grid;
-  gap: var(--space-m);
+.claim-player__list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .claim-card {
+  border-block-end: var(--border-width-sm) solid var(--tan-300);
   display: grid;
-  gap: var(--space-s);
-  padding: var(--space-m);
-  scroll-margin-block-start: var(--space-l);
+  gap: var(--space-2xs);
+  padding: var(--space-s);
+  transition: background var(--duration-fast) var(--ease-standard);
 }
 
+.claim-card.is-active,
 .claim-card:target {
-  outline: var(--border-width-md) solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent-muted) 35%, var(--tan-000));
+  box-shadow: inset var(--space-3xs) 0 0 var(--color-accent);
 }
 
-.claim-card__head {
+.claim-card__play {
   align-items: center;
+  color: inherit;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xs);
+  gap: var(--space-2xs);
+  text-decoration: none;
 }
 
 .claim-card__number {
-  color: var(--color-text-main);
   font-family: var(--font-family-display);
   font-size: var(--step-1);
   font-style: italic;
   font-weight: var(--font-weight-boldest);
-  text-decoration: none;
+}
+
+.claim-card__clock {
+  color: var(--color-action);
+  font-size: var(--step--1);
+  font-weight: var(--font-weight-semibold);
+  margin-inline-start: auto;
+}
+
+.claim-card__play:hover .claim-card__clock,
+.claim-card__play:focus-visible .claim-card__clock {
+  text-decoration: underline;
 }
 
 .claim-verdict {
   border: var(--border-width-sm) solid var(--tan-900);
   font-family: var(--font-family-display);
-  font-size: var(--step--1);
+  font-size: var(--step--2);
   font-style: italic;
   font-weight: var(--font-weight-boldest);
   letter-spacing: var(--letter-spacing-heading);
   padding-block: var(--space-3xs);
-  padding-inline: var(--space-xs);
+  padding-inline: var(--space-2xs);
   text-transform: uppercase;
 }
 
@@ -84,17 +165,29 @@
   color: var(--tan-900);
 }
 
-.claim-card__excerpt {
-  border-inline-start: var(--border-width-sm) solid var(--tan-400);
-  padding-inline-start: var(--space-s);
-}
-
 .claim-card__note {
-  font-size: var(--step-1);
+  font-size: var(--step-0);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
   margin: 0;
-  max-inline-size: var(--content-max-width-measure);
+}
+
+.claim-card__said {
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
+}
+
+.claim-card__said summary {
+  cursor: pointer;
+  font-weight: var(--font-weight-semibold);
+}
+
+.claim-card__said p {
+  margin-block: var(--space-3xs) 0;
+}
+
+.claim-card__speaker {
+  font-weight: var(--font-weight-semibold);
 }
 
 .claim-card__sources {
@@ -102,7 +195,7 @@
   font-size: var(--step--1);
   gap: var(--space-3xs);
   margin: 0;
-  padding-inline-start: var(--space-m);
+  padding-inline-start: var(--space-s);
 }
 
 .claim-card__ours {
@@ -110,5 +203,25 @@
 }
 
 .claim-card__ours::before {
-  content: "· ";
+  content: " · ";
+}
+
+/* Side by side: the video as large as fits both beside a reading-width
+   panel and below the page title, and the panel exactly as tall as it. */
+@media (width > 60rem) {
+  .claim-player {
+    --panel-min: clamp(20rem, 27vw, 30rem);
+    --video-width: min(
+      100cqi - var(--panel-min) - var(--space-s),
+      (100dvh - 16rem) * 16 / 9
+    );
+
+    align-items: start;
+    grid-template-columns: var(--video-width) minmax(var(--panel-min), 1fr);
+  }
+
+  .claim-player__panel {
+    block-size: calc(var(--video-width) * 9 / 16);
+    max-block-size: none;
+  }
 }

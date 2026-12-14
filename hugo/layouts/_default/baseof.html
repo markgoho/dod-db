@@ -37,7 +37,7 @@
       </header>
 
       <main
-        class="main site-main {{ if and (eq .Section "episodes") .IsPage }}
+        class="main site-main {{ if and (in (slice "episodes" "claim-checks") .Section) .IsPage }}
           container--wide
         {{ else }}
           container

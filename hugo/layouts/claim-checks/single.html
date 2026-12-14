@@ -1,162 +1,120 @@
 {{ define "head-styles" }}
-  {{ $inlineCSS := slice (resources.Get "css/_prev-next-nav.css") (resources.Get "css/episode-single.css") (resources.Get "css/claim-check.css") | resources.Concat "css/claim-check-page.css" | resources.Minify }}
+  {{ $inlineCSS := resources.Get "css/claim-check.css" | resources.Minify }}
   <style>{{ $inlineCSS.Content | safeCSS }}</style>
 {{ end }}
 
 {{ define "main" }}
   {{ $p := .Params }}
-  {{/* The notes and their sources are indexed; the speaker's words are not:
-    the excerpts are someone else's show, quoted for comment.
+  {{ $supercut := printf "https://www.youtube.com/watch?v=%s" $p.supercutYouTubeId }}
+  {{/* Our Claim Check video fills the screen; the claims sit beside it and
+    follow it, each linking to its moment in the original. The notes and sources are indexed; the speaker's words are
+    not: they are someone else's show, quoted for comment.
   */}}
   <article
-    class="episode-page claim-check-page"
+    class="claim-player-page"
     data-pagefind-body
     data-pagefind-filter="type:Claim Check"
     data-pagefind-meta="title[data-search-title]"
     data-search-title="Claim Check · {{ .Title }}">
-    <header class="page-hero page-hero--profile">
-      {{ partial "prev-next-nav" (dict
-        "ariaLabel" "Claim Check navigation"
-        "prev" .PrevInSection
-        "next" .NextInSection
-        "allHref" "/claim-checks/"
-        "allLabel" "All Claim Checks"
-        )
-      }}
-      <div class="page-hero__eyebrow panel panel--accent">
-        <span class="type-eyebrow"
-          >Claim Check • {{ .Date.Format "Jan 2, 2006" }}</span
-        >
-      </div>
-      <h1 class="page-hero__title">{{ .Title }}</h1>
-      <p class="episode-hero__guest">
-        {{ len $p.claims }} claims from
-        <a href="{{ $p.originalUrl }}" rel="noopener">{{ $p.originalTitle }}</a
-        >, checked against published scholarship.
+    <header class="claim-player__header">
+      <p class="type-eyebrow">
+        <a href="/claim-checks/">Claim Check</a> ·
+        {{ .Date.Format "Jan 2, 2006" }}
       </p>
-      <div
-        class="page-hero__description claim-check-intro panel panel--muted"
-        data-pagefind-ignore>
-        <p>
-          Each numbered note is the one shown on screen in our
-          <a
-            href="https://www.youtube.com/watch?v={{ $p.supercutYouTubeId }}"
-            rel="noopener"
-            >Claim Check video</a
-          >, with the speaker’s words around it and its sources. Click a line to
-          play it in the original interview.
-        </p>
-        <p>
-          <strong>The site’s own work, AI-assisted, not the show’s.</strong>
-          Two AI models from different labs flagged each claim independently,
-          and every note rests on a credible source.
-          <a href="/about/#claim-checks">How Claim Checks are made</a>. Spotted
-          a mistake? Say so in the
-          <a
-            href="https://www.youtube.com/watch?v={{ $p.supercutYouTubeId }}"
-            rel="noopener"
-            >video’s comments</a
-          >, with a source.
-        </p>
-      </div>
+      <h1 class="claim-player__title">{{ .Title }}</h1>
+      <p class="claim-player__dek">
+        {{ len $p.claims }} claims, checked against published scholarship.
+        <a href="{{ $p.originalUrl }}" rel="noopener">The original interview</a>
+        ·
+        <a href="/about/#claim-checks">How Claim Checks are made</a>
+      </p>
     </header>
 
-    <div class="episode-layout">
-      <section class="episode-primary">
-        <div class="episode-primary__media-column">
-          <section class="episode-media panel">
-            <div class="episode-media__body">
-              <div
-                class="episode-media__video video-player"
-                data-video-id="{{ $p.videoId }}">
-                <a href="{{ $p.originalUrl }}" target="_blank" rel="noopener">
-                  <img
-                    src="https://img.youtube.com/vi/{{ $p.videoId }}/maxresdefault.jpg"
-                    alt="Play the original interview: {{ $p.originalTitle }}"
-                    loading="lazy"
-                    onerror="this.src='https://img.youtube.com/vi/{{ $p.videoId }}/hqdefault.jpg'" />
-                </a>
-              </div>
-            </div>
-          </section>
-          <p class="claim-check-media-caption">
-            The original interview, on {{ $p.show }}’s channel.
-          </p>
+    <div class="claim-player">
+      <div class="claim-player__stage">
+        <div
+          class="claim-player__video"
+          data-video-id="{{ $p.supercutYouTubeId }}">
+          <a href="{{ $supercut }}" rel="noopener">
+            <img
+              src="{{ printf "/assets/claim-checks/%s.jpg" .File.ContentBaseName | relURL }}"
+              alt="Play the Claim Check video" />
+            <span class="claim-player__play-badge" aria-hidden="true"
+              >▶ Play</span
+            >
+          </a>
         </div>
+        <p class="claim-player__caption" data-pagefind-ignore>
+          Clips from
+          <a href="{{ $p.originalUrl }}" rel="noopener"
+            >{{ $p.originalTitle }}</a
+          >
+          ({{ $p.show }}), with our notes. The site’s own work, AI-assisted, not
+          the show’s. Spotted a mistake? Say so in the
+          <a href="{{ $supercut }}" rel="noopener">video’s comments</a>, with a
+          source.
+        </p>
+      </div>
 
-        <section class="claim-check-claims" aria-label="Checked claims">
-          <div class="transcript-header">
-            <h2 class="type-section-title transcript-header-title">
-              The Claims
-            </h2>
-            <label class="auto-scroll-toggle">
-              <input type="checkbox" id="auto-scroll-checkbox" checked />
-              <span class="toggle-switch"></span>
-              <span class="toggle-label">Auto-scroll</span>
-            </label>
-          </div>
-          <ol class="claim-check-list">
-            {{ range $p.claims }}
-              <li
-                class="claim-card panel"
-                id="claim-{{ .n }}"
-                data-pagefind-meta="claim:#{{ .n }}">
-                <div class="claim-card__head">
-                  <a class="claim-card__number" href="#claim-{{ .n }}"
-                    >#{{ .n }}</a
+      <aside class="claim-player__panel" aria-label="Checked claims">
+        <ol class="claim-player__list">
+          {{ range $p.claims }}
+            <li
+              class="claim-card"
+              id="claim-{{ .n }}"
+              data-start="{{ .supercutAt }}"
+              data-end="{{ .supercutEnd }}">
+              <a class="claim-card__play" href="#claim-{{ .n }}">
+                <span class="claim-card__number">#{{ .n }}</span>
+                <span class="claim-verdict claim-verdict--{{ .verdictKey }}"
+                  >{{ .verdict }}</span
+                >
+                {{ range .fallacies }}
+                  <span class="claim-verdict claim-verdict--fallacy"
+                    >{{ . }}</span
                   >
-                  <span class="claim-verdict claim-verdict--{{ .verdictKey }}"
-                    >{{ .verdict }}</span
+                {{ end }}
+                <span class="claim-card__clock">▶ {{ .supercutClock }}</span>
+              </a>
+              <p class="claim-card__note">{{ .note }}</p>
+              <details class="claim-card__said" data-pagefind-ignore>
+                <summary>What was said</summary>
+                <p>
+                  <a
+                    href="{{ $p.originalUrl }}&t={{ int .start }}s"
+                    rel="noopener"
+                    >At {{ .clock }} in the original</a
                   >
-                  {{ range .fallacies }}
-                    <span class="claim-verdict claim-verdict--fallacy"
-                      >{{ . }}</span
-                    >
-                  {{ end }}
-                </div>
-                <div class="claim-card__excerpt" data-pagefind-ignore>
-                  {{ range .excerpt }}
-                    {{ $id := replace (printf "t-%.3f" .start) "." "-" }}
-                    <article
-                      class="transcript-line"
-                      id="{{ $id }}"
-                      data-start="{{ .start }}"
-                      data-speaker="{{ .speaker | urlize }}">
-                      <span class="speaker-name">{{ .speaker }}</span>
-                      <span class="timestamp" data-seconds="{{ .start }}"
-                        >{{ .clock }}</span
-                      >
-                      <p class="transcript-text">{{ .text }}</p>
-                    </article>
-                  {{ end }}
-                </div>
-                <p class="claim-card__note">{{ .note }}</p>
-                <ul class="claim-card__sources">
-                  {{ range .sources }}
-                    <li>
-                      <a href="{{ .url }}" rel="noopener">{{ .title }}</a
-                      >{{ if .scholarship }}
-                        <span class="claim-card__ours"
-                          >our Scholarship Page</span
-                        >
-                      {{ end }}
-                    </li>
-                  {{ end }}
-                </ul>
-              </li>
-            {{ end }}
-          </ol>
-        </section>
-      </section>
+                </p>
+                {{ range .excerpt }}
+                  <p>
+                    <span class="claim-card__speaker">{{ .speaker }}:</span>
+                    {{ .text }}
+                  </p>
+                {{ end }}
+              </details>
+              <ul class="claim-card__sources">
+                {{ range .sources }}
+                  <li>
+                    <a href="{{ .url }}" rel="noopener">{{ .title }}</a>
+                    {{- if .scholarship }}
+                      <span class="claim-card__ours">our Scholarship Page</span>
+                    {{- end }}
+                  </li>
+                {{ end }}
+              </ul>
+            </li>
+          {{ end }}
+        </ol>
+      </aside>
     </div>
   </article>
 {{ end }}
 
 {{ define "footer-scripts" }}
-  {{ $videoOpts := dict "targetPath" "video-player.js" }}
-  {{ $videoBuilt := resources.Get "ts/video-player.ts" | js.Build $videoOpts }}
+  {{ $built := resources.Get "ts/claim-check-player.ts" | js.Build (dict "targetPath" "claim-check-player.js") }}
   {{ if hugo.IsProduction }}
-    {{ $videoBuilt = $videoBuilt | resources.Minify | resources.Fingerprint }}
+    {{ $built = $built | resources.Minify | resources.Fingerprint }}
   {{ end }}
-  <script src="{{ $videoBuilt.RelPermalink }}"></script>
+  <script src="{{ $built.RelPermalink }}"></script>
 {{ end }}

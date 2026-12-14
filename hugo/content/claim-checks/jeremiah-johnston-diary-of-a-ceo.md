@@ -16,8 +16,11 @@ claims:
     fallacies: []
     note: "Tacitus, Josephus and the Talmud attest a crucified preacher and a movement, not the birth, miracles, burial or resurrection; 65 facts rely on Gospel reading."
     start: 177.21
+    end: 190.89
     clock: 2:57
     supercutAt: 0
+    supercutEnd: 21
+    supercutClock: 0:00
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 174.49
@@ -37,8 +40,11 @@ claims:
     fallacies: []
     note: "Peter Stoner's Science Speaks gives 1 in 10^45 for sixteen prophecies from several books, not twenty-two from Isaiah; numbers were subjective class estimates."
     start: 823.18
+    end: 835.02
     clock: 13:43
     supercutAt: 21
+    supercutEnd: 36
+    supercutClock: 0:21
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 822.299
@@ -54,8 +60,11 @@ claims:
     fallacies: []
     note: "The Great Isaiah Scroll (c. 125 BCE) has over 2,600 variants against the Masoretic Text, including missing or added verses and corrections—not only spelling."
     start: 1278
+    end: 1296.56
     clock: 21:18
     supercutAt: 36
+    supercutEnd: 57
+    supercutClock: 0:36
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 1277.16
@@ -77,8 +86,11 @@ claims:
     fallacies: []
     note: "Cambridge's Simon Gathercole argues for earlier dates, but mainstream critical scholarship still dates the Gospels to roughly 65–100 AD; this is a minority view."
     start: 1599.67
+    end: 1614.73
     clock: 26:39
     supercutAt: 57
+    supercutEnd: 75
+    supercutClock: 0:57
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 1593.31
@@ -96,8 +108,11 @@ claims:
     fallacies: []
     note: "Bodily resurrection wasn't a mainstream Greco-Roman hope—Platonism taught immortality of the soul—but pagan accounts appear in texts as Asclepius and Alcestis."
     start: 1714.75
+    end: 1718.99
     clock: 28:34
     supercutAt: 75
+    supercutEnd: 85
+    supercutClock: 1:15
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 1713.03
@@ -119,8 +134,11 @@ claims:
     fallacies: []
     note: "In Luke 1:2 the Greek autoptai ('eyewitnesses') are the tradition's handlers; in 1:3 Luke distinguishes himself from them, claiming only careful investigation."
     start: 1834.57
+    end: 1845.59
     clock: 30:34
     supercutAt: 85
+    supercutEnd: 99
+    supercutClock: 1:25
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 1832.33
@@ -138,8 +156,11 @@ claims:
     fallacies: []
     note: "Tacitus and Josephus corroborate core facts, not the virgin birth, miracles or resurrection; many of the 45 sources are later or depend on Christian reports."
     start: 2013.03
+    end: 2022.15
     clock: 33:33
     supercutAt: 99
+    supercutEnd: 111
+    supercutClock: 1:39
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 2007.59
@@ -157,8 +178,11 @@ claims:
     fallacies: []
     note: "Critical scholarship says most 'messianic prophecies' were not predictions in context; no pre-Christian Jewish view expected a suffering, dying Messiah."
     start: 2195.81
+    end: 2205.51
     clock: 36:35
     supercutAt: 111
+    supercutEnd: 124
+    supercutClock: 1:51
     excerpt:
       - speaker: Stephen
         start: 2182.85
@@ -184,8 +208,11 @@ claims:
     fallacies: []
     note: "Hosea 6:2–3 in context is Israel's hope of national restoration, not a prediction that the dead rise when Messiah comes; Mark 8:31 has no quotation formula."
     start: 2266.37
+    end: 2278.45
     clock: 37:46
     supercutAt: 124
+    supercutEnd: 138
+    supercutClock: 2:04
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 2259.59
@@ -201,8 +228,11 @@ claims:
     fallacies: []
     note: Isaiah 53 is not banned in Judaism; it is simply absent from the synagogue haftarah cycle. Critical scholars do not read it as a prediction of Jesus.
     start: 2498.17
+    end: 2507.769
     clock: 41:38
     supercutAt: 138
+    supercutEnd: 151
+    supercutClock: 2:18
     excerpt:
       - speaker: Stephen
         start: 2492.17
@@ -224,8 +254,11 @@ claims:
     fallacies: []
     note: "Peer-reviewed Islamic studies finds no basis for Muslims sealing the gate to thwart the Messiah; the gate was sealed in 1541, not for that reason."
     start: 2650.44
+    end: 2663.48
     clock: 44:10
     supercutAt: 151
+    supercutEnd: 167
+    supercutClock: 2:31
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 2646.32
@@ -243,8 +276,11 @@ claims:
     fallacies: []
     note: "The Screwtape Letters ran in The Guardian as 31 weekly instalments (May–Nov 1941), not 39; Lewis held a secure Oxford fellowship from 1925."
     start: 2877.44
+    end: 2889.04
     clock: 47:57
     supercutAt: 167
+    supercutEnd: 181
+    supercutClock: 2:47
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 2875.12
@@ -262,8 +298,11 @@ claims:
     fallacies: []
     note: "Christianity's influence on women and children is a real historical topic, but historians do not treat it as evidence the Annunciation occurred."
     start: 3180.9
+    end: 3189.38
     clock: 53:00
     supercutAt: 181
+    supercutEnd: 192
+    supercutClock: 3:01
     excerpt:
       - speaker: Stephen
         start: 3177.7
@@ -285,8 +324,11 @@ claims:
     fallacies: []
     note: "Mainstream estimates put slaves at 10–20% of the empire (20–30% in Italy), and ancient sources say Caesar enslaved about 1 million Gauls, not 7 million."
     start: 3215.96
+    end: 3230.12
     clock: 53:35
     supercutAt: 192
+    supercutEnd: 209
+    supercutClock: 3:12
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 3214.6
@@ -308,8 +350,11 @@ claims:
     fallacies: []
     note: "Early Christianity did improve women's status, but it is not alone: Bahá'í, Sikh, and some Buddhist and Hindu traditions teach gender equality too."
     start: 3334.45
+    end: 3341.41
     clock: 55:34
     supercutAt: 209
+    supercutEnd: 220
+    supercutClock: 3:29
     excerpt:
       - speaker: Stephen
         start: 3331.65
@@ -339,8 +384,11 @@ claims:
     fallacies: []
     note: "Acts 16 shows Lydia hosting the Philippian church and scholarship calls her a patron, but it never says she financed Paul's mission into Asia."
     start: 3460.02
+    end: 3466.5
     clock: 57:40
     supercutAt: 220
+    supercutEnd: 231
+    supercutClock: 3:40
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 3457.7
@@ -362,8 +410,11 @@ claims:
     fallacies: []
     note: "Stark estimated about two-thirds of Christians were women in the second century; his 50-year model gave 62–64% female, not two-thirds by AD 80."
     start: 3579.3
+    end: 3588.62
     clock: 59:39
     supercutAt: 231
+    supercutEnd: 243
+    supercutClock: 3:51
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 3573.5
@@ -385,8 +436,11 @@ claims:
     fallacies: []
     note: "Acts 18 names Aquila, Priscilla, Crispus and Sosthenes as Jews in Corinth, and Paul taught in its synagogue 18 months; Philo attests a Jewish community there."
     start: 3701.52
+    end: 3703.02
     clock: 1:01:41
     supercutAt: 243
+    supercutEnd: 254
+    supercutClock: 4:03
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 3695.04
@@ -408,8 +462,11 @@ claims:
     fallacies: []
     note: "The three blessings are real, but the earliest source is the Tosefta (c. 200 CE), attributed to Judah bar Ilai; they entered daily liturgy centuries later."
     start: 3892.64
+    end: 3906.89
     clock: 1:04:52
     supercutAt: 254
+    supercutEnd: 272
+    supercutClock: 4:14
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 3887.44
@@ -431,8 +488,11 @@ claims:
     fallacies: []
     note: "Thomas Schmidt shows Hippolytus derived Dec 25 from a March 25 conception, not the historical birth date; scholars agree the actual date is unknown."
     start: 4077.59
+    end: 4086.47
     clock: 1:07:57
     supercutAt: 272
+    supercutEnd: 283
+    supercutClock: 4:32
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 4075.55
@@ -454,8 +514,11 @@ claims:
     fallacies: []
     note: "εὐαγγέλιον means 'good news' and long predates Rome; Roman inscriptions used it, but the word did not originate as an imperial term."
     start: 4131.379
+    end: 4140.099
     clock: 1:08:51
     supercutAt: 283
+    supercutEnd: 295
+    supercutClock: 4:43
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 4126.019
@@ -475,8 +538,11 @@ claims:
     fallacies: []
     note: "Scholars confirm many places and officials in Acts, but most of its narrative—including nearly everything Paul says and does—has Acts as its only witness."
     start: 4199.5
+    end: 4209.57
     clock: 1:09:59
     supercutAt: 295
+    supercutEnd: 308
+    supercutClock: 4:55
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 4196.9
@@ -492,8 +558,11 @@ claims:
     fallacies: []
     note: "Johnston's book did reach #1 on a NYT list, but 'Killing Jesus' and 'Zealot' both hit #1 on the NYT Hardcover Nonfiction list in 2013."
     start: 5270.76
+    end: 5281
     clock: 1:27:50
     supercutAt: 308
+    supercutEnd: 321
+    supercutClock: 5:08
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 5267.24
@@ -511,8 +580,11 @@ claims:
     fallacies: []
     note: "Classicists read the inscription as 'Chrestos' (good/kind), not 'Christos'—likely a person, deity or ointment, not Jesus; the cup's date is also uncertain."
     start: 5483.96
+    end: 5493.56
     clock: 1:31:23
     supercutAt: 321
+    supercutEnd: 333
+    supercutClock: 5:21
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 5480.76
@@ -528,8 +600,11 @@ claims:
     fallacies: []
     note: "The 25% figure comes from the Antonine Plague (165–180 CE), which killed up to a quarter of the empire over years, not a daily sickness rate."
     start: 5511.58
+    end: 5519.22
     clock: 1:31:51
     supercutAt: 333
+    supercutEnd: 344
+    supercutClock: 5:33
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 5509.86
@@ -551,8 +626,11 @@ claims:
     fallacies: []
     note: "Nearly all historians accept Jesus was crucified, but Caesar's 44 BCE assassination and Pompeii's 79 CE destruction rest on stronger, direct evidence."
     start: 6013.69
+    end: 6022.89
     clock: 1:40:13
     supercutAt: 344
+    supercutEnd: 356
+    supercutClock: 5:44
     excerpt:
       - speaker: Stephen
         start: 6012.57
@@ -573,8 +651,11 @@ claims:
     fallacies: []
     note: "Experts agree the nails are Roman-period iron, but their provenance is unknown: they were never catalogued in a proper excavation. Their use in a crucifixion is contested."
     start: 6272.21
+    end: 6277.09
     clock: 1:44:32
     supercutAt: 356
+    supercutEnd: 367
+    supercutClock: 5:56
     excerpt:
       - speaker: Stephen
         start: 6270.25
@@ -600,8 +681,11 @@ claims:
     fallacies: []
     note: "A 1990 NIST article called the Shroud the most studied artifact; many fields have examined it. Volume of study does not mean scholars agree it is Jesus's cloth."
     start: 6644.08
+    end: 6655.92
     clock: 1:50:44
     supercutAt: 367
+    supercutEnd: 382
+    supercutClock: 6:07
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 6641.6
@@ -626,8 +710,11 @@ claims:
     fallacies: []
     note: "1978 STURP, including Los Alamos and Sandia scientists, found no pigment, dye or brushstrokes. Its report says the image's mechanism is 'still not known.'"
     start: 6677.25
+    end: 6693.25
     clock: 1:51:17
     supercutAt: 382
+    supercutEnd: 400
+    supercutClock: 6:22
     excerpt:
       - speaker: Stephen
         start: 6675.97
@@ -652,8 +739,11 @@ claims:
       - Circular reasoning
     note: "Crown of thorns appears only in the Gospels, so it cannot confirm the Shroud man is Jesus. No Roman source attests it; the 50 punctures come from the Shroud."
     start: 6882.37
+    end: 6900.81
     clock: 1:54:42
     supercutAt: 400
+    supercutEnd: 422
+    supercutClock: 6:40
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 6873.56
@@ -669,8 +759,11 @@ claims:
     fallacies: []
     note: "No agreed explanation of the image's formation exists; no reproduction is universally accepted. Peer-reviewed replication attempts exist but are contested."
     start: 7299.89
+    end: 7303.97
     clock: 2:01:39
     supercutAt: 422
+    supercutEnd: 432
+    supercutClock: 7:02
     excerpt:
       - speaker: Stephen
         start: 7284.45
@@ -699,8 +792,11 @@ claims:
     fallacies: []
     note: "2019 Archaeometry study said radiocarbon data 'strongly suggests' heterogeneity; the procedure should be reconsidered, not that the piece was non-homogeneous."
     start: 7382.63
+    end: 7400.36
     clock: 2:03:02
     supercutAt: 432
+    supercutEnd: 452
+    supercutClock: 7:12
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 7378.23
@@ -721,8 +817,11 @@ claims:
     fallacies: []
     note: "The 2022 Heritage paper found degradation compatible with a ~2,000-year-old relic only if kept at 20–22.5°C and 55–75% humidity for 13 centuries."
     start: 7505.27
+    end: 7515.59
     clock: 2:05:05
     supercutAt: 452
+    supercutEnd: 465
+    supercutClock: 7:32
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 7501.59
@@ -745,8 +844,11 @@ claims:
     fallacies: []
     note: "No peer-reviewed study reports 34 million watts at the Shroud's formation. Di Lazzaro's laser used tabletop pulses; watts measure power, not energy."
     start: 7547.98
+    end: 7557.15
     clock: 2:05:47
     supercutAt: 465
+    supercutEnd: 477
+    supercutClock: 7:45
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 7542.42
@@ -762,8 +864,11 @@ claims:
     fallacies: []
     note: "Alternative methods like WAXS, vanillin and FTIR/Raman exist, but reviews say they cannot overturn the 1988 radiocarbon result of 1260–1390."
     start: 7716.88
+    end: 7719.76
     clock: 2:08:36
     supercutAt: 477
+    supercutEnd: 488
+    supercutClock: 7:57
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 7712.76
@@ -787,8 +892,11 @@ claims:
     fallacies: []
     note: "The vanillin test is not a recognised dating method and has uncertainty up to 1,700 years. The 1988 radiocarbon result remains 1260–1390."
     start: 7719.92
+    end: 7728.67
     clock: 2:08:39
     supercutAt: 488
+    supercutEnd: 499
+    supercutClock: 8:08
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 7716.88
@@ -805,8 +913,11 @@ claims:
     fallacies: []
     note: "Even sceptic Bart Ehrman credits Christianity with inventing hospitals. But 'no social justice, no Western civilization' without the resurrection is unknowable."
     start: 7781.34
+    end: 7790.22
     clock: 2:09:41
     supercutAt: 499
+    supercutEnd: 519
+    supercutClock: 8:19
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 7777.74
