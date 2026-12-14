@@ -64,6 +64,7 @@ header .meta { color: var(--muted); font-size: 13px; }
 .v-fallacy { border-color: var(--fallacy); } .t-fallacy { background: var(--fallacy); }
 .v-disputed { border-color: var(--disputed); } .t-disputed { background: var(--disputed); }
 .v-supported { border-color: var(--supported); } .t-supported { background: var(--supported); color: #111; }
+.t-contested { background: #be123c; } .t-verified { background: #0f766e; }
 .t-pending { background: #374151; } .t-approved { background: #15803d; } .t-rejected { background: #7f1d1d; }
 main { padding: 16px 24px 64px; max-width: 1200px; }
 .toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
@@ -102,6 +103,7 @@ button.primary { background: #2563eb; border-color: #2563eb; }
       <option value="flagged">Flagged claims</option>
       <option value="all">All claims</option>
       <option value="approved">Approved only</option>
+      <option value="contested">Contested (second check disagreed)</option>
     </select></label>
     <label><input type="checkbox" id="sidebarApproved"> Sidebar: approved only</label>
     <span class="stats" id="stats"></span>
@@ -134,6 +136,8 @@ function tags(c) {
   const v = c.check?.verdict;
   if (v && v !== "not-checkable") out.push('<span class="tag t-' + v + '">' + LABEL[v] + "</span>");
   for (const f of c.check?.fallacies || []) out.push('<span class="tag t-fallacy">' + esc(f.name) + "</span>");
+  if (c.contested) out.push('<span class="tag t-contested">Contested</span>');
+  else if (c.verification) out.push('<span class="tag t-verified">2nd check agrees</span>');
   return out.join("");
 }
 function sourcesHtml(c) {
@@ -182,7 +186,7 @@ function save() {
 }
 function renderList() {
   const filter = $("#filter").value;
-  const items = file.claims.filter((c) => filter === "all" || (filter === "flagged" ? c.flagged : c.review.status === "approved"));
+  const items = file.claims.filter((c) => filter === "all" || (filter === "flagged" ? c.flagged : filter === "contested" ? c.contested : c.review.status === "approved"));
   const flagged = file.claims.filter((c) => c.flagged);
   $("#stats").textContent = file.claims.length + " claims · " + flagged.length + " flagged · " + flagged.filter((c) => c.review.status === "approved").length + " approved · " + flagged.filter((c) => c.review.status === "pending").length + " pending";
   $("#list").innerHTML = items.map((c) => {
@@ -194,7 +198,8 @@ function renderList() {
       "<div>" + '<div class="tags">' + tags(c) + '<span class="tag t-' + c.review.status + '">' + c.review.status + "</span>" + (ch ? '<span class="tag">conf ' + Math.round(ch.confidence * 100) + "%</span>" : "") + "</div>" +
       "<h4>" + esc(headline(c)) + "</h4>" +
       '<p class="claim">“' + esc(c.quote) + "” — " + esc(c.speaker) + "</p>" +
-      (ch ? "<details><summary>" + esc(explanation(c)) + "</summary><p>" + esc(ch.detail) + "</p>" + fallacies + (ch.steelman ? "<p><b>Steelman:</b> " + esc(ch.steelman) + "</p>" : "") + "<p><b>Claim:</b> " + esc(c.claim) + " <span class=note>(" + c.kind + "; supports: " + esc(c.argumentRole) + ")</span></p><ul>" + sources + "</ul></details>" : "<p class=note>Not checked.</p>") +
+      (ch ? "<details><summary>" + esc(explanation(c)) + "</summary><p>" + esc(ch.detail) + "</p>" + fallacies + (ch.steelman ? "<p><b>Steelman:</b> " + esc(ch.steelman) + "</p>" : "") +
+        (c.verification ? "<p><b>Second check (" + esc(c.verification.model || "") + "):</b> " + esc(LABEL[c.verification.verdict] || c.verification.verdict) + (c.verification.fallacies.length ? "; " + c.verification.fallacies.map((f) => esc(f.name)).join(", ") : "") + " — " + esc(c.verification.explanation) + "</p>" : "") + "<p><b>Claim:</b> " + esc(c.claim) + " <span class=note>(" + c.kind + "; supports: " + esc(c.argumentRole) + ")</span></p><ul>" + sources + "</ul></details>" : "<p class=note>Not checked.</p>") +
       '<div class="edit"><input data-field="headline" placeholder="Card headline" value="' + esc(headline(c)) + '"><textarea data-field="explanation" rows="3" placeholder="Card text">' + esc(explanation(c)) + '</textarea><input data-field="note" placeholder="Review note (not shown on screen)" value="' + esc(c.review.note) + '"></div>' +
       "</div>" +
       '<div class="actions"><button data-act="approved">Approve</button><button data-act="rejected">Reject</button><button data-act="pending">Reset</button><button data-act="edit">Edit card text</button></div>' +

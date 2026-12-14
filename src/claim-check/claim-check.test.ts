@@ -3,13 +3,17 @@ import { sampleClaims } from "./__fixtures__/sample.js";
 import { isDuplicate } from "./extract-claims.js";
 import { chunkTurns, clock } from "./format-transcript.js";
 import { extractJson } from "./gemini.js";
-import { isFlagged } from "./is-flagged.js";
+import {
+  firstCheckFlags as isFlagged,
+  flagState,
+  verificationAgrees,
+} from "./is-flagged.js";
 import { locateQuote } from "./locate-quote.js";
 import {
-  cardWindows,
   claimsToRender,
   readingSeconds,
-  sidebarFilter,
+  segmentFilter,
+  segmentPlan,
 } from "./render-video.js";
 import type { Utterance } from "./schemas.js";
 import { findRelevant, loadScholarship } from "./scholarship-context.js";
@@ -146,35 +150,27 @@ describe("render plan", () => {
     ]);
   });
 
-  test("cards hold 12 s but give way to the next card", () => {
-    const claims = claimsToRender(sampleClaims, true);
-    expect(cardWindows(claims, 60)).toEqual([
-      { from: 4, to: 16 },
-      { from: 30, to: 42 },
-    ]);
-    const close = [claims[0]!, { ...claims[1]!, start: 8000 }];
-    expect(cardWindows(close, 60)[0]).toEqual({ from: 4, to: 8 });
+  test("a segment holds its last frame only when the note needs more time", () => {
+    const [a] = sampleClaims.claims;
+    const plan = segmentPlan(a!);
+    expect(plan.from).toBe(2);
+    expect(plan.noteFrom).toBe(2);
+    expect(plan.hold).toBe(0); // 5.8 s clip covers 2 s lead + reading time
+    const short = segmentPlan({ ...a!, end: a!.start + 1000 });
+    expect(short.hold).toBeGreaterThan(0);
+    expect(short.length).toBeCloseTo(short.noteFrom + readingSeconds(a!), 5);
   });
 
-  test("sidebarFilter chains one overlay per card", () => {
-    const filter = sidebarFilter([
-      { from: 4, to: 16 },
-      { from: 30, to: 42 },
-    ]);
-    expect(filter).toContain(
-      "[s0][3:v]overlay=1472:0:enable='between(t,4.00,16.00)'[s1]",
-    );
-    expect(filter).toContain(
-      "[s1][4:v]overlay=1472:0:enable='between(t,30.00,42.00)'[out]",
-    );
-    expect(sidebarFilter([])).toContain("[s0]null[out]");
+  test("segmentFilter shows the note from the quote on", () => {
+    expect(segmentFilter(2, 1.5)).toContain("enable='gte(t,2.00)'");
+    expect(segmentFilter(2, 1.5)).toContain("stop_duration=1.50");
   });
 
-  test("readingSeconds stays between 6 and 14", () => {
+  test("readingSeconds stays between 4.5 and 9", () => {
     for (const claim of sampleClaims.claims) {
       const s = readingSeconds(claim);
-      expect(s).toBeGreaterThanOrEqual(6);
-      expect(s).toBeLessThanOrEqual(14);
+      expect(s).toBeGreaterThanOrEqual(4.5);
+      expect(s).toBeLessThanOrEqual(9);
     }
   });
 });
@@ -187,4 +183,40 @@ test("Scholarship statements load and match", async () => {
     statements,
   );
   expect(hits[0]?.page).toBe("daniel-date");
+});
+
+describe("second check", () => {
+  const [consensus, fallacy] = sampleClaims.claims;
+  test("agreement on any problem verdict keeps the card", () => {
+    const claim = {
+      ...consensus!,
+      verification: { ...consensus!.check!, verdict: "false" as const },
+    };
+    expect(flagState(claim)).toEqual({ flagged: true, contested: undefined });
+  });
+  test("a clean second verdict contests the card", () => {
+    const claim = {
+      ...consensus!,
+      verification: { ...consensus!.check!, verdict: "supported" as const },
+    };
+    expect(flagState(claim)).toEqual({ flagged: false, contested: true });
+  });
+  test("a fallacy card needs any fallacy from the second check", () => {
+    const named = {
+      ...fallacy!,
+      verification: {
+        ...fallacy!.check!,
+        fallacies: [{ name: "Bifurcation", explanation: "x" }],
+      },
+    };
+    const none = {
+      ...fallacy!,
+      verification: { ...fallacy!.check!, fallacies: [] },
+    };
+    expect(verificationAgrees(fallacy!.check!, named.verification)).toBe(true);
+    expect(flagState(none).contested).toBe(true);
+  });
+  test("unverified claims follow the first check", () => {
+    expect(flagState(consensus!)).toEqual({ flagged: true });
+  });
 });

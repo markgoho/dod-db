@@ -136,6 +136,11 @@ export const CheckSchema = z.object({
   explanation: z
     .string()
     .describe("At most 280 characters, for the overlay card body"),
+  note: z
+    .string()
+    .describe(
+      "The on-screen note: one or two plain sentences, at most 160 characters, stating the correction neutrally",
+    ),
   detail: z
     .string()
     .describe("A fuller paragraph for the viewer: the evidence and reasoning"),
@@ -159,6 +164,15 @@ export const CheckSchema = z.object({
 });
 export type Check = z.infer<typeof CheckSchema>;
 
+export const StoredCheckSchema = CheckSchema.omit({ sources: true }).extend({
+  sources: z.array(SourceSchema),
+  /** Optional here: checks made before notes existed get one from write-notes.ts. */
+  note: z.string().optional(),
+  /** The model that made this check. */
+  model: z.string().optional(),
+});
+export type StoredCheck = z.infer<typeof StoredCheckSchema>;
+
 export const REVIEW_STATUSES = ["pending", "approved", "rejected"] as const;
 
 export const ClaimSchema = z.object({
@@ -172,9 +186,11 @@ export const ClaimSchema = z.object({
   end: z.number(),
   /** "word" when the quote was found in the word times; "turn" when only the turn's start is known. */
   timing: z.enum(["word", "turn"]),
-  check: CheckSchema.omit({ sources: true })
-    .extend({ sources: z.array(SourceSchema) })
-    .optional(),
+  check: StoredCheckSchema.optional(),
+  /** A blind second check by a model from another lab (see verify-claims.ts). */
+  verification: StoredCheckSchema.optional(),
+  /** Set when the second check did not find the problem the first one did. */
+  contested: z.boolean().optional(),
   /** Whether the check is strong enough to put on screen (see is-flagged.ts). */
   flagged: z.boolean().default(false),
   review: z
@@ -184,6 +200,7 @@ export const ClaimSchema = z.object({
       /** A human edit of the card text, which renderers use in place of the model's. */
       headline: z.string().optional(),
       explanation: z.string().optional(),
+      noteText: z.string().optional(),
     })
     .default({ status: "pending" }),
 });

@@ -13,14 +13,17 @@
  *                      the first stage without a file.
  *   --recheck          With --from=checks, check every claim again (default:
  *                      only claims without a check).
- *   --render=<modes>   supercut (default), sidebar, both (comma-separated), or none.
+ *   --render=<mode>    supercut (default) or none.
+ *   --no-verify        Skip the blind second check (CLAIM_VERIFY_MODEL,
+ *                      default z-ai/glm-5.3) of flagged claims. With
+ *                      --from=verify --recheck, verify them all again.
  *   --draft            Render pending (unreviewed) claims too, stamped DRAFT.
  *                      Without it, only approved claims are rendered.
  *   --no-download      Don't try to download the video (transcribe from the
  *                      YouTube URL with Gemini; no video render).
  */
 
-import { checkClaims } from "../claim-check/check-claims.js";
+import { checkClaims, loadCheckContext } from "../claim-check/check-claims.js";
 import { extractClaims } from "../claim-check/extract-claims.js";
 import {
   downloadVideo,
@@ -38,7 +41,7 @@ import {
   identifyApologist,
   speakerNames,
 } from "../claim-check/identify-apologist.js";
-import { isFlagged } from "../claim-check/is-flagged.js";
+import { flagState } from "../claim-check/is-flagged.js";
 import { openRouterModel, useOpenRouter } from "../claim-check/openrouter.js";
 import {
   claimsToRender,
@@ -61,7 +64,9 @@ import {
   transcribeWithAssemblyAI,
   transcribeWithGemini,
 } from "../claim-check/transcribe.js";
+import { verifyClaims } from "../claim-check/verify-claims.js";
 import { renderViewer } from "../claim-check/viewer-template.js";
+import { writeMissingNotes } from "../claim-check/write-notes.js";
 import { extractVideoId } from "../pipeline/extract-video-id.js";
 
 const STAGES = [
@@ -70,6 +75,7 @@ const STAGES = [
   "speakers",
   "claims",
   "checks",
+  "verify",
   "viewer",
   "render",
 ] as const;
@@ -89,6 +95,7 @@ function parseArgs(argv: string[]) {
     from,
     recheck: argv.includes("--recheck"),
     draft: argv.includes("--draft"),
+    verify: !argv.includes("--no-verify"),
     download: !argv.includes("--no-download"),
     modes: (render === "none" ? [] : render.split(",")) as RenderMode[],
   };
@@ -216,34 +223,53 @@ async function main() {
     await writeStage(videoId, "claims", claims);
   }
 
-  // 5. Checks.
-  if (runs("checks")) {
-    console.log("✅ Checking claims...");
-    const checked = await checkClaims(
-      metadata,
-      transcript,
-      claims.claims,
-      names,
-      {
-        only: args.recheck ? new Set(claims.claims.map(c => c.id)) : undefined,
-      },
-    );
-    claims = {
-      ...claims,
-      generatedAt: new Date().toISOString(),
-      claims: checked,
-    };
+  // 5. Checks, then 6. a blind second check of the flagged ones.
+  if (runs("checks") || runs("verify")) {
+    const ctx = await loadCheckContext(metadata, transcript, names);
+    if (runs("checks")) {
+      console.log("✅ Checking claims...");
+      claims = {
+        ...claims,
+        generatedAt: new Date().toISOString(),
+        claims: await checkClaims(ctx, claims.claims, {
+          only: args.recheck
+            ? new Set(claims.claims.map(c => c.id))
+            : undefined,
+        }),
+      };
+      await writeStage(videoId, "claims", claims);
+    }
+    if (args.verify && useOpenRouter()) {
+      console.log("🔁 Second check...");
+      claims = {
+        ...claims,
+        claims: await verifyClaims(ctx, claims.claims, {
+          redo: args.from === "verify" && args.recheck,
+        }),
+      };
+    }
   }
   // The flag rule may have changed since the checks ran; apply the current one.
   claims = {
     ...claims,
-    claims: claims.claims.map(c => ({ ...c, flagged: isFlagged(c.check) })),
+    claims: claims.claims.map(c => {
+      const state = flagState(c);
+      return { ...c, flagged: state.flagged, contested: state.contested };
+    }),
   } satisfies ClaimsFile;
   await writeStage(videoId, "claims", claims);
   const flagged = claims.claims.filter(c => c.flagged);
+  const contested = claims.claims.filter(c => c.contested);
   console.log(
-    `  ${claims.claims.filter(c => c.check).length}/${claims.claims.length} checked, ${flagged.length} flagged`,
+    `  ${claims.claims.filter(c => c.check).length}/${claims.claims.length} checked, ${flagged.length} flagged, ${contested.length} contested (second check disagreed: ${contested.map(c => c.id).join(", ") || "none"})`,
   );
+
+  // On-screen notes for flagged claims checked before notes existed.
+  const withNotes = await writeMissingNotes(claims.claims);
+  if (withNotes !== claims.claims) {
+    claims = { ...claims, claims: withNotes };
+    await writeStage(videoId, "claims", claims);
+  }
 
   // 6. Viewer.
   if (runs("viewer")) {
@@ -285,7 +311,7 @@ async function main() {
       draft: args.draft,
     });
     const description = out.replace(/\.mp4$/, ".description.txt");
-    await Bun.write(description, descriptionText(metadata, toRender, mode));
+    await Bun.write(description, descriptionText(metadata, toRender));
     console.log(`  ${out}\n  ${description}`);
   }
 }

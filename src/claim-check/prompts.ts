@@ -94,11 +94,12 @@ Logical fallacies: list one ONLY when the reasoning in the quote and its context
 Write for a general YouTube audience, plainly and without sneering:
 - headline: at most 70 characters, e.g. "Most scholars date Daniel to the 160s BCE".
 - explanation: at most 280 characters, the correction or the problem with the reasoning, with the key fact.
+- note: the on-screen note, shown over the video as the speaker talks: one or two plain sentences, at most 160 characters, stating what the evidence shows (or what is wrong with the reasoning), neutrally. Do not say "the speaker" or "he claims". E.g. "Radiocarbon dating by three labs places the Shroud's linen between 1260 and 1390 CE."
 - detail: a paragraph with the evidence.
 - steelman: one sentence on what is right or reasonable in the claim (empty if nothing).
 - sources: the pages or works that support your verdict (title and url; set scholarshipStatementId when citing one of ours).
 - confidence: 0 to 1, how sure you are the verdict and any fallacy would survive review by an expert in the field.
 
 Answer with ONLY a JSON object, in a \`\`\`json block, with exactly these keys:
-{"verdict": "...", "fallacies": [{"name": "...", "explanation": "..."}], "headline": "...", "explanation": "...", "detail": "...", "steelman": "...", "sources": [{"title": "...", "url": "...", "scholarshipStatementId": "..."}], "confidence": 0.0}`;
+{"verdict": "...", "fallacies": [{"name": "...", "explanation": "..."}], "headline": "...", "explanation": "...", "note": "...", "detail": "...", "steelman": "...", "sources": [{"title": "...", "url": "...", "scholarshipStatementId": "..."}], "confidence": 0.0}`;
 }

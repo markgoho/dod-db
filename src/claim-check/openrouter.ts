@@ -15,6 +15,11 @@ export function useOpenRouter(): boolean {
   return Boolean(process.env.OPENROUTER_API_KEY);
 }
 
+/** The independent second checker; a different lab from the first. */
+export function verifyModel(): string {
+  return process.env.CLAIM_VERIFY_MODEL || "z-ai/glm-5.3";
+}
+
 export function openRouterModel(): string {
   return process.env.CLAIM_CHECK_MODEL || DEFAULT_MODEL;
 }
@@ -48,10 +53,10 @@ export interface Completion {
 
 export async function complete(
   prompt: string,
-  options: { jsonSchema?: unknown; webSearch?: boolean } = {},
+  options: { jsonSchema?: unknown; webSearch?: boolean; model?: string } = {},
 ): Promise<Completion> {
   const body: Record<string, unknown> = {
-    model: openRouterModel(),
+    model: options.model ?? openRouterModel(),
     messages: [{ role: "user", content: prompt }],
   };
   if (options.jsonSchema) {

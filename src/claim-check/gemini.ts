@@ -83,10 +83,14 @@ export async function generateGrounded<T extends z.ZodType>(
   label: string,
   schema: T,
   contents: ContentListUnion,
+  options: { model?: string } = {},
 ): Promise<GroundedResult<z.infer<T>>> {
   return withRetries(label, async () => {
     if (typeof contents === "string" && useOpenRouter()) {
-      const { text, citations } = await complete(contents, { webSearch: true });
+      const { text, citations } = await complete(contents, {
+        webSearch: true,
+        model: options.model,
+      });
       return { value: schema.parse(extractJson(text)), webSources: citations };
     }
     const response = await ai.models.generateContent({
