@@ -8,7 +8,7 @@
 import { z } from "zod";
 
 const ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
-const DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash";
+const DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash-1017";
 const WEB_RESULTS = 5;
 
 export function useOpenRouter(): boolean {
