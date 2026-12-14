@@ -17,7 +17,7 @@ bun run claim-check <id> --from=render --render=supercut
 bun run claim-check:view <id>                       # open the viewer at http://localhost:4173
 ```
 
-It needs `GEMINI_API_KEY`, plus `ASSEMBLYAI_API_KEY` for word-precise timing, `yt-dlp` and `ffmpeg` to download and render, and Chrome to draw the cards (`CHROME_BIN` if it isn't on `PATH`).
+Text steps (speakers, claims, checks) use OpenRouter when `OPENROUTER_API_KEY` is set, with `CLAIM_CHECK_MODEL` (default `deepseek/deepseek-v4.1-flash`) and OpenRouter's web search plugin for checks; otherwise Gemini with Google Search grounding. Transcribing straight from a YouTube URL (when no audio can be downloaded) always needs `GEMINI_API_KEY`. It also needs `ASSEMBLYAI_API_KEY` for word-precise timing, `yt-dlp` and `ffmpeg` to download and render, and Chrome to draw the cards (`CHROME_BIN` if it isn't on `PATH`).
 
 In CI: add a URL to `data/claim-checks/requests.txt` and push to a `claude/**` branch, or run the **Claim Check** workflow by hand. The workflow commits the JSON files and the viewer, and uploads draft videos as the `claim-check-videos` artifact.
 

@@ -1,9 +1,14 @@
-/** Gemini calls for Claim Check: JSON out, with retries. */
+/**
+ * Model calls for Claim Check: JSON out, with retries. Text prompts go to
+ * OpenRouter when OPENROUTER_API_KEY is set; video prompts (a YouTube URL)
+ * always go to Gemini, the only model here that can watch one.
+ */
 
 import type { ContentListUnion, GenerateContentConfig } from "@google/genai";
 import { z } from "zod";
 import { ai } from "../ai.js";
 import { claimCheckModel } from "../config/models.js";
+import { complete, useOpenRouter } from "./openrouter.js";
 
 const ATTEMPTS = 3;
 
@@ -47,6 +52,12 @@ export async function generateStructured<T extends z.ZodType>(
   config: GenerateContentConfig = {},
 ): Promise<z.infer<T>> {
   return withRetries(label, async () => {
+    if (typeof contents === "string" && useOpenRouter()) {
+      const { text } = await complete(contents, {
+        jsonSchema: z.toJSONSchema(schema),
+      });
+      return schema.parse(extractJson(text));
+    }
     const response = await ai.models.generateContent({
       model: claimCheckModel,
       contents,
@@ -74,6 +85,10 @@ export async function generateGrounded<T extends z.ZodType>(
   contents: ContentListUnion,
 ): Promise<GroundedResult<z.infer<T>>> {
   return withRetries(label, async () => {
+    if (typeof contents === "string" && useOpenRouter()) {
+      const { text, citations } = await complete(contents, { webSearch: true });
+      return { value: schema.parse(extractJson(text)), webSources: citations };
+    }
     const response = await ai.models.generateContent({
       model: claimCheckModel,
       contents,

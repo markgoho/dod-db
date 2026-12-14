@@ -39,6 +39,7 @@ import {
   speakerNames,
 } from "../claim-check/identify-apologist.js";
 import { isFlagged } from "../claim-check/is-flagged.js";
+import { openRouterModel, useOpenRouter } from "../claim-check/openrouter.js";
 import {
   claimsToRender,
   descriptionText,
@@ -117,6 +118,9 @@ async function main() {
   const from = args.from ?? (await firstMissingStage(videoId));
   const runs = (stage: Stage) => STAGES.indexOf(stage) >= STAGES.indexOf(from);
   console.log(`🔎 Claim Check ${videoId} → ${claimCheckDir(videoId)}`);
+  console.log(
+    `  Text model: ${useOpenRouter() ? `${openRouterModel()} (OpenRouter)` : "Gemini"}`,
+  );
 
   // 1. Metadata and (if YouTube allows) the video file.
   let metadata = await readStage(videoId, "metadata", VideoMetadataSchema);
