@@ -302,37 +302,63 @@ function stamp(seconds: number): string {
   return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
 
+/** YouTube's description limit, in characters. */
+export const YOUTUBE_DESCRIPTION_LIMIT = 5000;
+
 /**
- * The YouTube description: a 0:00 line (so YouTube makes chapters), then each
- * claim numbered as on its note, with its supercut timestamp, where it is in
- * the original, and its sources.
+ * The YouTube description. The first two lines show above "more" and in
+ * search, so they carry the hook; then how the checking was done, where the
+ * sources are, one chapter per claim (the first at 0:00, so YouTube makes
+ * chapters; each at least 10 s long), and the disclaimer. Sources don't fit
+ * in 5,000 characters: they live at `sourcesUrl` (sourcesText's content).
  */
 export function descriptionText(
   metadata: VideoMetadata,
   claims: Claim[],
+  sourcesUrl?: string,
 ): string {
-  const lines = [
-    `Claim Check of "${metadata.title}" (${metadata.channel}).`,
-    `Original video: ${metadata.url}`,
-    "",
-    "0:00 Intro",
-  ];
-  const sources: string[] = [];
-  let t = TITLE_SECONDS;
+  const who = metadata.title.split("|").at(-1)?.trim() || metadata.channel;
+  const chapters: string[] = [];
+  let t = 0;
   for (const [i, claim] of claims.entries()) {
-    const check = claim.check!;
-    lines.push(
-      `${stamp(t)} #${i + 1} ${claim.review.headline ?? check.headline}`,
+    chapters.push(
+      `${stamp(t)} #${i + 1} ${claim.review.headline ?? claim.check!.headline}`,
     );
-    sources.push(
+    t += (i === 0 ? TITLE_SECONDS : 0) + segmentPlan(claim).length;
+  }
+  const text = [
+    `${claims.length} claims from ${who} on ${metadata.channel}, checked against the evidence. Each note on screen says what the scholarship and the sources actually show.`,
+    "",
+    `Original video: ${metadata.url}`,
+    `Every note, with its sources: ${sourcesUrl ?? "(link coming)"}`,
+    "",
+    "How this was made: every factual claim in the interview was checked against published scholarship, reference works and our Scholarship Pages, by one AI model and then blind-checked by a second from another lab; only claims both flagged were kept, and every note was reviewed by a person before publishing. Claims we couldn't source to a credible reference were left out.",
+    "",
+    "Chapters",
+    ...chapters,
+    "",
+    "Metadata over Dogma is an independent project, not affiliated with Data Over Dogma, Dan McClellan or Dan Beecher, nor with the video's creators. Clips are used for commentary and criticism. Spotted a mistake? Say so in the comments, with a source, and we'll correct it.",
+    "",
+    "#ClaimCheck #FactCheck #BiblicalScholarship",
+  ].join("\n");
+  if (text.length > YOUTUBE_DESCRIPTION_LIMIT) {
+    throw new Error(
+      `YouTube description is ${text.length} characters, over ${YOUTUBE_DESCRIPTION_LIMIT}`,
+    );
+  }
+  return text;
+}
+
+/** Every claim, numbered as on its note, with its sources: for the site page. */
+export function sourcesText(metadata: VideoMetadata, claims: Claim[]): string {
+  return claims
+    .flatMap((claim, i) => [
       `#${i + 1} (${stamp(claim.start / 1000)} in the original: ${metadata.url}&t=${Math.floor(claim.start / 1000)}s)`,
       `   ${noteText(claim)}`,
-      ...(check.published ?? credibleSources(check.sources))
+      ...(claim.check!.published ?? credibleSources(claim.check!.sources))
         .slice(0, 4)
         .map(s => `   • ${s.title}: ${s.url}`),
       "",
-    );
-    t += segmentPlan(claim).length;
-  }
-  return [...lines, "", "Sources", "", ...sources].join("\n");
+    ])
+    .join("\n");
 }

@@ -53,6 +53,7 @@ import { openRouterModel, useOpenRouter } from "../claim-check/openrouter.js";
 import {
   claimsToRender,
   descriptionText,
+  sourcesText,
   renderVideo,
   type RenderMode,
 } from "../claim-check/render-video.js";
@@ -388,6 +389,10 @@ async function main() {
     });
     const description = out.replace(/\.mp4$/, ".description.txt");
     await Bun.write(description, descriptionText(metadata, toRender));
+    await Bun.write(
+      out.replace(/\.mp4$/, ".sources.txt"),
+      sourcesText(metadata, toRender),
+    );
     console.log(`  ${out}\n  ${description}`);
     // Also copy renders somewhere easy to open (e.g. a Windows folder from WSL).
     const exportDir = process.env.CLAIM_CHECK_EXPORT_DIR;
