@@ -12,6 +12,7 @@
 import { mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 import { screenshot } from "../hugo/chrome.js";
+import { credibleSources } from "./credible-sources.js";
 import {
   FRAME,
   endCardHtml,
@@ -29,14 +30,18 @@ const TAIL_MS = 800;
 const TITLE_SECONDS = 5;
 const END_SECONDS = 6;
 
+/**
+ * The claims a render shows: approved ones with at least one credible,
+ * working source; with `draft`, pending ones too, sources or not.
+ */
 export function claimsToRender(file: ClaimsFile, draft: boolean): Claim[] {
-  return file.claims.filter(
-    c =>
-      c.flagged &&
-      c.check &&
-      (c.review.status === "approved" ||
-        (draft && c.review.status === "pending")),
-  );
+  return file.claims.filter(c => {
+    if (!c.flagged || !c.check) return false;
+    if (draft) return c.review.status !== "rejected";
+    return (
+      c.review.status === "approved" && (c.check.published?.length ?? 0) > 0
+    );
+  });
 }
 
 /** Seconds a note needs on screen to be read. */
@@ -322,9 +327,8 @@ export function descriptionText(
     sources.push(
       `#${i + 1} (${stamp(claim.start / 1000)} in the original: ${metadata.url}&t=${Math.floor(claim.start / 1000)}s)`,
       `   ${noteText(claim)}`,
-      ...check.sources
-        .filter(s => s.url && s.origin !== "model")
-        .slice(0, 3)
+      ...(check.published ?? credibleSources(check.sources))
+        .slice(0, 4)
         .map(s => `   • ${s.title}: ${s.url}`),
       "",
     );

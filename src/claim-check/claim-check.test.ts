@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { sampleClaims } from "./__fixtures__/sample.js";
+import { credibleSources, isCredible } from "./credible-sources.js";
 import { isDuplicate } from "./extract-claims.js";
 import { chunkTurns, clock } from "./format-transcript.js";
 import { extractJson } from "./gemini.js";
@@ -140,10 +141,23 @@ test("isDuplicate compares time overlap", () => {
 });
 
 describe("render plan", () => {
-  test("only approved claims unless drafting", () => {
-    expect(claimsToRender(sampleClaims, false).map(c => c.id)).toEqual([
-      "c002",
-    ]);
+  test("only approved claims with a working credible source unless drafting", () => {
+    expect(claimsToRender(sampleClaims, false)).toEqual([]);
+    const vetted = {
+      ...sampleClaims,
+      claims: sampleClaims.claims.map(c =>
+        c.check
+          ? {
+              ...c,
+              check: {
+                ...c.check,
+                published: [source("https://en.wikipedia.org/wiki/Trilemma")],
+              },
+            }
+          : c,
+      ),
+    };
+    expect(claimsToRender(vetted, false).map(c => c.id)).toEqual(["c002"]);
     expect(claimsToRender(sampleClaims, true).map(c => c.id)).toEqual([
       "c001",
       "c002",
@@ -219,4 +233,64 @@ describe("second check", () => {
   test("unverified claims follow the first check", () => {
     expect(flagState(consensus!)).toEqual({ flagged: true });
   });
+});
+
+const source = (
+  url: string,
+  origin: "web" | "model" | "scholarship" = "web",
+) => ({
+  title: url,
+  url,
+  origin,
+});
+
+describe("credible sources", () => {
+  test("keeps scholarly, reference, news and university sources", () => {
+    for (const url of [
+      "https://doi.org/10.1038/337611a0",
+      "https://en.wikipedia.org/wiki/Shroud_of_Turin",
+      "https://www.theguardian.com/x",
+      "https://history.stanford.edu/x",
+      "https://www.ox.ac.uk/x",
+      "https://metadataoverdogma.fyi/scholarship/x/#s1",
+    ]) {
+      expect(isCredible(source(url))).toBe(true);
+    }
+  });
+  test("drops advocacy, transcripts and video", () => {
+    for (const url of [
+      "https://www.reasonablefaith.org/x",
+      "https://vridar.org/x",
+      "https://podcasts.happyscribe.com/x",
+      "https://www.youtube.com/watch?v=x",
+      "https://singjupost.com/x",
+      "not a url",
+    ]) {
+      expect(isCredible(source(url))).toBe(false);
+    }
+  });
+  test("dedupes by url", () => {
+    const s = source("https://en.wikipedia.org/wiki/X");
+    expect(
+      credibleSources([s, { ...s }, source("https://youtube.com/x")]),
+    ).toHaveLength(1);
+  });
+});
+
+test("an approved contested claim shows", () => {
+  const claim = sampleClaims.claims.find(c => c.flagged && c.check)!;
+  const verification = {
+    ...claim.check!,
+    verdict: "supported" as const,
+    fallacies: [],
+  };
+  const contested = {
+    ...claim,
+    verification,
+    review: { status: "pending" as const },
+  };
+  expect(flagState(contested)).toEqual({ flagged: false, contested: true });
+  expect(
+    flagState({ ...contested, review: { status: "approved" as const } }),
+  ).toEqual({ flagged: true, contested: true });
 });

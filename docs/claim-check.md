@@ -42,14 +42,20 @@ Each stage writes a file to `data/claim-checks/<videoId>/`. A run with no `--fro
 - a verdict of `false`, `contrary-to-consensus` or `misleading` at confidence ≥ 0.65; or
 - a fallacy at confidence ≥ 0.75.
 
-`disputed`, `supported` and `not-checkable` never show. Renders use **approved** claims only, unless `--draft` is passed.
+`disputed`, `supported` and `not-checkable` never show. A flagged claim then needs the blind second check (`CLAIM_VERIFY_MODEL`) to agree, or it is `contested` and held back.
+
+Each claim shows as a short lower-third note over the playing clip, numbered to its entry in the generated YouTube description. When the source video has its own lower third (DOAC's Community Notes), the note moves to the top.
+
+A final (non-`--draft`) render also checks sources: only credible ones count (`credible-sources.ts` allowlist: publishers, journals, universities, reference works, museums, mainstream news, Scholarship Pages), and every link must load. An approved claim with no credible, working source is held back.
 
 ## Review
 
-Run `bun run claim-check:view <id>` and go through the flagged claims:
+Watch the draft supercut (`--draft`; each note shows its claim id), then record decisions from the command line:
 
-1. Approve or reject each one, and edit the card text where needed. Your choices are saved in the browser.
-2. Click **Export reviewed claims.json** and replace `data/claim-checks/<id>/claims.json` with the exported file.
-3. Run `bun run claim-check <id> --from=render`.
+```bash
+bun run claim-check <id> --from=render --reject=c012,c030 --note='c010:New note text' --approve=all
+```
 
-Every card names a real person, so don't publish without a review. Models over-call fallacies, and a "consensus" claim needs a source that actually says so.
+`--approve=all` approves every flagged claim still pending; rejections stick. The viewer (`bun run claim-check:view <id>`) is an alternative: export its claims.json over `data/claim-checks/<id>/claims.json`.
+
+Every note names a real person, so don't publish without a review. Models over-call fallacies, and a "consensus" claim needs a source that actually says so.

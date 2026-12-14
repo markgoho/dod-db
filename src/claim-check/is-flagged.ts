@@ -64,5 +64,7 @@ export function flagState(claim: Claim): {
   if (!firstCheckFlags(claim.check)) return { flagged: false };
   if (!claim.verification) return { flagged: true };
   const agrees = verificationAgrees(claim.check!, claim.verification);
-  return { flagged: agrees, contested: agrees ? undefined : true };
+  if (agrees) return { flagged: true };
+  // The reviewer has the last word: an approved contested claim shows.
+  return { flagged: claim.review.status === "approved", contested: true };
 }

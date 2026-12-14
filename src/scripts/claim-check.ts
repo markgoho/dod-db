@@ -19,12 +19,18 @@
  *                      --from=verify --recheck, verify them all again.
  *   --draft            Render pending (unreviewed) claims too, stamped DRAFT.
  *                      Without it, only approved claims are rendered.
+ *   --approve=<ids>    Mark claims approved: comma-separated ids, or "all"
+ *                      (every flagged claim still pending). Rejected claims
+ *                      stay rejected.
+ *   --reject=<ids>     Mark claims rejected (comma-separated ids).
+ *   --note=<id>:<text> Replace a claim's on-screen note. Repeatable.
  *   --no-download      Don't try to download the video (transcribe from the
  *                      YouTube URL with Gemini; no video render).
  */
 
 import path from "node:path";
 import { checkClaims, loadCheckContext } from "../claim-check/check-claims.js";
+import { vetSources } from "../claim-check/credible-sources.js";
 import { extractClaims } from "../claim-check/extract-claims.js";
 import {
   downloadVideo,
@@ -96,6 +102,15 @@ function parseArgs(argv: string[]) {
     from,
     recheck: argv.includes("--recheck"),
     draft: argv.includes("--draft"),
+    approve: flag("approve")?.split(",").filter(Boolean) ?? [],
+    reject: flag("reject")?.split(",").filter(Boolean) ?? [],
+    notes: argv
+      .filter(a => a.startsWith("--note="))
+      .map(a => a.slice("--note=".length))
+      .map(a => ({
+        id: a.slice(0, a.indexOf(":")),
+        text: a.slice(a.indexOf(":") + 1).trim(),
+      })),
     verify: !argv.includes("--no-verify"),
     download: !argv.includes("--no-download"),
     modes: (render === "none" ? [] : render.split(",")) as RenderMode[],
@@ -272,6 +287,50 @@ async function main() {
     await writeStage(videoId, "claims", claims);
   }
 
+  // Review decisions from the command line.
+  if (args.approve.length + args.reject.length + args.notes.length > 0) {
+    const known = new Set(claims.claims.map(c => c.id));
+    const unknown = [
+      ...args.approve,
+      ...args.reject,
+      ...args.notes.map(n => n.id),
+    ].filter(id => id !== "all" && !known.has(id));
+    if (unknown.length > 0)
+      throw new Error(`Unknown claim id(s): ${unknown.join(", ")}`);
+    const all = args.approve.includes("all");
+    claims = {
+      ...claims,
+      claims: claims.claims.map(c => {
+        const note = args.notes.find(n => n.id === c.id);
+        const review = {
+          ...c.review,
+          ...(note ? { noteText: note.text } : {}),
+        };
+        if (args.reject.includes(c.id)) review.status = "rejected";
+        else if (
+          args.approve.includes(c.id) ||
+          (all && c.flagged && review.status === "pending")
+        ) {
+          review.status = "approved";
+        }
+        const reviewed = { ...c, review };
+        const state = flagState(reviewed);
+        return {
+          ...reviewed,
+          flagged: state.flagged,
+          contested: state.contested,
+        };
+      }),
+    };
+    await writeStage(videoId, "claims", claims);
+    const reviewed = claims.claims;
+    const count = (s: string) =>
+      reviewed.filter(c => c.review.status === s).length;
+    console.log(
+      `📝 Review: ${count("approved")} approved, ${count("rejected")} rejected`,
+    );
+  }
+
   // 6. Viewer.
   if (runs("viewer")) {
     await Bun.write(
@@ -290,6 +349,22 @@ async function main() {
       "🎬 No video file, so no video render. Run where YouTube allows downloads (e.g. your own machine).",
     );
     return;
+  }
+  if (!args.draft) {
+    console.log("🔗 Checking sources...");
+    claims = { ...claims, claims: await vetSources(claims.claims) };
+    await writeStage(videoId, "claims", claims);
+    const unsourced = claims.claims.filter(
+      c =>
+        c.review.status === "approved" &&
+        c.check &&
+        (c.check.published?.length ?? 0) === 0,
+    );
+    if (unsourced.length > 0) {
+      console.warn(
+        `  ⚠️ Held back, no credible working source: ${unsourced.map(c => c.id).join(", ")}`,
+      );
+    }
   }
   const toRender = claimsToRender(claims, args.draft);
   if (toRender.length === 0) {

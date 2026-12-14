@@ -63,6 +63,23 @@
             "url": "https://skim.plus/videos/youtube/no-1-christianity-expert-they-re-lying-about-jesus-i-have-the-evidence-dr-jeremiah-johnston-226b5ad9",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Sources for the historicity of Jesus — Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Sources_for_the_historicity_of_Jesus",
+            "origin": "model"
+          },
+          {
+            "title": "Josephus on Jesus — Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Josephus_on_Jesus",
+            "origin": "model"
+          },
+          {
+            "title": "Did Jesus Exist? — Bart Ehrman (Wikipedia)",
+            "url": "https://en.wikipedia.org/wiki/Did_Jesus_Exist%3F",
+            "origin": "model"
+          }
         ]
       },
       "verification": {
@@ -129,7 +146,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -284,6 +301,13 @@
             "url": "https://gebible.app/blog/the-probability-argument-debunked",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Examining the Probability of Christ Fulfilling Prophecies (Taylor University ACMS proceedings, 2024)",
+            "url": "https://pillars.taylor.edu/cgi/viewcontent.cgi?article=1005&context=acms-2024",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -325,7 +349,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -600,6 +624,23 @@
             "url": "https://exa.ai/library/podcast/5www8f5w8ht/episode/pmwspsznlly",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "The Digital Dead Sea Scrolls: The Great Isaiah Scroll",
+            "url": "http://dss.collections.imj.org.il/isaiah",
+            "origin": "web"
+          },
+          {
+            "title": "The Text of the Hebrew Bible: What is the Masoretic Text?",
+            "url": "https://metadataoverdogma.fyi/scholarship/the-text-of-the-hebrew-bible/#mt",
+            "origin": "scholarship"
+          },
+          {
+            "title": "The Text of the Hebrew Bible: Which text do modern translations follow?",
+            "url": "https://metadataoverdogma.fyi/scholarship/the-text-of-the-hebrew-bible/#translations",
+            "origin": "scholarship"
+          }
         ]
       },
       "verification": {
@@ -651,7 +692,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -704,7 +745,8 @@
             "url": "https://www.richardcarrier.info/archives/7862",
             "origin": "web"
           }
-        ]
+        ],
+        "published": []
       },
       "verification": {
         "verdict": "misleading",
@@ -750,7 +792,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -791,6 +833,18 @@
           {
             "title": "How Do We Determine When the Gospels Were Written? | Reasonable Faith",
             "url": "https://www.reasonablefaith.org/videos/short-videos/how-do-we-determine-when-the-gospels-were-written/",
+            "origin": "web"
+          },
+          {
+            "title": "How God Became Jesus | Wisconsin Lutheran Seminary",
+            "url": "https://www.wls.edu/how-god-became-jesus/",
+            "origin": "web"
+          }
+        ],
+        "published": [
+          {
+            "title": "Questions about Dating the Gospels - The Bart Ehrman Blog",
+            "url": "https://ehrmanblog.org/questions-about-dating-the-gospels/",
             "origin": "web"
           },
           {
@@ -839,7 +893,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -938,6 +992,28 @@
             "url": "https://www.academia.edu/42747803/Resurrection_in_the_Mediterranean_World",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Resurrection in Paganism and the Question of an Empty Tomb in 1 Corinthians 15 (New Testament Studies)",
+            "url": "https://www.cambridge.org/core/journals/new-testament-studies/article/resurrection-in-paganism-and-the-question-of-an-empty-tomb-in-1-corinthians-15/EF4DE640BE9104A454C7847ECF899313",
+            "origin": "web"
+          },
+          {
+            "title": "Motyw zmartwychwstania i wskrzeszenia zmarłych w literaturze pogańskiej okresu Cesarstwa Rzymskiego (University of Warsaw repository)",
+            "url": "https://repozytorium.uw.edu.pl/entities/publication/2525f846-6065-47c0-97a6-c6bad6b6c1af",
+            "origin": "web"
+          },
+          {
+            "title": "How Early Critics and Objectors Confirm the Truth of the Easter Story",
+            "url": "https://hc.edu/news-and-events/2016/09/23/early-critics-objectors-confirm-truth-easter-story/",
+            "origin": "web"
+          },
+          {
+            "title": "(PDF) Resurrection in the Mediterranean World",
+            "url": "https://www.academia.edu/42747803/Resurrection_in_the_Mediterranean_World",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -979,7 +1055,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -1078,6 +1154,18 @@
             "url": "https://moodypublishers.com/moody-resource/file_cache/MARKETING/415576F8E3B007DDE06340641AAC2A9B.PDF",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Luke's Source Claims in the Context of Ancient Historiography (Journal for the Study of the Historical Jesus)",
+            "url": "https://brill.com/view/journals/jshj/18/1/article-p35_35.xml",
+            "origin": "web"
+          },
+          {
+            "title": "Gospel of Luke — Encyclopedia of The Bible (Bible Gateway)",
+            "url": "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Gospel-Luke",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -1119,7 +1207,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -1167,6 +1255,18 @@
             "url": "https://bible.org/series/historical-backgrounds-gospels-and-life-jesus",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Did Jesus Exist? Searching for Evidence Beyond the Bible",
+            "url": "https://personal.tcu.edu/blucas/BAR/Special%20Collections/Did%20Jesus%20Exist/Did%20Jesus%20Exist_%20Searching%20for%20Evidence%20Beyond%20the%20Bible%20-%20The%20BAS%20Library.pdf",
+            "origin": "web"
+          },
+          {
+            "title": "What Can We Learn from Sources Outside the New Testament?",
+            "url": "https://www.cambridge.org/core/books/abs/what-can-we-know-about-jesus/what-can-we-learn-from-sources-outside-the-new-testament/1EBE70CDC4D8ABFDA8F65B6A0458E135",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -1208,7 +1308,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -1256,6 +1356,28 @@
             "url": "https://etsjets.org/wp-content/uploads/JETS_65.1_37-46_GauchJr_Newman_Bloom.pdf",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Jesus and the Messianic Prophecies - Did the Old Testament Point to Jesus? - The Bart Ehrman Blog",
+            "url": "https://ehrmanblog.org/jesus-and-the-messianic-prophecies-did-the-old-testament-point-to-jesus/",
+            "origin": "web"
+          },
+          {
+            "title": "Old Testament messianic prophecies quoted in the New Testament",
+            "url": "https://en.wikipedia.org/wiki/Old_Testament_messianic_prophecies_quoted_in_the_New_Testament",
+            "origin": "web"
+          },
+          {
+            "title": "Evangelicalism and Old Testament Messianic Prophecy",
+            "url": "https://www.mdpi.com/2077-1444/16/4/449",
+            "origin": "web"
+          },
+          {
+            "title": "Scripture After the Fact - Context Swapping, Translation Drift, and the Manufacture of Messianic Fulfillment",
+            "url": "https://philpapers.org/rec/STISAA-3",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -1297,7 +1419,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -1343,6 +1465,13 @@
           {
             "title": "Q&A 0008 - Three Days (Hosea) | Douglas Jacoby",
             "url": "https://douglasjacoby.com/q-a-0008-three-days-hosea/",
+            "origin": "web"
+          }
+        ],
+        "published": [
+          {
+            "title": "Mark 8:31 — BibleHub",
+            "url": "https://biblehub.com/mark/8-31.htm",
             "origin": "web"
           }
         ]
@@ -1391,7 +1520,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -1490,6 +1619,18 @@
             "url": "https://hebrewnations.com/articles/bible/isaiah/forbidden.html",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Is Isaiah 52-53 a forbidden text for Jews? (The suffering servant)",
+            "url": "https://www.pthu.nl/en/bibleblog/2024/03/is-isaiah-52-53-a-forbidden-text-for-jews/",
+            "origin": "web"
+          },
+          {
+            "title": "The Development of a Jewish Exegetical Tradition Regarding Isaiah 53",
+            "url": "https://www.cambridge.org/core/journals/harvard-theological-review/article/abs/development-of-a-jewish-exegetical-tradition-regarding-isaiah-53/C2893055CD8872F705FCFA053A709BB3",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -1531,7 +1672,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -1579,6 +1720,18 @@
             "url": "http://library.foraqsa.com/wp-content/uploads/2021/01/bab-ar-rahmeh-2019en.pdf",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Gate of Mercy as a Contested Monument: Jerusalem’s Sealed Gate as a Muslim Site of Memory | Journal of Islamic Studies | Oxford Academic",
+            "url": "https://academic.oup.com/jis/article-abstract/35/2/179/7238440",
+            "origin": "web"
+          },
+          {
+            "title": "Golden Gate (Jerusalem) - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Golden_Gate_(Jerusalem)",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -1620,7 +1773,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -1661,6 +1814,18 @@
           {
             "title": "How Screwtape was Introduced to the World (A Pilgrim in Narnia)",
             "url": "https://apilgriminnarnia.com/2016/04/25/how-screwtape-was-introduced/",
+            "origin": "web"
+          },
+          {
+            "title": "CS Lewis (The Guardian)",
+            "url": "https://www.theguardian.com/books/2008/jun/13/cslewis",
+            "origin": "web"
+          }
+        ],
+        "published": [
+          {
+            "title": "C. S. Lewis's Mere Christianity: A Biography, Chapter 1 (Princeton University Press)",
+            "url": "http://assets.press.princeton.edu/chapters/s10688.pdf",
             "origin": "web"
           },
           {
@@ -1709,7 +1874,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -1755,6 +1920,18 @@
           {
             "title": "Jesus Made Your Moral World (Even If You’re an Atheist)",
             "url": "https://www.thegospelcoalition.org/article/jesus-made-moral-world/",
+            "origin": "web"
+          }
+        ],
+        "published": [
+          {
+            "title": "The Annunciation from Luke to the Enlightenment: A Cultural History",
+            "url": "https://doi.org/10.1093/oxfordhb/9780198792550.013.46",
+            "origin": "web"
+          },
+          {
+            "title": "Preserving misconceptions or a call for action? – A hermeneutic re-reading of the Nativity story",
+            "url": "https://ncbi.nlm.nih.gov/pmc/articles/PMC4691587/",
             "origin": "web"
           }
         ]
@@ -1808,7 +1985,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -1844,6 +2021,28 @@
           {
             "title": "Slavery in the Roman Empire - John Madden",
             "url": "https://www.classicsireland.com/1996/Madden96.html",
+            "origin": "web"
+          },
+          {
+            "title": "Mass-Enslavement in Caesar's Gallic Conquest: A Case Study - Tristan Taylor",
+            "url": "https://rune.une.edu.au/entities/publication/4f235d1f-bdaa-4028-a778-41bcf6781d09",
+            "origin": "web"
+          },
+          {
+            "title": "7.2 Slavery in the Roman Empire - OpenStax",
+            "url": "https://openstax.org/books/world-history-volume-1/pages/7-2-slavery-in-the-roman-empire",
+            "origin": "web"
+          }
+        ],
+        "published": [
+          {
+            "title": "Slavery in the Roman World - World History Encyclopedia",
+            "url": "https://www.worldhistory.org/article/629/slavery-in-the-roman-world/",
+            "origin": "web"
+          },
+          {
+            "title": "Slavery in ancient Rome - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Slavery_in_ancient_Rome",
             "origin": "web"
           },
           {
@@ -1897,7 +2096,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -2016,6 +2215,38 @@
             "url": "https://www.independent.org/article/2015/06/05/christianitys-revolutionary-recognition-of-women-as-equals/",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "worldhistory.org",
+            "url": "https://www.worldhistory.org/article/1670/ancient-christianitys-effect-on-society--gender-ro/",
+            "origin": "web"
+          },
+          {
+            "title": "cambridge.org",
+            "url": "https://www.cambridge.org/core/books/women-and-the-genesis-of-christianity/B321015C92C342D81835A2DFC98EEB7A",
+            "origin": "web"
+          },
+          {
+            "title": "britannica.com",
+            "url": "https://www.britannica.com/topic/Bahai-Faith",
+            "origin": "model"
+          },
+          {
+            "title": "britannica.com",
+            "url": "https://www.britannica.com/topic/Sikhism",
+            "origin": "model"
+          },
+          {
+            "title": "britannica.com",
+            "url": "https://www.britannica.com/topic/Buddhism",
+            "origin": "model"
+          },
+          {
+            "title": "britannica.com",
+            "url": "https://www.britannica.com/topic/Hinduism",
+            "origin": "model"
+          }
         ]
       },
       "verification": {
@@ -2067,7 +2298,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -2103,6 +2334,28 @@
           {
             "title": "Lydia | BiblicalTraining Library",
             "url": "https://www.biblicaltraining.org/library/lydia",
+            "origin": "web"
+          },
+          {
+            "title": "Partnership in the Gospel: The Women in the Church at Philippi",
+            "url": "https://digitalcommons.liberty.edu/cgi/viewcontent.cgi?article=1254&context=lts_fac_pubs",
+            "origin": "web"
+          },
+          {
+            "title": "Acts 16:11-15 ESV",
+            "url": "https://www.biblegateway.com/passage/?search=Acts+16%3A11-15&version=ESV",
+            "origin": "web"
+          }
+        ],
+        "published": [
+          {
+            "title": "Lydia in the Bible",
+            "url": "https://www.regent.edu/journal/journal-of-biblical-perspectives-in-leadership/lydia-in-the-bible/",
+            "origin": "web"
+          },
+          {
+            "title": "Lydia - Bible Odyssey",
+            "url": "https://www.bibleodyssey.org/dictionary/lydia/",
             "origin": "web"
           },
           {
@@ -2161,7 +2414,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -2260,6 +2513,28 @@
             "url": "https://www.cambridge.org/core/journals/studies-in-church-history/article/what-did-women-do-for-the-early-church-the-recent-history-of-a-question/DC14E7686E2D9547FD932C4150528C9B",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Reconstructing the Rise of Christianity: The Role of Women",
+            "url": "https://roosevelt.ucsd.edu/_files/mmw/mmw12/RodneyStarkReconstructingRiseofChristianityWomen.pdf",
+            "origin": "web"
+          },
+          {
+            "title": "CHAPTER 5 The Role of Women in Christian Growth",
+            "url": "https://www.degruyterbrill.com/document/doi/10.1515/9780691214290-007/html",
+            "origin": "web"
+          },
+          {
+            "title": "UW professor hailed for his ‘masterpiece of historical sociology’  |  UW Magazine — University of Washington Magazine",
+            "url": "https://magazine.washington.edu/uw-professor-hailed-for-his-masterpiece-of-historical-sociology/",
+            "origin": "web"
+          },
+          {
+            "title": "What did Women do for the Early Church? The Recent History of a Question | Studies in Church History | Cambridge Core",
+            "url": "https://www.cambridge.org/core/journals/studies-in-church-history/article/what-did-women-do-for-the-early-church-the-recent-history-of-a-question/DC14E7686E2D9547FD932C4150528C9B",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -2301,7 +2576,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -2329,6 +2604,28 @@
             "url": "https://ojs.reformedjournals.co.za/index.php/ngtt/article/download/828/1250/1702",
             "origin": "web"
           },
+          {
+            "title": "Corinth — Encyclopedia.com",
+            "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/corinth",
+            "origin": "web"
+          },
+          {
+            "title": "Corinth — Bible Odyssey (David G. Horrell)",
+            "url": "https://www.bibleodyssey.org/articles/corinth/",
+            "origin": "web"
+          },
+          {
+            "title": "Corinth — JewishEncyclopedia.com",
+            "url": "https://jewishencyclopedia.com/articles/4661-corinth",
+            "origin": "web"
+          },
+          {
+            "title": "Corinth in Paul's Time — What Can Archaeology Tell Us? (BAS Library)",
+            "url": "https://library.biblicalarchaeology.org/article/corinth-in-pauls-time-what-can-archaeology-tell-us/",
+            "origin": "web"
+          }
+        ],
+        "published": [
           {
             "title": "Corinth — Encyclopedia.com",
             "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/corinth",
@@ -2390,7 +2687,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -2489,6 +2786,28 @@
             "url": "https://www.posenlibrary.com/entry/surrounded-mitzvot-gender-and-daily-ritual-tosefta-berakhot",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Who has not made me a gentile (Boston College Center for Christian-Jewish Learning sourcebook)",
+            "url": "https://www.bc.edu/content/dam/files/research_sites/cjl/texts/cjrelations/resources/sourcebook/shelo_asani_goy.htm",
+            "origin": "web"
+          },
+          {
+            "title": "Three Blessings — Yehudah Mirsky, My Jewish Learning",
+            "url": "https://www.myjewishlearning.com/article/three-blessings/",
+            "origin": "web"
+          },
+          {
+            "title": "Who Has Not Made Me a Woman — Eliezer Segal, My Jewish Learning",
+            "url": "https://www.myjewishlearning.com/article/who-has-not-made-me-a-woman/",
+            "origin": "web"
+          },
+          {
+            "title": "Defining Oneself against the Other: Sources and Parallels in Late Antiquity (The Three Blessings, Oxford Academic)",
+            "url": "https://academic.oup.com/book/11002/chapter/159319776",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -2530,7 +2849,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -2561,6 +2880,28 @@
           {
             "title": "Calculating December 25 as the Birth of Jesus in Hippolytus’ Canon and Chronicon — Thomas C. Schmidt",
             "url": "https://tcschmidt.com/wp-content/uploads/2025/03/Vigiliae-Christianae-Schmidt-calculating-December-25-final-article-updated-email.pdf",
+            "origin": "web"
+          },
+          {
+            "title": "Calculating Christmas: Hippolytus and December 25th — Fairfield University ThinkSpace",
+            "url": "https://thinkspace.fairfield.edu/post/737347927637377024/calculating-christmas-hippolytus-and-december",
+            "origin": "web"
+          },
+          {
+            "title": "The Dating of Christmas: The Early Church — Oxford Handbook of Christmas",
+            "url": "https://academic.oup.com/edited-volume/34256/chapter-abstract/290408494",
+            "origin": "web"
+          },
+          {
+            "title": "The First Christmas — The BAS Library",
+            "url": "https://library.biblicalarchaeology.org/department/the-first-christmas/",
+            "origin": "web"
+          }
+        ],
+        "published": [
+          {
+            "title": "How December 25 Became Christmas — Biblical Archaeology Society",
+            "url": "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/how-december-25-became-christmas/",
             "origin": "web"
           },
           {
@@ -2619,7 +2960,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -2672,6 +3013,23 @@
             "url": "https://docslib.org/doc/11078833/the-gospel-and-the-emperor-cult",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Craig A. Evans, “Mark’s Incipit and the Priene Calendar Inscription”",
+            "url": "https://jgrchj.net/volume1/JGRChJ1-5_Evans.pdf",
+            "origin": "web"
+          },
+          {
+            "title": "Cambridge University Press, “The beginning of the Gospel (Mark 1.1–13)”",
+            "url": "https://doi.org/10.1017/cbo9780511487859.004",
+            "origin": "web"
+          },
+          {
+            "title": "Andrew J. Byers, “The Genre of Mark’s Gospel Is ‘Gospel’”",
+            "url": "https://journals.sagepub.com/doi/10.1177/0142064X231205137",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -2713,7 +3071,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -2759,6 +3117,13 @@
           {
             "title": "Archaeology and the Book of Acts",
             "url": "https://biblicalelearning.org/wp-content/uploads/2022/01/McRay-ArchaeologyActs-CTR.pdf",
+            "origin": "web"
+          }
+        ],
+        "published": [
+          {
+            "title": "30 People in the New Testament Confirmed",
+            "url": "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/people-in-the-bible/new-testament-political-figures-the-evidence/",
             "origin": "web"
           }
         ]
@@ -2807,7 +3172,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -3159,6 +3524,18 @@
             "url": "https://podscripts.co/podcasts/blurry-creatures/ep-435-the-jesus-discoveries-with-jeremiah-johnston",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "NYT Hardcover Nonfiction Best Sellers, Oct 13, 2013",
+            "url": "https://www.nytimes.com/books/best-sellers/2013/10/13/hardcover-nonfiction/",
+            "origin": "model"
+          },
+          {
+            "title": "NYT Hardcover Nonfiction Best Sellers, Aug 4, 2013",
+            "url": "https://www.nytimes.com/books/best-sellers/2013/08/04/hardcover-nonfiction/",
+            "origin": "model"
+          }
         ]
       },
       "verification": {
@@ -3205,7 +3582,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -3253,7 +3630,8 @@
             "url": "https://podcasts.happyscribe.com/the-shawn-ryan-show/293-jeremiah-johnston-codex-vaticanus-book-of-enoch-and-the-resurrection-of-jesus",
             "origin": "web"
           }
-        ]
+        ],
+        "published": []
       },
       "verification": {
         "verdict": "misleading",
@@ -3294,7 +3672,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -3342,6 +3720,13 @@
             "url": "https://podscripts.co/podcasts/blurry-creatures/ep-435-the-jesus-discoveries-with-jeremiah-johnston",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Cup Pulled from the Sea May Be Earliest Evidence of Jesus Christ",
+            "url": "https://www.popularmechanics.com/science/archaeology/a68016771/jesus-cup/",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -3383,7 +3768,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -3521,6 +3906,28 @@
             "url": "https://ehrmanblog.org/did-superior-health-care-lead-to-the-dominance-of-christianity/",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Antonine Plague - World History Encyclopedia",
+            "url": "https://www.worldhistory.org/Antonine_Plague/",
+            "origin": "web"
+          },
+          {
+            "title": "The Route to Crisis: Cities, Trade, and Epidemics of the Roman Empire",
+            "url": "https://ejournals.library.vanderbilt.edu/index.php/vurj/article/download/4109/2111",
+            "origin": "web"
+          },
+          {
+            "title": "Awaking to Mutual, Reciprocal Need in Plague and Epidemic\nDisease: The Origins of Early Christian Health Care",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8033497/",
+            "origin": "web"
+          },
+          {
+            "title": "Did Superior Health Care Lead to the Dominance of Christianity? - The Bart Ehrman Blog",
+            "url": "https://ehrmanblog.org/did-superior-health-care-lead-to-the-dominance-of-christianity/",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -3562,7 +3969,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -3819,6 +4226,13 @@
             "url": "https://www.uecf.net/books/on-the-resurrection-volume-3-scholarly-perspectives/chapter3.html",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "The Historical Jesus: Do non-Christian writers mention Jesus?",
+            "url": "https://metadataoverdogma.fyi/scholarship/the-historical-jesus/#outside",
+            "origin": "scholarship"
+          }
         ]
       },
       "verification": {
@@ -3865,7 +4279,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -4020,6 +4434,28 @@
             "url": "https://www.youtube.com/watch?v=PVY6gwHLVpw",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Are These Nails From Jesus' Crucifixion? New Evidence Emerges, but Experts Are Unconvinced — Haaretz",
+            "url": "https://www.haaretz.com/archaeology/2020-10-12/ty-article/jerusalem-nails-jesus-christ-crucifixion-romans-caiaphas-tomb/0000017f-e579-da9b-a1ff-ed7f1cd90000",
+            "origin": "web"
+          },
+          {
+            "title": "Dr. Zvi Greenhut: the nails are not the missing nails from Caiaphas' Cave — Israel Antiquities Authority",
+            "url": "https://www.antiquities.org.il/article_eng.aspx?id=1825&sec_id=25&subj_id=240",
+            "origin": "web"
+          },
+          {
+            "title": "Were these nails used to crucify Jesus? New evidence revives controversial idea — Live Science",
+            "url": "https://www.livescience.com/roman-era-nails-crucifixion-jesus.html",
+            "origin": "web"
+          },
+          {
+            "title": "A Critique of Simcha Jacobovici's Secrets of Christianity: Nails of the Cross — The Bible and Interpretation",
+            "url": "https://bibleinterp.arizona.edu/articles/simcha358005",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -4066,7 +4502,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -4180,6 +4616,28 @@
             "url": "https://www.thatyoumayknowhim.com/post/is-the-shroud-of-turin-the-burial-cloth-of-jesus",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "The Plethora of Disciplines Used to Study the Shroud of Turin (Joe Marino)",
+            "url": "https://www.academia.edu/81353305/The_Plethora_of_Disciplines_Used_to_Study_the_Shroud_of_Turin",
+            "origin": "web"
+          },
+          {
+            "title": "The Shroud of Turin: Was the dated sample a later repair?",
+            "url": "https://metadataoverdogma.fyi/scholarship/the-shroud-of-turin/#repair",
+            "origin": "scholarship"
+          },
+          {
+            "title": "The Shroud of Turin: When does the shroud first appear in the historical record?",
+            "url": "https://metadataoverdogma.fyi/scholarship/the-shroud-of-turin/#first-record",
+            "origin": "scholarship"
+          },
+          {
+            "title": "The Shroud of Turin: What did the bishop of Troyes say about it?",
+            "url": "https://metadataoverdogma.fyi/scholarship/the-shroud-of-turin/#memorandum",
+            "origin": "scholarship"
+          }
         ]
       },
       "verification": {
@@ -4221,7 +4679,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -4279,6 +4737,18 @@
             "url": "https://www.youtube.com/watch?v=lvmjait0bxk",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "The Shroud of Turin: Do scientists know how the image was made?",
+            "url": "https://metadataoverdogma.fyi/scholarship/the-shroud-of-turin/#image",
+            "origin": "scholarship"
+          },
+          {
+            "title": "The Shroud of Turin: What did the 1988 radiocarbon dating find?",
+            "url": "https://metadataoverdogma.fyi/scholarship/the-shroud-of-turin/#radiocarbon",
+            "origin": "scholarship"
+          }
         ]
       },
       "verification": {
@@ -4335,7 +4805,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -4383,7 +4853,8 @@
             "url": "https://www.shroudevidence.com/4a-limestone-and-pollen",
             "origin": "web"
           }
-        ]
+        ],
+        "published": []
       },
       "verification": {
         "verdict": "misleading",
@@ -4429,7 +4900,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -4487,6 +4958,13 @@
             "url": "https://www.tbn.org/programs/harvest-pastor-greg-laurie/episodes/jeremiah-johnston-shroud-turin",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Damon et al., 'Radiocarbon Dating of the Shroud of Turin', Nature 337 (1989)",
+            "url": "https://www.nature.com/articles/337611a0",
+            "origin": "model"
+          }
         ]
       },
       "verification": {
@@ -4538,7 +5016,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -4693,6 +5171,33 @@
             "url": "https://www.mdpi.com/2673-7248/5/1/8",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "The Shroud of Turin: Do scientists know how the image was made?",
+            "url": "https://metadataoverdogma.fyi/scholarship/the-shroud-of-turin/#image",
+            "origin": "scholarship"
+          },
+          {
+            "title": "Life-size Reproduction of the Shroud of Turin and its Image (Garlaschelli)",
+            "url": "https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/jist/54/4/art00002",
+            "origin": "web"
+          },
+          {
+            "title": "Letter to the Editor: Comments on Life-Size Reproduction of the Shroud of Turin",
+            "url": "https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/jist/55/2/art00002",
+            "origin": "web"
+          },
+          {
+            "title": "How did the Turin Shroud get its image? (BBC News)",
+            "url": "https://www.bbc.com/news/magazine-33164668",
+            "origin": "web"
+          },
+          {
+            "title": "The Shroud of Turin: An Overview of the Archaeological Scientific Studies",
+            "url": "https://www.mdpi.com/2673-7248/5/1/8",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -4739,7 +5244,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -4843,6 +5348,23 @@
             "url": "https://shroud.com/pdfs/CSSInotes.pdf",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "An instructive inter-laboratory comparison: The 1988 radiocarbon dating of the Shroud of Turin (JAS Reports, 2019)",
+            "url": "https://doi.org/10.1016/j.jasrep.2019.102015",
+            "origin": "web"
+          },
+          {
+            "title": "Analysis of textile fragments from the 1988 radiocarbon samples of the Turin Shroud (npj Heritage Science, 2026)",
+            "url": "https://www.nature.com/articles/s40494-026-02530-7",
+            "origin": "web"
+          },
+          {
+            "title": "The Shroud of Turin: Was the dated sample a later repair?",
+            "url": "https://metadataoverdogma.fyi/scholarship/the-shroud-of-turin/#repair",
+            "origin": "scholarship"
+          }
         ]
       },
       "verification": {
@@ -4899,7 +5421,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -5008,6 +5530,28 @@
             "url": "https://medievalshroud.com/a-scientist-speaks/",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "The Shroud of Turin: What did the 2022 X-ray dating study claim?",
+            "url": "https://metadataoverdogma.fyi/scholarship/the-shroud-of-turin/#xray",
+            "origin": "scholarship"
+          },
+          {
+            "title": "Long-Term Temperature Effects on the Natural Linen Aging of the Turin Shroud (Information 2022, 13(10): 458)",
+            "url": "https://www.mdpi.com/2078-2489/13/10/458",
+            "origin": "web"
+          },
+          {
+            "title": "A Critical Review of the Fanti–De Caro–Giannini WAXS Program (2013–2022)",
+            "url": "https://doi.org/10.5281/zenodo.18488996",
+            "origin": "web"
+          },
+          {
+            "title": "X-ray Dating of a Turin Shroud’s Linen Sample",
+            "url": "https://www.mdpi.com/2571-9408/5/2/47",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -5059,7 +5603,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -5105,6 +5649,13 @@
           {
             "title": "\"The Face of God\" Michael & The Shroud of Turin | Dr. Jeremiah Johnston",
             "url": "https://www.youtube.com/watch?v=OElbxDPsqpw",
+            "origin": "web"
+          }
+        ],
+        "published": [
+          {
+            "title": "Superficial and Shroud-like coloration of linen by short laser pulses in the vacuum ultraviolet",
+            "url": "https://opg.optica.org/ao/abstract.cfm?uri=ao-51-36-8567",
             "origin": "web"
           }
         ]
@@ -5163,7 +5714,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -5328,6 +5879,28 @@
             "url": "https://singjupost.com/transcript-of-dr-jeremiah-johnston-on-the-michael-knowles-show/",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "The Shroud of Turin: An Overview of the Archaeological Scientific Studies",
+            "url": "https://www.mdpi.com/2673-7248/5/1/8",
+            "origin": "web"
+          },
+          {
+            "title": "X-ray Dating of a Turin Shroud’s Linen Sample",
+            "url": "https://www.mdpi.com/2571-9408/5/2/47",
+            "origin": "web"
+          },
+          {
+            "title": "The Shroud of Turin: What did the 1988 radiocarbon dating find?",
+            "url": "https://metadataoverdogma.fyi/scholarship/the-shroud-of-turin/#radiocarbon",
+            "origin": "scholarship"
+          },
+          {
+            "title": "The Shroud of Turin: What did the 2022 X-ray dating study claim?",
+            "url": "https://metadataoverdogma.fyi/scholarship/the-shroud-of-turin/#xray",
+            "origin": "scholarship"
+          }
         ]
       },
       "verification": {
@@ -5384,7 +5957,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -5437,6 +6010,13 @@
             "url": "https://discover.magiscenter.com/hubfs/MC_Spitzer%20Scholarly%20Articles/Science_and_the_Shroud_of_Turin.pdf?hsLang=en",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "The Shroud of Turin: What did the 1988 radiocarbon dating find?",
+            "url": "https://metadataoverdogma.fyi/scholarship/the-shroud-of-turin/#radiocarbon",
+            "origin": "scholarship"
+          }
         ]
       },
       "verification": {
@@ -5488,7 +6068,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {
@@ -5592,6 +6172,28 @@
             "url": "https://podcasts.happyscribe.com/the-diary-of-a-ceo-with-steven-bartlett/no-dd1cd084-c6da-4eb3-92e5-e27e6251728e",
             "origin": "web"
           }
+        ],
+        "published": [
+          {
+            "title": "Did Christians Invent Hospitals? — The Bart Ehrman Blog",
+            "url": "https://ehrmanblog.org/did-christians-invent-hospitals/",
+            "origin": "web"
+          },
+          {
+            "title": "The Good Done By Christianity to Our World — The Bart Ehrman Blog",
+            "url": "https://ehrmanblog.org/the-good-done-by-christianity-to-our-world/",
+            "origin": "web"
+          },
+          {
+            "title": "Role of Christianity in civilization — Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Role_of_Christianity_in_civilization",
+            "origin": "web"
+          },
+          {
+            "title": "Resurrection of Jesus",
+            "url": "https://en.wikipedia.org/wiki/Resurrection_of_Jesus",
+            "origin": "web"
+          }
         ]
       },
       "verification": {
@@ -5638,7 +6240,7 @@
       },
       "flagged": true,
       "review": {
-        "status": "pending"
+        "status": "approved"
       }
     },
     {

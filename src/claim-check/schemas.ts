@@ -170,6 +170,8 @@ export const StoredCheckSchema = CheckSchema.omit({ sources: true }).extend({
   note: z.string().optional(),
   /** The model that made this check. */
   model: z.string().optional(),
+  /** Credible sources whose links load (credible-sources.ts); what the description cites. */
+  published: z.array(SourceSchema).optional(),
 });
 export type StoredCheck = z.infer<typeof StoredCheckSchema>;
 
