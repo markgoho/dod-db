@@ -162,8 +162,8 @@ describe("render plan", () => {
   });
 
   test("segmentFilter shows the note from the quote on", () => {
-    expect(segmentFilter(2, 1.5)).toContain("enable='gte(t,2.00)'");
-    expect(segmentFilter(2, 1.5)).toContain("stop_duration=1.50");
+    expect(segmentFilter(2, 1.5, 6)).toContain("enable='gte(t,2.00)'");
+    expect(segmentFilter(2, 1.5, 6)).toContain("stop_duration=1.50");
   });
 
   test("readingSeconds stays between 4.5 and 9", () => {

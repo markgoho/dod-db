@@ -131,9 +131,17 @@ export function noteOverlayHtml(
 .tab .v { font-weight: 800; }
 .tab .sep { width: 2px; height: 30px; background: #3a404c; }
 .band { background: #fff; color: #0b0d11; padding: 26px 48px 30px; font-size: 46px; line-height: 1.22; font-weight: 500; display: flex; align-items: flex-end; gap: 32px; }
-.band p { flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.band p { flex: 1; }
 .band .ref { flex: none; font-size: 20px; font-weight: 700; color: ${options.draft ? "#b45309" : "#6b7280"}; text-align: right; padding-bottom: 6px; }`,
     `<div class="note"><div class="tab"><span class="brand">Claim Check</span>${labels.map(l => `<span class="sep"></span>${l}`).join("")}</div>
-<div class="band"><p>${esc(noteText(claim))}</p><span class="ref">${esc(ref)}</span></div></div>`,
+<div class="band"><p>${esc(noteText(claim))}</p><span class="ref">${esc(ref)}</span></div></div>
+<script>
+// Shrink the text until the whole note fits on two lines (three at the smallest size).
+const p = document.querySelector(".band p");
+for (let size = 46; size >= 32; size -= 2) {
+  p.style.fontSize = size + "px";
+  if (p.scrollHeight <= size * 1.22 * 2 + 4) break;
+}
+</script>`,
   );
 }

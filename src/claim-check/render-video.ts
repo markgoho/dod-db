@@ -63,11 +63,18 @@ export function segmentPlan(claim: Claim): {
 const FIT = `scale=${FRAME.width}:${FRAME.height}:force_original_aspect_ratio=decrease,pad=${FRAME.width}:${FRAME.height}:(ow-iw)/2:(oh-ih)/2:black,setsar=1,fps=${FPS},setpts=PTS-STARTPTS`;
 
 /** Filter for one segment. Inputs: 0 the clip, 1 the note. */
-export function segmentFilter(noteFrom: number, hold: number): string {
+export function segmentFilter(
+  noteFrom: number,
+  hold: number,
+  clipSeconds: number,
+): string {
+  // Short fades so hard cuts don't click, and 2 dB of headroom: the source
+  // is mastered loud (about -14 LUFS, peaks near -1 dBFS).
+  const fadeOut = Math.max(0, clipSeconds - 0.25).toFixed(2);
   return [
     `[0:v]${FIT},tpad=stop_mode=clone:stop_duration=${hold.toFixed(2)}[v]`,
     `[v][1:v]overlay=0:0:shortest=1:enable='gte(t,${noteFrom.toFixed(2)})',format=yuv420p[out]`,
-    `[0:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,apad=pad_dur=${hold.toFixed(2)}[aud]`,
+    `[0:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=-2dB,afade=t=in:d=0.12,afade=t=out:st=${fadeOut}:d=0.25,apad=pad_dur=${hold.toFixed(2)}[aud]`,
   ].join(";");
 }
 
@@ -198,7 +205,7 @@ export async function renderVideo(options: {
       "-i",
       note,
       "-filter_complex",
-      segmentFilter(plan.noteFrom, plan.hold),
+      segmentFilter(plan.noteFrom, plan.hold, plan.to - plan.from),
       "-map",
       "[out]",
       "-map",
