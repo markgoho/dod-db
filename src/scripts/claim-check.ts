@@ -388,7 +388,17 @@ async function main() {
       draft: args.draft,
     });
     const description = out.replace(/\.mp4$/, ".description.txt");
-    await Bun.write(description, descriptionText(metadata, toRender));
+    // Once published, the description points to the site page's sources.
+    const publication = Bun.file(
+      stagePath(videoId, "claims").replace(/claims\.json$/, "publication.json"),
+    );
+    const sourcesUrl = (await publication.exists())
+      ? `https://metadataoverdogma.fyi/claim-checks/${(await publication.json()).slug}/`
+      : undefined;
+    await Bun.write(
+      description,
+      descriptionText(metadata, toRender, sourcesUrl),
+    );
     await Bun.write(
       out.replace(/\.mp4$/, ".sources.txt"),
       sourcesText(metadata, toRender),

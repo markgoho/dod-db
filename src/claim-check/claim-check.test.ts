@@ -4,6 +4,7 @@ import { credibleSources, isCredible } from "./credible-sources.js";
 import { isDuplicate } from "./extract-claims.js";
 import { chunkTurns, clock } from "./format-transcript.js";
 import { extractJson } from "./gemini.js";
+import { excerpt } from "./hugo-page.js";
 import {
   firstCheckFlags as isFlagged,
   flagState,
@@ -293,4 +294,36 @@ test("an approved contested claim shows", () => {
   expect(
     flagState({ ...contested, review: { status: "approved" as const } }),
   ).toEqual({ flagged: true, contested: true });
+});
+
+const w = (text: string, start: number, speaker = "A") => ({
+  text,
+  start,
+  end: start + 400,
+  speaker,
+});
+
+describe("Claim Check page excerpt", () => {
+  const words = [
+    w("Earlier.", 0, "B"),
+    w("Some", 1000),
+    w("context", 1500),
+    w("here.", 2000),
+    w("The", 3000),
+    w("claim", 3500),
+    w("is", 4000),
+    w("made.", 4500),
+    w("After", 5000),
+    w("that.", 5500),
+  ];
+  test("runs from the sentence before the claim to the end of its own", () => {
+    const claim = { ...sampleClaims.claims[0]!, start: 3500, end: 4200 };
+    expect(excerpt(claim, words, new Map([["A", "Dr Sample"]]))).toEqual([
+      {
+        speaker: "Dr Sample",
+        start: 1,
+        text: "Some context here. The claim is made.",
+      },
+    ]);
+  });
 });

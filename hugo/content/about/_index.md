@@ -18,6 +18,10 @@ Scholarship Pages are this site's own work, not the show's, and the Hosts have n
 
 Every citation is checked twice, independently, before a page is published: the source is opened at the address given, the quoted passage is found word for word at its page or timestamp, and the page's wording is held to no more than the source says. A citation that can't be confirmed is cut. These checks are done with AI tools, not by a scholar. Each page shows the date its sources were read. The Timeline follows the same rules, entry by entry.
 
+## Claim Checks {#claim-checks}
+
+[Claim Checks](/claim-checks/) look at claims made in Christian apologetics videos, outside the show. Like Scholarship Pages, they are this site's own work, not the show's, and the Hosts have not reviewed them. Every factual claim in a video is checked by an AI model against published scholarship, reference works and our Scholarship Pages; a second model from another lab checks each flagged claim again without seeing the first verdict, and only claims both flag are kept. Each note must rest on at least one credible source (a scholarly publisher or journal, a university, a reference work, a museum or mainstream news) whose link works; advocacy sites on either side don't count. A person reviews every note before it is published. Each Claim Check has a short video of the flagged moments with a note on screen, and a page here with the speaker's words, the note and its sources.
+
 ## Disclaimer
 
 This is an independent fan project. It is not affiliated with, endorsed by, or officially connected to Data Over Dogma, Dan McClellan, or Dan Beecher. All podcast content remains the property of its original creators.

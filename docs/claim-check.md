@@ -59,3 +59,7 @@ bun run claim-check <id> --from=render --reject=c012,c030 --note='c010:New note 
 `--approve=all` approves every flagged claim still pending; rejections stick. The viewer (`bun run claim-check:view <id>`) is an alternative: export its claims.json over `data/claim-checks/<id>/claims.json`.
 
 Every note names a real person, so don't publish without a review. Models over-call fallacies, and a "consensus" claim needs a source that actually says so.
+
+## Publish
+
+`bun run src/scripts/claim-check-publish.ts <id> --youtube=<supercut id> --slug=<slug>` freezes what went out (each claim's number and supercut offset) in `publication.json` and writes the site page, `/claim-checks/<slug>/`: each note with the speaker's words around it (click to play the original there) and its sources. The page never carries the whole transcript. Artwork (channel banner, avatar, thumbnail) renders from `src/claim-check/art/` with `src/scripts/claim-check-art.ts`.

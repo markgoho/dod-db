@@ -1,0 +1,33 @@
+{{ define "head-styles" }}
+  {{ $inlineCSS := resources.Get "css/scholarship.css" | resources.Minify }}
+  <style>{{ $inlineCSS.Content | safeCSS }}</style>
+{{ end }}
+
+{{ define "main" }}
+  {{/* The card list is the Scholarship index's: one list style site-wide. */}}
+  <section class="scholarship-page scholarship-page--index">
+    <header class="page-hero">
+      <h1 class="page-hero__title">{{ .Title }}</h1>
+      <div class="page-hero__description panel panel--muted">
+        <p>{{ .Description }}</p>
+        <p>
+          <strong>The site’s own work, AI-assisted, not the show’s.</strong>
+          <a href="/about/#claim-checks">How Claim Checks are made</a>
+        </p>
+      </div>
+    </header>
+    <ul class="scholarship-cards" role="list">
+      {{ range .Pages.ByDate.Reverse }}
+        <li class="scholarship-card panel">
+          <h2 class="scholarship-card__title">
+            <a class="scholarship-card__link" href="{{ .RelPermalink }}"
+              >{{ .Title }}</a
+            >
+          </h2>
+          <p>{{ .Description }}</p>
+          <p class="scholarship-card__teaser">{{ .Params.originalTitle }}</p>
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+{{ end }}

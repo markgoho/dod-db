@@ -43,6 +43,20 @@ The final render checks sources: only credible sources count, and their links mu
 
 Done when the final `.mp4` and `.description.txt` exist without `-draft` in the name.
 
-## 4. Land
+## 4. Upload
 
-Commit `data/claim-checks/<id>/` (stage files and viewer; media is gitignored) and push. The user uploads to YouTube by hand: the video, with the description file's text as its description.
+In YouTube Studio, read the channel name on screen before anything is uploaded: it must be **Metadata Over Dogma**, not the personal channel. The user picks the video file (it is too big for the browser tool); fill in:
+
+- Title: `Fact-Checking <speaker> on <show>: <N> Claims` (name and show first, under 70 characters).
+- Description: the `.description.txt` text. Sources don't fit in YouTube's 5,000 characters; they live on the site page it links to.
+- Thumbnail: `bun run src/scripts/claim-check-art.ts thumbnail <id> --at=<seconds>` (an untouched frame with our text; never an AI-redrawn face). Studio's thumbnail input rejects files set by the browser tool: the user uploads it.
+- Not made for kids, no paid promotion, AI use: No (the footage is real and unaltered), Education, English, remixing off, automatic concepts and places off.
+- Visibility: Private, until the site page is live.
+
+## 5. Publish the page
+
+```bash
+bun run src/scripts/claim-check-publish.ts <id> --youtube=<supercut id> --slug=<speaker>-<show>
+```
+
+Freezes the numbering in `data/claim-checks/<id>/publication.json` (the numbers are burned into the video; never renumber) and writes `hugo/content/claim-checks/<slug>.md`. Re-run `--from=render` without re-uploading only to refresh the description text: its sources link now points to the page. Check the page at localhost:1313, commit `data/claim-checks/<id>/` and the page, push, check the deploy, then paste the new description into Studio and make the video Public.

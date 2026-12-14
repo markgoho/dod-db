@@ -9,7 +9,7 @@ import type { Claim, Speakers, VideoMetadata } from "./schemas.js";
 
 export const FRAME = { width: 1920, height: 1080 };
 
-const VERDICT_LABEL: Record<string, string> = {
+export const VERDICT_LABEL: Record<string, string> = {
   false: "False",
   "contrary-to-consensus": "Against scholarly consensus",
   misleading: "Misleading",

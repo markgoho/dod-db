@@ -144,6 +144,10 @@ _Avoid_: Consensus page
 One **Scholarship Page** statement at its own URL (`/scholarship/<slug>/<id>/`), generated from the page and made to be shared: its link preview shows the question, the short answer and the question's card image.
 _Avoid_: Permalink, share page
 
+**Claim Check**:
+The site's fact-check of claims made in one apologetics video outside the show: a supercut of the flagged moments with an on-screen note each, and a page pairing each note with the speaker's words and its sources. The site's own work, never the show's.
+_Avoid_: Fact-check, debunk
+
 **Timeline**:
 The **Synthesis Page** that places events and the composition of **Scriptural Books** by the dates **External Sources** give, as **Timeline Entries**.
 _Avoid_: Chronology, dating page
