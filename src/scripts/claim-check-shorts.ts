@@ -5,7 +5,8 @@
  *   bun run src/scripts/claim-check-shorts.ts <videoId> [--only=34,3] [--reframe]
  *
  * The crop for each claim is cached in framing.json; --reframe asks the
- * vision model again.
+ * vision model again. Mark's recorded answer for Short n is read from
+ * data/claim-checks/.media/<videoId>/shorts/voice-<n>.m4a when it exists.
  */
 
 import { copyFile, mkdir } from "node:fs/promises";
@@ -68,7 +69,7 @@ const outDir = path.join("data/claim-checks/.media", videoId, "shorts");
 await mkdir(outDir, { recursive: true });
 const exportDir = process.env.CLAIM_CHECK_EXPORT_DIR;
 
-for (const { n, hook } of shorts.shorts) {
+for (const { n, hook, script, spoken, cards } of shorts.shorts) {
   if (only && !only.includes(n)) continue;
   const id = publication.claims.find(c => c.n === n)?.id;
   const claim = claims.find(c => c.id === id);
@@ -92,7 +93,17 @@ for (const { n, hook } of shorts.shorts) {
   console.log(`#${n} ${claim.id}: rendering...`);
   const url = `${pageUrl}#claim-${n}`;
   const out = path.resolve(outDir, `${videoId}-short-${n}.mp4`);
+  const voiceFile = path.resolve(outDir, `voice-${n}.m4a`);
+  const text = spoken ?? script;
+  const voice =
+    text && (await Bun.file(voiceFile).exists())
+      ? { file: voiceFile, spoken: text, cards }
+      : undefined;
+  console.log(
+    `  ${voice ? "with the recorded answer" : "no recording: note only"}`,
+  );
   await renderShort({
+    voice,
     claim,
     n,
     hook,
@@ -102,9 +113,9 @@ for (const { n, hook } of shorts.shorts) {
     videoFile: metadata.videoFile,
     out,
   });
-  const text = out.replace(/\.mp4$/, ".txt");
+  const upload = out.replace(/\.mp4$/, ".txt");
   await Bun.write(
-    text,
+    upload,
     shortUploadText({
       claim,
       n,
@@ -119,7 +130,7 @@ for (const { n, hook } of shorts.shorts) {
     const to = path.join(exportDir, "Shorts");
     await mkdir(to, { recursive: true });
     await copyFile(out, path.join(to, path.basename(out)));
-    await copyFile(text, path.join(to, path.basename(text)));
+    await copyFile(upload, path.join(to, path.basename(upload)));
   }
   console.log(`  ✓ ${out}`);
 }

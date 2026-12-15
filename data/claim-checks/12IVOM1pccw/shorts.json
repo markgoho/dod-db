@@ -3,28 +3,103 @@
   "shorts": [
     {
       "n": 34,
-      "hook": "Did 34 million watts make the Shroud?",
-      "script": "I looked for that 34 million watts number, and I couldn't find it in any peer-reviewed study. The laser tests people point to used small tabletop pulses. And 34 million watts is way less than the energy we have on Earth, not four times more."
+      "hook": "Did 34 trillion watts make the Shroud?",
+      "script": "He said 34 trillion watts was four times the energy we have on Earth. But the sunlight hitting Earth is about 170,000 trillion watts all the time, so that's around 5,000 times more, not a quarter. And watts measure power, not energy, so the comparison doesn't really work anyway.",
+      "spoken": "He said 34 trillion watts was four times the energy we have on Earth. But the sunlight hitting Earth is about 170,000 trillion watts all the time, so that's around 5,000 times more, not a quarter. And watts measure power, not energy. So, the comparison doesn't really work anyway.",
+      "cards": [
+        {
+          "cue": "sunlight",
+          "said": "4× the energy we have on Earth",
+          "big": "170,000 trillion W",
+          "label": "Sunlight reaching Earth, all the time: about 5,000 times 34 trillion",
+          "source": "NASA Earth Observatory: about 340 W/m² averaged over the globe"
+        },
+        {
+          "cue": "power",
+          "big": "Watts = power",
+          "label": "Energy per second, not an amount of energy",
+          "source": "SI unit definition"
+        }
+      ]
     },
     {
       "n": 3,
       "hook": "Isaiah scroll: only spelling differences?",
-      "script": "The Great Isaiah Scroll is amazing, but it has over 2,600 differences from the Hebrew text our Bibles are based on. Some of those are whole verses missing or added, so it's a lot more than spelling."
+      "script": "The Great Isaiah Scroll is amazing, but it has over 2,600 differences from the Hebrew text our Bibles are based on. Some of those are whole verses missing or added, so it's a lot more than spelling.",
+      "spoken": "Ah, yes, the Great Isaiah Scroll is amazing, but it has over 2,600 differences from the Hebrew text our Bibles are based on. Some of those are whole verses missing or added, so it's a lot more than spelling.",
+      "cards": [
+        {
+          "cue": "2,600",
+          "said": "Just spelling differences",
+          "big": "2,600+",
+          "label": "variants between the Great Isaiah Scroll and the Masoretic Text",
+          "source": "Isaiah Scroll, Wikipedia, citing the Israel Museum"
+        },
+        {
+          "cue": "verses",
+          "big": "Whole verses",
+          "label": "missing, like the end of Isaiah 2:9 and all of 2:10",
+          "source": "Isaiah Scroll, Wikipedia"
+        }
+      ]
     },
     {
       "n": 14,
       "hook": "40% of Rome were slaves?",
-      "script": "Most historians put slaves at around 10 to 20 percent of the empire, maybe 20 to 30 in Italy. And the ancient sources say Caesar enslaved about a million Gauls, not 7 million."
+      "script": "Most historians put slaves at around 10 to 20 percent of the empire, maybe 20 to 30 in Italy. And the ancient sources say Caesar enslaved about a million Gauls, not 7 million.",
+      "spoken": "Most historians put slaves at around 10 to 20 percent of the Empire, maybe 20 to 30 percent in Italy. And the ancient sources say Caesar enslaved about a million Gauls, not 7 million.",
+      "cards": [
+        {
+          "cue": "Italy",
+          "said": "40% of the Empire",
+          "big": "20–30%",
+          "label": "Roman Italy, the high end. Empire-wide estimates run lower",
+          "source": "Slavery in ancient Rome, Wikipedia"
+        },
+        {
+          "cue": "Caesar",
+          "said": "7 million slaves",
+          "big": "About 1 million",
+          "label": "Gauls captured or enslaved, by the ancient count of Plutarch and Appian",
+          "source": "Gallic Wars, Wikipedia"
+        }
+      ]
     },
     {
       "n": 32,
       "hook": "Did science overturn the Shroud's carbon date?",
-      "script": "I read the 2019 paper he's talking about. It says the carbon dating data doesn't look consistent and the method should be looked at again, but it doesn't say what caused that. It never says the piece came from somewhere other than the Shroud."
+      "script": "I read the 2019 paper he's talking about. It says the carbon dating data doesn't look consistent and the method should be looked at again, but it doesn't say what caused that. It never says the piece came from somewhere other than the Shroud.",
+      "spoken": "I read the 2019 paper he's talking about. It says the carbon dating data doesn't look consistent. And the method should be looked at again, but it doesn't say what caused that. It never says the piece came from somewhere other than the Shroud.",
+      "cards": [
+        {
+          "cue": "consistent",
+          "said": "Proved the sample isn't homogeneous with the Shroud",
+          "big": "“Homogeneity is lacking”",
+          "label": "in the data, and “the procedure should be reconsidered.” No cause named.",
+          "source": "Casabianca et al., Archaeometry, 2019"
+        }
+      ]
     },
     {
       "n": 23,
       "hook": "The first Jesus book to hit #1?",
-      "script": "Congrats on the number one, seriously. But Killing Jesus and Zealot were both number one on the New York Times nonfiction list back in 2013, so a Jesus book at the top wasn't unheard of."
+      "script": "Congrats on the number one, seriously. But Killing Jesus and Zealot were both number one on the New York Times nonfiction list back in 2013, so a Jesus book at the top wasn't unheard of.",
+      "spoken": "Hey, congrats on the number one, seriously! But Killing Jesus and Zealot were both number one on the New York Times nonfiction list back in 2013. So a Jesus book at the top wasn't unheard of.",
+      "cards": [
+        {
+          "cue": "Killing",
+          "said": "Unheard of for a book about Jesus",
+          "big": "#1  Killing Jesus",
+          "label": "New York Times nonfiction, from Oct 13, 2013",
+          "source": "NYT print & e-book list, via Wikipedia"
+        },
+        {
+          "cue": "Zealot",
+          "big": "#1  Zealot",
+          "label": "New York Times nonfiction, from Aug 11, 2013",
+          "source": "NYT print & e-book list, via Wikipedia"
+        }
+      ]
     }
   ]
 }

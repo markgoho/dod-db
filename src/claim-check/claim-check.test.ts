@@ -19,6 +19,7 @@ import {
 } from "./render-video.js";
 import type { Utterance } from "./schemas.js";
 import { findRelevant, loadScholarship } from "./scholarship-context.js";
+import { cueTime, timeWords } from "./shorts.js";
 import { anchorWindowTimes, parseClock } from "./transcribe.js";
 
 function timed(speaker: string, start: number, text: string): Utterance {
@@ -325,5 +326,32 @@ describe("Claim Check page excerpt", () => {
         text: "Some context here. The claim is made.",
       },
     ]);
+  });
+});
+
+describe("timeWords", () => {
+  test("pins a pause to the punctuation nearest it, and stays inside the speech", () => {
+    // "One two three." then a pause, then "Four five six."
+    const words = timeWords("One two three. Four five six.", [
+      [0, 1.5],
+      [2.5, 4],
+    ]);
+    expect(words.map(word => word.text)).toEqual([
+      "One",
+      "two",
+      "three.",
+      "Four",
+      "five",
+      "six.",
+    ]);
+    expect(words[2]!.end).toBeCloseTo(1.5);
+    expect(words[3]!.start).toBeCloseTo(2.5);
+    expect(words.at(-1)!.end).toBeCloseTo(4);
+    for (const word of words) expect(word.end).toBeGreaterThan(word.start);
+  });
+
+  test("finds a card's cue by its first spoken word", () => {
+    const words = timeWords("Caesar enslaved about a million Gauls.", [[1, 4]]);
+    expect(cueTime(words, "million")).toBeGreaterThan(cueTime(words, "Caesar"));
   });
 });
