@@ -172,6 +172,14 @@
   margin: 0;
 }
 
+.claim-card__correction {
+  border-inline-start: var(--border-width-sm) solid var(--color-accent);
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
+  margin: 0;
+  padding-inline-start: var(--space-xs);
+}
+
 .claim-card__said {
   color: var(--color-text-muted);
   font-size: var(--step--1);

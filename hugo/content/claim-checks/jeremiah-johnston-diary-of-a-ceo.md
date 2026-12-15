@@ -556,7 +556,8 @@ claims:
     verdict: "False"
     verdictKey: "false"
     fallacies: []
-    note: "Johnston's book did reach #1 on a NYT list, but 'Killing Jesus' and 'Zealot' both hit #1 on the NYT Hardcover Nonfiction list in 2013."
+    note: "Johnston’s book did reach #1 on a NYT list, but ‘Killing Jesus’ and ‘Zealot’ both hit #1 on the NYT nonfiction list in 2013."
+    correction: "Corrected Dec 14, 2026. The note in the video says the Hardcover Nonfiction list. We can confirm Killing Jesus there, but Zealot only on the combined print and e-book nonfiction list, from Aug 11, 2013."
     start: 5270.76
     end: 5281
     clock: 1:27:50
@@ -569,10 +570,10 @@ claims:
         text: "You know, we went through a challenge recently with one of our kids. And as the Lord blessed my book hit the New York Times Number 1 New York Times bestseller list. And it was unheard of for a book about Jesus to be."
         clock: 1:27:47
     sources:
-      - title: "NYT Hardcover Nonfiction Best Sellers, Oct 13, 2013"
-        url: https://www.nytimes.com/books/best-sellers/2013/10/13/hardcover-nonfiction/
-      - title: "NYT Hardcover Nonfiction Best Sellers, Aug 4, 2013"
-        url: https://www.nytimes.com/books/best-sellers/2013/08/04/hardcover-nonfiction/
+      - title: "List of The New York Times number-one books of 2013 (nonfiction: Zealot from Aug 11, Killing Jesus from Oct 13)"
+        url: https://en.wikipedia.org/wiki/List_of_The_New_York_Times_number-one_books_of_2013
+      - title: "Killing Jesus (cites the NYT Hardcover Nonfiction list, Oct 13, 2013)"
+        url: https://en.wikipedia.org/wiki/Killing_Jesus
   - "n": 24
     id: c044
     verdict: Against scholarly consensus
@@ -844,7 +845,8 @@ claims:
     verdict: "False"
     verdictKey: "false"
     fallacies: []
-    note: "No peer-reviewed study reports 34 million watts at the Shroud's formation. Di Lazzaro's laser used tabletop pulses; watts measure power, not energy."
+    note: "Sunlight reaching Earth is about 170,000 trillion watts, some 5,000 times his 34 trillion. And watts measure power, not energy."
+    correction: "Corrected Dec 14, 2026. Our transcript misheard “34 trillion watts” as 34 million, and the note in the video answers that wrong number. His claim is still wrong, as this note says."
     start: 7547.98
     end: 7557.15
     clock: 2:05:47
@@ -854,9 +856,11 @@ claims:
     excerpt:
       - speaker: Dr Jeremiah Johnston
         start: 7542.42
-        text: "The light energy picked power at a speed of a fortieth of a billionth of a second. 34,000,000, Watts of energy traveling at a fortieth of a Billionth of a second. It's four times the amount of energy we have on Earth."
+        text: "The light energy picked power at a speed of a fortieth of a billionth of a second. 34 trillion Watts of energy traveling at a fortieth of a Billionth of a second. It's four times the amount of energy we have on Earth."
         clock: 2:05:42
     sources:
+      - title: "Climate and Earth’s Energy Budget (NASA Earth Observatory): about 340 W/m² of sunlight, averaged over the globe"
+        url: https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget
       - title: Superficial and Shroud-like coloration of linen by short laser pulses in the vacuum ultraviolet
         url: https://opg.optica.org/ao/abstract.cfm?uri=ao-51-36-8567
   - "n": 35

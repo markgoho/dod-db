@@ -3527,14 +3527,14 @@
         ],
         "published": [
           {
-            "title": "NYT Hardcover Nonfiction Best Sellers, Oct 13, 2013",
-            "url": "https://www.nytimes.com/books/best-sellers/2013/10/13/hardcover-nonfiction/",
-            "origin": "model"
+            "title": "List of The New York Times number-one books of 2013 (nonfiction: Zealot from Aug 11, Killing Jesus from Oct 13)",
+            "url": "https://en.wikipedia.org/wiki/List_of_The_New_York_Times_number-one_books_of_2013",
+            "origin": "web"
           },
           {
-            "title": "NYT Hardcover Nonfiction Best Sellers, Aug 4, 2013",
-            "url": "https://www.nytimes.com/books/best-sellers/2013/08/04/hardcover-nonfiction/",
-            "origin": "model"
+            "title": "Killing Jesus (cites the NYT Hardcover Nonfiction list, Oct 13, 2013)",
+            "url": "https://en.wikipedia.org/wiki/Killing_Jesus",
+            "origin": "web"
           }
         ]
       },
@@ -3582,7 +3582,9 @@
       },
       "flagged": true,
       "review": {
-        "status": "approved"
+        "status": "approved",
+        "noteText": "Johnston’s book did reach #1 on a NYT list, but ‘Killing Jesus’ and ‘Zealot’ both hit #1 on the NYT nonfiction list in 2013.",
+        "correction": "Corrected Dec 14, 2026. The note in the video says the Hardcover Nonfiction list. We can confirm Killing Jesus there, but Zealot only on the combined print and e-book nonfiction list, from Aug 11, 2013."
       }
     },
     {
@@ -5614,7 +5616,7 @@
     {
       "id": "c066",
       "speaker": "Dr Jeremiah Johnston",
-      "quote": "34,000,000, Watts of energy traveling at a fortieth of a Billionth of a second. It's four times the amount of energy we have on Earth.",
+      "quote": "34 trillion watts of energy traveling at a fortieth of a billionth of a second. It's four times the amount of energy we have on Earth.",
       "claim": "Forming the Shroud image required 34 million watts of light energy in one fortieth of a billionth of a second, which is four times the amount of energy available on Earth.",
       "kind": "scientific",
       "argumentRole": "Argues the Shroud image was created by a supernatural burst of light at the resurrection",
@@ -5658,6 +5660,11 @@
           }
         ],
         "published": [
+          {
+            "title": "Climate and Earth’s Energy Budget (NASA Earth Observatory): about 340 W/m² of sunlight, averaged over the globe",
+            "url": "https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget",
+            "origin": "web"
+          },
           {
             "title": "Superficial and Shroud-like coloration of linen by short laser pulses in the vacuum ultraviolet",
             "url": "https://opg.optica.org/ao/abstract.cfm?uri=ao-51-36-8567",
@@ -5719,7 +5726,9 @@
       },
       "flagged": true,
       "review": {
-        "status": "approved"
+        "status": "approved",
+        "noteText": "Sunlight reaching Earth is about 170,000 trillion watts, some 5,000 times his 34 trillion. And watts measure power, not energy.",
+        "correction": "Corrected Dec 14, 2026. Our transcript misheard “34 trillion watts” as 34 million, and the note in the video answers that wrong number. His claim is still wrong, as this note says."
       }
     },
     {

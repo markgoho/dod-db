@@ -119,6 +119,7 @@ export function claimCheckPage(options: {
       verdictKey: check.verdict,
       fallacies: check.fallacies.map(f => f.name),
       note: noteText(claim),
+      correction: claim.review.correction,
       start: claim.start / 1000,
       end: claim.end / 1000,
       clock: clock(claim.start / 1000),

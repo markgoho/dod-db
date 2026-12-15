@@ -77,6 +77,9 @@
                 <span class="claim-card__clock">▶ {{ .supercutClock }}</span>
               </a>
               <p class="claim-card__note">{{ .note }}</p>
+              {{ with .correction }}
+                <p class="claim-card__correction">{{ . }}</p>
+              {{ end }}
               <details class="claim-card__said" data-pagefind-ignore>
                 <summary>What was said</summary>
                 <p>

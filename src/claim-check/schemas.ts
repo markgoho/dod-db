@@ -203,6 +203,8 @@ export const ClaimSchema = z.object({
       headline: z.string().optional(),
       explanation: z.string().optional(),
       noteText: z.string().optional(),
+      /** A dated correction shown under the note, once the video's note is known to be wrong. */
+      correction: z.string().optional(),
     })
     .default({ status: "pending" }),
 });
