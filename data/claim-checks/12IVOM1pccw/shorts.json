@@ -1,10 +1,30 @@
 {
   "subject": "Dr Jeremiah Johnston is the man with glasses, short light hair and a dark shirt; the other man, Steven Bartlett, has a beard and dark hair",
   "shorts": [
-    { "n": 34, "hook": "Did 34 million watts make the Shroud?" },
-    { "n": 3, "hook": "Isaiah scroll: only spelling differences?" },
-    { "n": 14, "hook": "40% of Rome were slaves?" },
-    { "n": 32, "hook": "Did science overturn the Shroud's carbon date?" },
-    { "n": 23, "hook": "The first Jesus book to hit #1?" }
+    {
+      "n": 34,
+      "hook": "Did 34 million watts make the Shroud?",
+      "script": "So I looked for that 34 million watts number, and I couldn't find it in any peer-reviewed study. The laser tests people point to used small tabletop pulses. And 34 million watts is way less than the energy we have on Earth, not four times more."
+    },
+    {
+      "n": 3,
+      "hook": "Isaiah scroll: only spelling differences?",
+      "script": "The Great Isaiah Scroll is amazing, but it has over 2,600 differences from the Hebrew text our Bibles are based on. Some of those are whole verses missing or added, so it's a lot more than spelling."
+    },
+    {
+      "n": 14,
+      "hook": "40% of Rome were slaves?",
+      "script": "Most historians put slaves at around 10 to 20 percent of the empire, maybe 20 to 30 in Italy. And the ancient sources say Caesar enslaved about a million Gauls, not 7 million."
+    },
+    {
+      "n": 32,
+      "hook": "Did science overturn the Shroud's carbon date?",
+      "script": "I read the 2019 paper he's talking about. It says the carbon dating samples look inconsistent and the method should be looked at again, but the authors say they don't know why. They didn't prove the piece was different from the rest of the Shroud."
+    },
+    {
+      "n": 23,
+      "hook": "The first Jesus book to hit #1?",
+      "script": "Congrats on the number one, seriously. But Killing Jesus and Zealot were both number one on the New York Times nonfiction list back in 2013, so a Jesus book at the top wasn't unheard of."
+    }
   ]
 }

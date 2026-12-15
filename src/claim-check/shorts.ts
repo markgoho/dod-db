@@ -35,6 +35,8 @@ export const ShortsFileSchema = z.object({
       n: z.number(),
       /** The question at the top: a few words, posed, not answered. */
       hook: z.string(),
+      /** The voice-over for the refutation, in Mark's voice, about 10 seconds. */
+      script: z.string().optional(),
     }),
   ),
 });
