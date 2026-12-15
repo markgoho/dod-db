@@ -63,3 +63,16 @@ Every note names a real person, so don't publish without a review. Models over-c
 ## Publish
 
 `bun run src/scripts/claim-check-publish.ts <id> --youtube=<supercut id> --slug=<slug>` freezes what went out (each claim's number and supercut offset) in `publication.json` and writes the site page, `/claim-checks/<slug>/`: each note with the speaker's words around it (click to play the original there) and its sources. The page never carries the whole transcript. Artwork (channel banner, avatar, thumbnail) renders from `src/claim-check/art/` with `src/scripts/claim-check-art.ts`.
+
+## Shorts
+
+`bun run src/scripts/claim-check-shorts.ts <id>` renders one vertical Short per entry in `shorts.json`:
+
+- **The claim:** the clip, cropped to 4:5 around the apologist (`framing.json` caches the crop per camera shot) and captioned word by word.
+- **The verdict:** the frame holds under it.
+- **The answer:** with a recording at `.media/<id>/shorts/voice-<n>.m4a`, Mark's recorded answer plays over the blurred frame. Its captions are timed from the pauses in the recording, so no audio leaves the machine, and an evidence card comes in as each fact is named.
+- **The end card**, pointing to the sources.
+
+Without a recording, the held frame shows the supercut's note instead.
+
+A note found wrong after publishing keeps its number. `review.noteText` replaces it on the page, and `review.correction` says what changed and when.
