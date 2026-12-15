@@ -24,7 +24,7 @@ import type { Claim, ClaimsFile, Speakers, VideoMetadata } from "./schemas.js";
 
 export type RenderMode = "supercut";
 
-const FPS = 30;
+export const FPS = 30;
 const LEAD_IN_MS = 2000;
 const TAIL_MS = 800;
 const TITLE_SECONDS = 5;
@@ -117,7 +117,7 @@ async function lowerThirdBusy(
   return [...log.matchAll(/YAVG=([\d.]+)/g)].some(m => Number(m[1]) > 170);
 }
 
-async function run(args: string[]): Promise<void> {
+export async function run(args: string[]): Promise<void> {
   const proc = Bun.spawn(
     ["ffmpeg", "-y", "-hide_banner", "-v", "error", ...args],
     { stdout: "inherit", stderr: "inherit" },
@@ -126,24 +126,25 @@ async function run(args: string[]): Promise<void> {
   if (code !== 0) throw new Error(`ffmpeg exited ${code}`);
 }
 
-async function photograph(
+export async function photograph(
   html: string,
   dir: string,
   name: string,
   transparent = false,
+  size: { width: number; height: number } = FRAME,
 ): Promise<string> {
   const htmlPath = path.resolve(dir, `${name}.html`);
   const pngPath = path.resolve(dir, `${name}.png`);
   await Bun.write(htmlPath, html);
   await screenshot(`file://${htmlPath}`, pngPath, {
-    ...FRAME,
+    ...size,
     scale: 1,
     transparent,
   });
   return pngPath;
 }
 
-const ENCODE = [
+export const ENCODE = [
   "-c:v",
   "libx264",
   "-preset",
