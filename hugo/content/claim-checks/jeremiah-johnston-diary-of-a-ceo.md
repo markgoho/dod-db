@@ -803,6 +803,8 @@ claims:
         text: "My friend Tristan Casio Blanca gets access to what they actually tested. And in the same Oxford Journal that did the carbon dating, they published in the Journal of Archaeometry, which we can put in the show notes. And they proved, and this was co authored by I think, five or six, six scientists, that the piece that they carbon dated is not homogeneous with the Shroud itself."
         clock: 2:02:58
     sources:
+      - title: "Radiocarbon Dating of the Turin Shroud: New Evidence from Raw Data (Archaeometry, 2019)"
+        url: https://doi.org/10.1111/arcm.12467
       - title: "An instructive inter-laboratory comparison: The 1988 radiocarbon dating of the Shroud of Turin (JAS Reports, 2019)"
         url: https://doi.org/10.1016/j.jasrep.2019.102015
       - title: "Analysis of textile fragments from the 1988 radiocarbon samples of the Turin Shroud (npj Heritage Science, 2026)"
