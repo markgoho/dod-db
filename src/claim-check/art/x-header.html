@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+  <head>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@1,700;1,900&family=Work+Sans:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- X header, 1500x500: the YouTube banner scaled down, the site's hero
+         panel over the Gemini-drawn shelf (banner-shelf.jpg). -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1500px;
+        height: 500px;
+        overflow: hidden;
+      }
+      body {
+        background: url("banner-shelf.jpg") center / 1500px auto;
+        font-family: "Work Sans", sans-serif;
+        color: hsl(8, 18%, 7%);
+        display: grid;
+        place-items: center;
+      }
+      .panel {
+        box-sizing: border-box;
+        width: 640px;
+        margin: -8px 0 0 -8px;
+        padding: 30px 38px 28px;
+        background: hsl(24, 45%, 98%);
+        border: 4px solid hsl(8, 18%, 7%);
+        box-shadow: 8px 8px 0 hsl(8, 18%, 7%);
+      }
+      .title {
+        margin: 0;
+        font-family: Epilogue;
+        font-style: italic;
+        font-weight: 900;
+        text-transform: uppercase;
+        font-size: 60px;
+        line-height: 0.95;
+        letter-spacing: -0.035em;
+        text-shadow: 3px 3px 0 hsl(47, 100%, 58%);
+      }
+      .subtitle {
+        margin: 14px 0 0;
+        font-family: Epilogue;
+        font-style: italic;
+        font-weight: 700;
+        font-size: 17px;
+        text-transform: uppercase;
+        text-wrap: balance;
+        color: hsl(12, 11%, 44%);
+      }
+      .url {
+        margin: 14px 0 0;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: hsl(10, 60%, 31%);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      <h1 class="title">Metadata<br />over Dogma</h1>
+      <p class="subtitle">
+        An unofficial companion guide to the Data Over Dogma podcast
+      </p>
+      <p class="url">metadataoverdogma.fyi</p>
+    </div>
+  </body>
+</html>

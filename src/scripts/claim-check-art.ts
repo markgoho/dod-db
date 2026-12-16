@@ -1,7 +1,7 @@
 /**
  * Render Claim Check artwork from the HTML templates in src/claim-check/art
  * (site fonts and colours, plus Gemini-drawn art kept beside them): the
- * YouTube channel banner and avatar, and a video's thumbnail from an
+ * YouTube channel banner and avatar, the X header, and a video's thumbnail from an
  * untouched frame of the original.
  *
  * Usage:
@@ -46,6 +46,7 @@ if (what === "channel") {
   for (const [name, w, h] of [
     ["youtube-banner", 2560, 1440],
     ["youtube-avatar", 800, 800],
+    ["x-header", 1500, 500],
   ] as const) {
     // The templates use Gemini-drawn art that sits beside them.
     await render(
