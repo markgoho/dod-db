@@ -2,12 +2,13 @@
 <html>
   <head>
     <link
-      href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,700;0,900;1,700;1,900&family=Work+Sans:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@1,700;1,900&family=Work+Sans:wght@700&display=swap"
       rel="stylesheet"
     />
-    <!-- Channel banner in the site's look: rotated halftone page, hero panel
-         with a hard shadow, Epilogue title with the amber offset. Everything
-         that must show sits in YouTube's 1546x423 centre safe area. -->
+    <!-- Channel banner: the site's hero panel over a Gemini-drawn shelf
+         (banner-shelf.jpg: old books and scroll on the left, card catalogue,
+         magnifier and chart on the right). The panel sits in YouTube's
+         1546x423 centre safe area, between the two groups of props. -->
     <style>
       html,
       body {
@@ -17,40 +18,20 @@
         overflow: hidden;
       }
       body {
-        background: hsl(20, 36%, 96%);
+        background: url("banner-shelf.jpg") center / cover;
         font-family: "Work Sans", sans-serif;
         color: hsl(8, 18%, 7%);
         display: grid;
         place-items: center;
-        position: relative;
-      }
-      body::before {
-        content: "";
-        position: absolute;
-        inset: -10%;
-        background-image: radial-gradient(
-          circle,
-          hsl(16, 16%, 85%) 0,
-          hsl(16, 16%, 85%) 3px,
-          transparent 3px
-        );
-        background-size: 20px 20px;
-        transform: rotate(-2deg);
       }
       .panel {
-        position: relative;
         box-sizing: border-box;
-        width: 1420px;
-        height: 350px;
+        width: 1000px;
         margin: -12px 0 0 -12px;
-        padding: 0 64px;
+        padding: 44px 56px 40px;
         background: hsl(24, 45%, 98%);
         border: 6px solid hsl(8, 18%, 7%);
         box-shadow: 12px 12px 0 hsl(8, 18%, 7%);
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        gap: 48px;
       }
       .title {
         margin: 0;
@@ -58,8 +39,8 @@
         font-style: italic;
         font-weight: 900;
         text-transform: uppercase;
-        font-size: 98px;
-        line-height: 0.92;
+        font-size: 92px;
+        line-height: 0.95;
         letter-spacing: -0.035em;
         text-shadow: 5px 5px 0 hsl(47, 100%, 58%);
       }
@@ -68,35 +49,14 @@
         font-family: Epilogue;
         font-style: italic;
         font-weight: 700;
-        font-size: 30px;
+        font-size: 26px;
         text-transform: uppercase;
-        letter-spacing: -0.01em;
+        text-wrap: balance;
         color: hsl(12, 11%, 44%);
       }
-      .sections {
-        display: grid;
-        grid-template-columns: repeat(2, auto);
-        gap: 18px;
-      }
-      .sections span {
-        border: 5px solid hsl(8, 18%, 7%);
-        box-shadow: 7px 7px 0 hsl(8, 18%, 7%);
-        background: hsl(24, 45%, 98%);
-        padding: 14px 22px;
-        font-family: Epilogue;
-        font-style: italic;
-        font-weight: 900;
-        font-size: 30px;
-        text-transform: uppercase;
-        text-align: center;
-      }
-      .sections .claim {
-        background: hsl(10, 60%, 31%);
-        color: hsl(24, 45%, 98%);
-      }
       .url {
-        margin: 18px 0 0;
-        font-size: 24px;
+        margin: 14px 0 0;
+        font-size: 22px;
         font-weight: 700;
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -106,19 +66,11 @@
   </head>
   <body>
     <div class="panel">
-      <div>
-        <h1 class="title">Metadata<br />over Dogma</h1>
-        <p class="subtitle">
-          An unofficial companion guide to the Data Over Dogma podcast
-        </p>
-        <p class="url">metadataoverdogma.fyi</p>
-      </div>
-      <div class="sections">
-        <span>Episodes</span>
-        <span>Topics</span>
-        <span>Scholarship</span>
-        <span class="claim">Claim Checks</span>
-      </div>
+      <h1 class="title">Metadata<br />over Dogma</h1>
+      <p class="subtitle">
+        An unofficial companion guide to the Data Over Dogma podcast
+      </p>
+      <p class="url">metadataoverdogma.fyi</p>
     </div>
   </body>
 </html>

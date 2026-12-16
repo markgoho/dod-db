@@ -1,7 +1,8 @@
 /**
  * Render Claim Check artwork from the HTML templates in src/claim-check/art
- * (site fonts and colours, no AI): the YouTube channel banner and avatar, and
- * a video's thumbnail from an untouched frame of the original.
+ * (site fonts and colours, plus Gemini-drawn art kept beside them): the
+ * YouTube channel banner and avatar, and a video's thumbnail from an
+ * untouched frame of the original.
  *
  * Usage:
  *   bun run src/scripts/claim-check-art.ts channel
@@ -46,8 +47,12 @@ if (what === "channel") {
     ["youtube-banner", 2560, 1440],
     ["youtube-avatar", 800, 800],
   ] as const) {
+    // The templates use Gemini-drawn art that sits beside them.
     await render(
-      await Bun.file(path.join(ART, `${name}.html`)).text(),
+      (await Bun.file(path.join(ART, `${name}.html`)).text()).replace(
+        "<html>",
+        `<html><base href="file://${ART}/" />`,
+      ),
       path.join(dir, `${name}.png`),
       w,
       h,

@@ -1,54 +1,9 @@
 <!doctype html>
 <html>
-  <head>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@1,900&display=swap"
-      rel="stylesheet"
-    />
-    <!-- Profile picture: the site's halftone page and title type. YouTube
-         crops it to a circle, so the mark stays inside the middle 70%. -->
-    <style>
-      html,
-      body {
-        margin: 0;
-        width: 800px;
-        height: 800px;
-        overflow: hidden;
-      }
-      body {
-        background: hsl(20, 36%, 96%);
-        color: hsl(8, 18%, 7%);
-        display: grid;
-        place-items: center;
-        position: relative;
-      }
-      body::before {
-        content: "";
-        position: absolute;
-        inset: -10%;
-        background-image: radial-gradient(
-          circle,
-          hsl(16, 16%, 85%) 0,
-          hsl(16, 16%, 85%) 5px,
-          transparent 5px
-        );
-        background-size: 30px 30px;
-        transform: rotate(-2deg);
-      }
-      .mark {
-        position: relative;
-        margin: -12px 0 0 -14px;
-        font-family: Epilogue;
-        font-style: italic;
-        font-weight: 900;
-        font-size: 250px;
-        line-height: 1;
-        letter-spacing: -0.04em;
-        text-shadow: 14px 14px 0 hsl(47, 100%, 58%);
-      }
-    </style>
-  </head>
-  <body>
-    <div class="mark">MOD</div>
+  <!-- Profile picture: avatar-lens.png, drawn by Gemini (a magnifier over a
+       scroll; through the lens the writing becomes a data grid). YouTube
+       crops it to a circle. -->
+  <body style="margin: 0">
+    <img src="avatar-lens.png" width="800" height="800" alt="" />
   </body>
 </html>
