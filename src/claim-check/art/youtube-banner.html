@@ -5,6 +5,9 @@
       href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,700;0,900;1,700;1,900&family=Work+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- Channel banner in the site's look: rotated halftone page, hero panel
+         with a hard shadow, Epilogue title with the amber offset. Everything
+         that must show sits in YouTube's 1546x423 centre safe area. -->
     <style>
       html,
       body {
@@ -14,78 +17,107 @@
         overflow: hidden;
       }
       body {
-        background: linear-gradient(
-          180deg,
-          hsl(20, 36%, 96%) 0%,
-          hsl(20, 21%, 92%) 100%
-        );
+        background: hsl(20, 36%, 96%);
         font-family: "Work Sans", sans-serif;
         color: hsl(8, 18%, 7%);
         display: grid;
         place-items: center;
         position: relative;
       }
-      /* faint ruled lines like a reference page */
       body::before {
         content: "";
         position: absolute;
-        inset: 0;
-        background: repeating-linear-gradient(
-          180deg,
-          transparent 0 47px,
-          hsla(12, 13%, 55%, 0.13) 47px 48px
+        inset: -10%;
+        background-image: radial-gradient(
+          circle,
+          hsl(16, 16%, 85%) 0,
+          hsl(16, 16%, 85%) 3px,
+          transparent 3px
         );
+        background-size: 20px 20px;
+        transform: rotate(-2deg);
       }
-      .safe {
+      .panel {
         position: relative;
-        width: 1546px;
-        height: 423px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
+        box-sizing: border-box;
+        width: 1420px;
+        height: 350px;
+        margin: -12px 0 0 -12px;
+        padding: 0 64px;
+        background: hsl(24, 45%, 98%);
+        border: 6px solid hsl(8, 18%, 7%);
+        box-shadow: 12px 12px 0 hsl(8, 18%, 7%);
+        display: grid;
+        grid-template-columns: 1fr auto;
         align-items: center;
-        text-align: center;
-        gap: 22px;
+        gap: 48px;
       }
-      .mark {
+      .title {
+        margin: 0;
         font-family: Epilogue;
         font-style: italic;
         font-weight: 900;
         text-transform: uppercase;
-        font-size: 118px;
-        letter-spacing: -0.02em;
-        line-height: 1;
-        color: hsl(10, 60%, 31%);
+        font-size: 98px;
+        line-height: 0.92;
+        letter-spacing: -0.035em;
+        text-shadow: 5px 5px 0 hsl(47, 100%, 58%);
       }
-      .rule {
-        width: 220px;
-        height: 8px;
-        background: hsl(47, 100%, 58%);
-      }
-      .tag {
+      .subtitle {
+        margin: 22px 0 0;
         font-family: Epilogue;
         font-style: italic;
         font-weight: 700;
-        font-size: 44px;
+        font-size: 30px;
         text-transform: uppercase;
-        letter-spacing: 0.02em;
-      }
-      .sub {
-        font-size: 28px;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
+        letter-spacing: -0.01em;
         color: hsl(12, 11%, 44%);
+      }
+      .sections {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        gap: 18px;
+      }
+      .sections span {
+        border: 5px solid hsl(8, 18%, 7%);
+        box-shadow: 7px 7px 0 hsl(8, 18%, 7%);
+        background: hsl(24, 45%, 98%);
+        padding: 14px 22px;
+        font-family: Epilogue;
+        font-style: italic;
+        font-weight: 900;
+        font-size: 30px;
+        text-transform: uppercase;
+        text-align: center;
+      }
+      .sections .claim {
+        background: hsl(10, 60%, 31%);
+        color: hsl(24, 45%, 98%);
+      }
+      .url {
+        margin: 18px 0 0;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: hsl(10, 60%, 31%);
       }
     </style>
   </head>
   <body>
-    <div class="safe">
-      <div class="mark">Metadata over Dogma</div>
-      <div class="rule"></div>
-      <div class="tag">Claims, checked against the evidence</div>
-      <div class="sub">
-        Claim Checks · Scholarship · Unofficial, independent project
+    <div class="panel">
+      <div>
+        <h1 class="title">Metadata<br />over Dogma</h1>
+        <p class="subtitle">
+          An unofficial companion guide to the Data Over Dogma podcast
+        </p>
+        <p class="url">metadataoverdogma.fyi</p>
+      </div>
+      <div class="sections">
+        <span>Episodes</span>
+        <span>Topics</span>
+        <span>Scholarship</span>
+        <span class="claim">Claim Checks</span>
       </div>
     </div>
   </body>
