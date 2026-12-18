@@ -2,11 +2,12 @@
  * Render Claim Check Shorts: one vertical video per claim listed in
  * `data/claim-checks/<videoId>/shorts.json`, with its upload text.
  *
- *   bun run src/scripts/claim-check-shorts.ts <videoId> [--only=34,3] [--reframe]
+ *   bun run src/scripts/claim-check-shorts.ts <videoId> [--only=34,3] [--reframe] [--kokoro]
  *
  * The crop for each claim is cached in framing.json; --reframe asks the
  * vision model again. Mark's recorded answer for Short n is read from
- * data/claim-checks/.media/<videoId>/shorts/voice-<n>.m4a when it exists.
+ * data/claim-checks/.media/<videoId>/shorts/voice-<n>.m4a when it exists;
+ * without one the answer is spoken by Kokoro (bf_emma, 0.9x) from `spoken`.
  */
 
 import { copyFile, mkdir } from "node:fs/promises";
@@ -17,6 +18,11 @@ import {
   locate,
 } from "../claim-check/framing.js";
 import { PublicationSchema } from "../claim-check/hugo-page.js";
+import {
+  KOKORO_SPEED,
+  KOKORO_VOICE,
+  synthesizeKokoro,
+} from "../claim-check/kokoro.js";
 import {
   ClaimsFileSchema,
   SpeakersSchema,
@@ -43,6 +49,8 @@ const only = flags
   .split(",")
   .map(Number);
 const reframe = flags.includes("--reframe");
+/** Ignore a recording and use Kokoro, to compare the voice. */
+const forceKokoro = flags.includes("--kokoro");
 
 const dir = path.join("data/claim-checks", videoId);
 const read = async <T>(name: string, schema: { parse: (v: unknown) => T }) =>
@@ -95,13 +103,21 @@ for (const { n, hook, script, spoken, cards } of shorts.shorts) {
   const out = path.resolve(outDir, `${videoId}-short-${n}.mp4`);
   const voiceFile = path.resolve(outDir, `voice-${n}.m4a`);
   const text = spoken ?? script;
-  const voice =
-    text && (await Bun.file(voiceFile).exists())
-      ? { file: voiceFile, spoken: text, cards }
-      : undefined;
-  console.log(
-    `  ${voice ? "with the recorded answer" : "no recording: note only"}`,
-  );
+  let voice: { file: string; spoken: string; cards: typeof cards } | undefined;
+  let source = "no recording: note only";
+  if (!forceKokoro && text && (await Bun.file(voiceFile).exists())) {
+    voice = { file: voiceFile, spoken: text, cards };
+    source = "with Mark's recorded answer";
+  } else if (text) {
+    const ttsFile = path.resolve(
+      outDir,
+      `voice-${n}.${KOKORO_VOICE}-${KOKORO_SPEED}.wav`,
+    );
+    await synthesizeKokoro({ text, out: ttsFile });
+    voice = { file: ttsFile, spoken: text, cards };
+    source = `with the Kokoro answer (${KOKORO_VOICE} ${KOKORO_SPEED}x)`;
+  }
+  console.log(`  ${source}`);
   await renderShort({
     voice,
     claim,

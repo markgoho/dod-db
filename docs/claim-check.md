@@ -70,9 +70,9 @@ Every note names a real person, so don't publish without a review. Models over-c
 
 - **The claim:** the clip, cropped to 4:5 around the apologist (`framing.json` caches the crop per camera shot) and captioned word by word.
 - **The verdict:** the frame holds under it.
-- **The answer:** with a recording at `.media/<id>/shorts/voice-<n>.m4a`, Mark's recorded answer plays over the blurred frame. Its captions are timed from the pauses in the recording, so no audio leaves the machine, and an evidence card comes in as each fact is named.
+- **The answer:** with a recording at `.media/<id>/shorts/voice-<n>.m4a`, Mark's recorded answer plays over the blurred frame. Without one, the same text (`spoken` in `shorts.json`) is spoken by Kokoro (voice `bf_emma`, 0.9x) in the local venv `~/.local/share/voice-clone/.venv` (`KOKORO_PYTHON` overrides the interpreter); `--kokoro` forces it. Captions are timed from the pauses in the audio, so no audio leaves the machine, and an evidence card comes in as each fact is named.
 - **The end card**, pointing to the sources.
 
-Without a recording, the held frame shows the supercut's note instead.
+The voice is a stock one, so the answer depicts no real person and YouTube needs no altered-content label. Without `spoken` or a recording, the held frame shows the supercut's note instead.
 
 A note found wrong after publishing keeps its number. `review.noteText` replaces it on the page, and `review.correction` says what changed and when.

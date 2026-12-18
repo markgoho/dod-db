@@ -66,7 +66,6 @@ Freezes the numbering in `data/claim-checks/<id>/publication.json` (the numbers 
 1. In `data/claim-checks/<id>/shorts.json`, list 3–5 of the plainest false claims, each with a hook (a question, not an answer).
 2. Write each `script` in the user's voice. The voice profile is in their artifacts ("voice profile").
 3. Re-hear any number the claim turns on before writing: transcripts mishear numbers. #34 of the first Claim Check was "34 trillion", transcribed as 34 million.
-4. The user records each script and saves it as `data/claim-checks/.media/<id>/shorts/voice-<n>.m4a`. From Android Recorder, download it at recorder.google.com.
-5. Add `spoken` (the words as recorded) and `cards`. Each card fact must come from a page actually read, not from a model-made source.
-6. Run `bun run src/scripts/claim-check-shorts.ts <id> [--only=n]`. Check frames, then upload each Short to Metadata Over Dogma as Private.
-7. If a published note turns out wrong, set `review.noteText` and a dated `review.correction` in claims.json, and re-run claim-check-publish so the page shows the correction.
+4. Add `spoken` (the words to speak; equals the script unless the user recorded it) and `cards`. Each card fact must come from a page actually read, not from a model-made source. No recording is needed: without `.media/<id>/shorts/voice-<n>.m4a`, Kokoro speaks `spoken` as `bf_emma` at 0.9x. A recording of the user's own still wins when present.
+5. Run `bun run src/scripts/claim-check-shorts.ts <id> [--only=n]`. Check frames, then upload each Short to Metadata Over Dogma as Private.
+6. If a published note turns out wrong, set `review.noteText` and a dated `review.correction` in claims.json, and re-run claim-check-publish so the page shows the correction.
