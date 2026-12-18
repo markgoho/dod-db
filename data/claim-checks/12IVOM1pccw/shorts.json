@@ -100,6 +100,216 @@
           "source": "NYT print & e-book list, via Wikipedia"
         }
       ]
+    },
+    {
+      "n": 2,
+      "hook": "1 in 10 to the 45th odds?",
+      "script": "That one in ten to the forty-fifth figure comes from Peter Stoner's book, Science Speaks. It's sixteen prophecies, not twenty-two, and only eight are actually listed. The rest are assumed. And the odds were estimates made by his college students.",
+      "spoken": "That one in ten to the forty-fifth figure comes from Peter Stoner's book, Science Speaks. It's sixteen prophecies, not twenty-two, and only eight are actually listed. The rest are assumed. And the odds were estimates made by his college students.",
+      "cards": [
+        {
+          "cue": "Stoner",
+          "said": "22 prophecies: 1 in 10^45",
+          "big": "16, not 22",
+          "label": "prophecies in Stoner's figure: eight listed, eight assumed equal",
+          "source": "Peter Stoner, Science Speaks, ch. 2"
+        },
+        {
+          "cue": "students",
+          "big": "600+ students",
+          "label": "in 12 college classes, asked for conservative estimates",
+          "source": "Science Speaks, ch. 2"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "hook": "Is Isaiah 53 a forbidden chapter?",
+      "script": "Isaiah 53 isn't banned in Judaism. There are no rabbinic edicts against reading it. It's just not in the synagogue haftarah cycle. And critical scholars don't read it as a prediction of Jesus.",
+      "spoken": "Isaiah 53 isn't banned in Judaism. There are no rabbinic edicts against reading it. It's just not in the synagogue haftarah cycle. And critical scholars don't read it as a prediction of Jesus.",
+      "cards": [
+        {
+          "cue": "banned",
+          "said": "The forbidden chapter",
+          "big": "Not banned",
+          "label": "no rabbinic edict bars it; it is just not in the haftarah readings",
+          "source": "Jews for Judaism: Debunking the Isaiah 53 'Forbidden Chapter'"
+        },
+        {
+          "cue": "critical",
+          "big": "Not a prediction",
+          "label": "critical scholars read the servant as Israel or an exile figure",
+          "source": "Brettler & Levine, Interpretation, 2019"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "hook": "Did Muslims seal the Eastern Gate?",
+      "script": "The Eastern Gate was walled up in 1541, most likely for defence. And the story that Muslims sealed it to stop the Messiah? A peer-reviewed study in the Journal of Islamic Studies says it comes from British colonial-era sources and has no basis in Islamic history or theology.",
+      "spoken": "The Eastern Gate was walled up in 1541, most likely for defence. And the story that Muslims sealed it to stop the Messiah? A peer-reviewed study in the Journal of Islamic Studies says it comes from British colonial-era sources and has no basis in Islamic history or theology.",
+      "cards": [
+        {
+          "cue": "1541",
+          "said": "Muslims closed it to stop the Messiah",
+          "big": "1541",
+          "label": "walled up, most likely for defence",
+          "source": "Golden Gate (Jerusalem), Wikipedia"
+        },
+        {
+          "cue": "peer-reviewed",
+          "big": "No basis",
+          "label": "in Islamic history or theology; a British colonial-era tale",
+          "source": "Abu Sarah, Journal of Islamic Studies, 2023"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "hook": "39 articles in the Guardian?",
+      "script": "The Screwtape Letters ran in the Anglican newspaper The Guardian as 31 weekly instalments, from May to November 1941. Not 39. And C. S. Lewis had a secure Oxford fellowship since 1925, so his stability didn't start with the newspaper.",
+      "spoken": "The Screwtape Letters ran in the Anglican newspaper The Guardian as 31 weekly instalments, from May to November 1941. Not 39. And C. S. Lewis had a secure Oxford fellowship since 1925, so his stability didn't start with the newspaper.",
+      "cards": [
+        {
+          "cue": "31",
+          "said": "39 articles for the Guardian",
+          "big": "31 instalments",
+          "label": "weekly, 2 May to 28 November 1941, in the Anglican weekly The Guardian",
+          "source": "The Guardian (Anglican newspaper), Wikipedia"
+        },
+        {
+          "cue": "1925",
+          "big": "1925",
+          "label": "Fellow at Magdalen College, Oxford, for 29 years",
+          "source": "C. S. Lewis, Wikipedia"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "hook": "Two-thirds women after 50 years?",
+      "script": "His own 50-year model actually gets 62 to 64 percent women, not two-thirds. And that assumes two women converts for every man. So the number he calculated is lower than the one he's quoting.",
+      "spoken": "His own 50-year model actually gets 62 to 64 percent women, not two-thirds. And that assumes two women converts for every man. So the number he calculated is lower than the one he's quoting.",
+      "cards": [
+        {
+          "cue": "62",
+          "said": "2/3 female 50 years after the resurrection",
+          "big": "62–64%",
+          "label": "Stark's own 50-year projection, at 30–40% growth per decade",
+          "source": "Stark, Sociology of Religion, 1995"
+        },
+        {
+          "cue": "assumes",
+          "big": "2 : 1",
+          "label": "women to men among converts: his starting assumption",
+          "source": "Stark, Sociology of Religion, 1995"
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "hook": "Is 'gospel' a Roman term?",
+      "script": "The Greek word behind 'gospel' just means good news. Greek writers used it centuries before Rome. Roman inscriptions picked it up too, and Mark may be echoing them, but it didn't start as an imperial word.",
+      "spoken": "The Greek word behind 'gospel' just means good news. Greek writers used it centuries before Rome. Roman inscriptions picked it up too, and Mark may be echoing them, but it didn't start as an imperial word.",
+      "cards": [
+        {
+          "cue": "means",
+          "said": "'Gospel' is a Roman term",
+          "big": "εὐαγγέλιον",
+          "label": "“good news”: Greek writers used it centuries before Rome",
+          "source": "St Andrews Encyclopaedia of Theology: Gospel"
+        },
+        {
+          "cue": "Roman",
+          "big": "Imperial echo",
+          "label": "Roman inscriptions used the word; Mark 1:1 may echo them",
+          "source": "Evans, J. Greco-Roman Christianity and Judaism"
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "hook": "A quarter of Rome sick every day?",
+      "script": "That 25 percent comes from the Antonine Plague: an upper-end estimate of how many people died of it, over years, not a daily sickness rate. Most estimates are closer to 10 percent. And the plague hit in 165 to 180 AD, more than a century after Jesus.",
+      "spoken": "That 25 percent comes from the Antonine Plague: an upper-end estimate of how many people died of it, over years, not a daily sickness rate. Most estimates are closer to 10 percent. And the plague hit in 165 to 180 AD, more than a century after Jesus.",
+      "cards": [
+        {
+          "cue": "Antonine",
+          "said": "25% sick on any given day",
+          "big": "25%",
+          "label": "upper-end death toll of the Antonine Plague, over years",
+          "source": "Antonine Plague, Wikipedia"
+        },
+        {
+          "cue": "165",
+          "big": "AD 165–180",
+          "label": "the plague, over a century after Jesus",
+          "source": "Antonine Plague, Wikipedia"
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "hook": "Best established fact of the ancient world?",
+      "script": "Nearly all historians accept that Jesus was crucified. But best established fact of the ancient world? For Caesar's assassination in 44 BC, we have more abundant, detailed documentation, written within a month.",
+      "spoken": "Nearly all historians accept that Jesus was crucified. But best established fact of the ancient world? For Caesar's assassination in 44 BC, we have more abundant, detailed documentation, written within a month.",
+      "cards": [
+        {
+          "cue": "historians",
+          "said": "Best established fact of the ancient world",
+          "big": "Accepted",
+          "label": "nearly all historians accept Jesus was crucified",
+          "source": "Ehrman, Did Jesus Exist?"
+        },
+        {
+          "cue": "Caesar",
+          "big": "44 BC",
+          "label": "Caesar's assassination: more abundant, detailed documentation, written within a month",
+          "source": "Cicero, Letters to Atticus 14.9"
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "hook": "Couldn't be made by human hands?",
+      "script": "The 1978 STURP team did include Los Alamos and Sandia scientists, and they found no pigment, dye or brushstrokes. But their own report says how the image got onto the cloth is still not known. It calls it a mystery.",
+      "spoken": "The 1978 STURP team did include Los Alamos and Sandia scientists, and they found no pigment, dye or brushstrokes. But their own report says how the image got onto the cloth is still not known. It calls it a mystery.",
+      "cards": [
+        {
+          "cue": "STURP",
+          "said": "Proved it cannot be made by human hands",
+          "big": "“Still not known”",
+          "label": "STURP's own report on the image's transfer mechanism",
+          "source": "Schwalbe & Rogers, Analytica Chimica Acta, 1982"
+        },
+        {
+          "cue": "pigment",
+          "big": "No pigment",
+          "label": "no pigment, dye or brushstrokes found in the image",
+          "source": "STURP, 1981 summary"
+        }
+      ]
+    },
+    {
+      "n": 36,
+      "hook": "No vanillin on the Shroud?",
+      "script": "The vanillin test isn't a recognised dating method. Its results have a range of about 1,700 years. The 1988 radiocarbon date gave 1260 to 1390, and that's still the mainstream result.",
+      "spoken": "The vanillin test isn't a recognised dating method. Its results have a range of about 1,700 years. The 1988 radiocarbon date gave 1260 to 1390, and that's still the mainstream result.",
+      "cards": [
+        {
+          "cue": "vanillin",
+          "said": "No vanillin, so it's older",
+          "big": "Not a dating method",
+          "label": "range of about 1,700 years; results not widely accepted",
+          "source": "Walsh & Schwalbe, J. Archaeological Science: Reports, 2020"
+        },
+        {
+          "cue": "radiocarbon",
+          "big": "1260–1390",
+          "label": "the 1988 radiocarbon date, still the mainstream result",
+          "source": "Damon et al., Nature, 1989"
+        }
+      ]
     }
   ]
 }
