@@ -408,7 +408,7 @@ claims:
     verdict: "False"
     verdictKey: "false"
     fallacies: []
-    note: "Stark estimated about two-thirds of Christians were women in the second century; his 50-year model gave 62–64% female, not two-thirds by AD 80."
+    note: "Stark's 50-year model gave 62–64% female, not two-thirds, from assumed conversion rates; he guessed the church 'may well have been 60 percent female.'"
     start: 3579.3
     end: 3588.62
     clock: 59:39
