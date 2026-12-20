@@ -5,6 +5,7 @@
  * - youtu.be/ID
  * - youtube.com/embed/ID
  * - youtube.com/v/ID
+ * - youtube.com/shorts/ID
  */
 export function extractVideoId(url: string): string {
   // Try various YouTube URL patterns
@@ -12,6 +13,7 @@ export function extractVideoId(url: string): string {
     /(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/,
     /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/,
     /youtube\.com\/v\/([a-zA-Z0-9_-]{11})/,
+    /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
   ];
 
   for (const pattern of patterns) {
