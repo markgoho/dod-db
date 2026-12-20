@@ -76,11 +76,16 @@ New episodes usually arrive with every segment still `auto`. Normally the user v
   ```
 - In the final report, list each verified segment and the transcript line that confirms it.
 
-Stop and ask the user to verify in the tool server when any of these is true:
+When the transcript clearly announces a segment that detection missed (for example one generic audio segment that spans two named segments), add or split it yourself before any commit. An episode is never published with `auto` segments.
+
+- `verify-segments.ts` only retypes. To change boundaries, call the tool server's save path: `updateVideoSegments(videoId, segments)` then `generateHugoEpisode`, with each boundary at the jingle or the announcement line. Do not hand-edit `data/processed-videos.json`.
+- When the hosts name a segment that has no type in `src/config/segment-patterns.ts`, add the type with the add-segment skill, even if it may be a one-off. Do not fold it into Get Topical or a similar type.
+
+Stop and ask the user to verify in the tool server only when the transcript is truly ambiguous:
 
 - A segment's type is unclear, or no announcement in the transcript supports it.
-- A segment boundary looks wrong, for example the start is far from the announcement.
-- The transcript announces a segment that detection missed, or detection found a segment that the transcript does not support.
+- A segment boundary looks wrong and the transcript does not show where it belongs.
+- Detection found a segment that the transcript does not support.
 
 Do not save labels or an episode topic while any segment is still `auto`.
 
@@ -101,11 +106,13 @@ For `segments`, each item includes:
 General rules:
 
 - Be specific to this segment instance, not the generic segment type.
-- Prefer concrete concepts or terms stated in the transcript.
+- Prefer concrete concepts or terms stated in the transcript. A technical term the hosts neither say nor introduce is the wrong label, however accurate: `Anarthrous Theos` was rejected for a segment that never used the phrase.
+- Name the subject, not the metaphor, analogy or hook that introduces it. Read the whole segment and pick what it is about: `Women as Property`, not `Garden Metaphor`; `Textual Transmission`, not `Telephone Game`.
 - Drop generic framing words like `Biblical` when the underlying concept stands on its own.
 - Do not use quotation marks.
 - Do not repeat the generic segment label unless that is genuinely the topic.
-- Keep `topicLabel` to 1-2 words maximum.
+- Keep `topicLabel` to 1-2 words maximum. Short connector words such as `of` do not count: `Star of Remphan`, `Letter of Jeremiah`.
+- Put `&shy;` at a natural syllable or morpheme boundary in every displayed word longer than 12 letters, before saving. Do not rely on CSS word-breaking.
 - Keep `summary` to 5-10 words maximum.
 - Return `confidence` from 0 to 100.
 - Include brief `reasoning`.
@@ -113,6 +120,8 @@ General rules:
 Segment-specific rules:
 
 - `chapter-and-verse`
+  - The label is always a scripture reference: Book, Book Chapter, Book Chapter:Verse or Book Chapter:Verse-Range. Never a motif such as `Bears`.
+  - A label that is a book alone uses the full book name (`Jude`, `Revelation`).
   - Prefer the single most central scripture reference when one is clearly central.
   - Treat `primaryScriptureCandidate` as definitive when present unless the transcript clearly introduces a different main passage.
   - Next prefer references explicitly introduced as the verse or passage under discussion.
@@ -134,7 +143,9 @@ Segment-specific rules:
 - `what-is-that`
   - Prefer the object, artifact, or item being explained.
 - `whos-that` / `who-dat`
-  - Prefer the person or figure's full name.
+  - Prefer the person or figure's full name. Never abbreviate a person's name.
+- `taking-issue`
+  - Do not abbreviate. A book name is written in full: `Revelation`, not `Rev`.
 - default
   - Prefer the most concrete focal concept, term, text, figure, or artifact named in the transcript.
 
@@ -208,4 +219,8 @@ For `episode-topic` mode, send JSON like:
 
 ## Expected output
 
-Every successful save prints a stable review summary for manual inspection. Treat guest-episode no-op outcomes as normal unless other evidence suggests recurring segments were missed.
+Every successful save prints a stable review summary for manual inspection. Treat guest-episode no-op outcomes as normal unless other evidence suggests recurring segments were missed: note them in one line and do not raise them as a decision.
+
+## Batches
+
+When reviewing several episodes, work through them in batches of about 3 to 5 without asking between episodes. Give a short checkpoint per batch. Stop only for bad output, a rule that needs changing, missing metadata or a pipeline failure.

@@ -61,7 +61,7 @@ Use the gathered JSON to make the authorial decisions.
 #### Featured items
 
 - Featured content may include multiple items, using `featuredItems`.
-- Prefer 1 to 2 featured items total.
+- Prefer 1 to 2 featured items total. When several segments and episodes are each clearly centred on the topic and come from different episodes, include them all.
 - Featured items should come from different episodes.
 - Do not include both a segment and its parent episode as separate featured items.
 - Prefer verified segments when available.
@@ -103,6 +103,7 @@ featuredItems:
 #### Quotes
 
 - Select 4 substantive quotes, not passing mentions.
+- Prefer quotes that say what the evidence shows about the topic: a historical, textual, archaeological or interpretive claim. A quote that is mostly rhetoric or atmosphere ranks below one that states the data.
 - Prefer variety across episodes and angles.
 - Choose quotes that are shareable on social media: short enough to stand alone, vivid in wording, and easy to understand without long setup.
 - Each quote should reveal something specific, surprising, or especially clarifying about the topic itself, not merely mention it in passing or discuss a loosely related issue.

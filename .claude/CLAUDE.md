@@ -14,7 +14,9 @@ DoD database project built with Bun and Google AI SDK. Transcribes podcast audio
 
 ## Processing Pipeline
 
-**Episode 143+ note:** Starting at episode 143, canonical episode identity/audio comes from the public podcast RSS feed rather than YouTube, because YouTube uploads no longer map 1:1 to podcast episodes. Treat YouTube as legacy/auxiliary for episodes through 142.
+**Episode 143+ note:** Starting at episode 143, episode identity and audio come from RSS rather than YouTube, because YouTube uploads no longer map 1:1 to podcast episodes. Treat YouTube as legacy for episodes through 142, and touch it only when asked.
+
+**Which RSS feed:** next-episode processing uses the Patreon subscriber feed and its enclosure audio only, never the public feed. The feed URL is private: it is read from `PATREON_RSS_URL` in the local `.env` and is never committed. Leave `PUBLIC_RSS_URL` and `CANONICAL_RSS_URL` unset, because `src/config/youtube.ts` prefers them. Patreon bonus items (After Party, Pre-Game and the like) are never numbered episodes: the patterns live in `NON_CANONICAL_PATREON_PATTERNS` in `src/rss/is-after-party-item.ts`, and a new bonus naming convention is a new pattern in that array. Episode numbers come from the order of main episodes in the feed, not from `itunes:episode` or a title.
 
 **Primary command:**
 
@@ -67,13 +69,45 @@ Pipeline orchestrated by `src/pipeline/youtube-processor.ts`:
 - **TypeScript**: Strict mode, ESNext target, bundler resolution
 - **Linting**: ESLint + TypeScript ESLint + Unicorn plugin
 - **Google AI SDK**: `@google/genai` for all Gemini calls
-- Use `bunx` to run local dependency scripts
+- Use `bunx` to run local dependency scripts. Run repo scripts with `bun run src/scripts/...`, never `bunx tsx`: the code uses Bun globals and fails under tsx.
 - **Browser support:** Chrome only. Firefox and Safari need a working fallback, not parity: feature-detect newer CSS and JS (`@supports`, `CSS.supports`), and let the page work without them.
+
+## Working agreements
+
+**Where work happens**
+
+- Work in a worktree (`.claude/worktrees/<name>`), created before the first edit. Never edit the main checkout on `trunk`, and leave its `git status` clean: prototypes and research live on their own branch.
+- Finished work lands straight on `trunk` and is pushed. There is no PR by default.
+- After the push, check the deploy with `gh run list --limit 1` before calling anything live.
+- Check a deployed page at `https://dod-db-a9c10.web.app/<path>`, not the production domain, which counts scripted visits in its analytics. Links written for people still use the production URL.
+- Last, stop any worktree preview server and return the session to the main checkout on `trunk`.
+- Follow-on work gets a GitHub issue in the same session, linked from its parent. Never hand it off as a name or a brief in a comment.
+
+**Reports**
+
+- A report of landed work ends with `Committed and pushed: <sha> on trunk, deploy <status>.`
+- A finished job opens by saying it is done and needs nothing from the owner. Name an item only when the owner must act on it, as "You need to: ...". Detail belongs in commits and files.
+
+**Preview and browser**
+
+- Hugo preview is `localhost:1313`, served from the main checkout. Check the port first: reuse a running server, and start one yourself (background, from `hugo/`, `--bind 0.0.0.0`) when none is running. A worktree previews from its own `hugo server` on another port.
+- Use Claude in Chrome for every browser check.
+
+**Data and copy**
+
+- `data/processed-videos.json` is the source of every episode's front matter. Change it (or the config in `src/config/` and `src/hugo/shared.ts`) and regenerate with `bun run src/scripts/generate-hugo-episodes.ts`; never hand-edit `hugo/content/episodes/*/index.md`. A label fix, including an added `&shy;`, goes in the JSON. Hand-authored pages (guest `_index.md`, topic pages) are edited directly.
+- No Amazon link carries an affiliate `tag=` parameter. Use `https://www.amazon.com/dp/<ASIN>` or the publisher's page.
+- A skill's save script takes its JSON on stdin. Do not write a temporary input file.
+
+**CI Hugo version**
+
+CI's Hugo is `ARG HUGO_VERSION` in the `Dockerfile`, baked into the image the deploy workflow runs in. It must equal the local Hugo, or a build passes locally and fails on deploy. When it changes, push the Dockerfile alone, wait for `docker-image.yml` to pass, then push the `hugo/**` changes.
 
 ## Environment Variables
 
 - `ASSEMBLYAI_API_KEY` - Audio transcription
 - `GEMINI_API_KEY` - Gemini models
+- `PATREON_RSS_URL` - Private subscriber feed for next-episode processing (local `.env` only)
 - `FIREBASE_PROJECT_ID` - (Optional) Experimental Firestore features
 
 ## Agent skills

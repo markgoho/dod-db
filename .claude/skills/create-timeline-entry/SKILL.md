@@ -28,7 +28,7 @@ Done when every Trigger Claim has Episode, Speaker, `HH:MM:SS.mmm` timestamp, ve
 Find External Sources readable in full at a public URL; reuse ids from `hugo/data/external-sources.yaml` first. Dispatch research agents per side (critical, tradition, setting), each saving every fetched page into its own scratch folder and copying quotes only from that saved text. Then decide the entry's shape from what the sources say:
 
 - **`critical`**: a Scholarly or Reference source dates the subject outright. Word `display` and the title for what it dates, even when narrower than the Trigger Claim; a source's dual form ("722/721") is shown as given; a split ("587 or 586") is shown with each side cited. `display` always names a year or century (`check:timeline` fails a bare period name, #276): a period's years come from a cited quote, or, for an anchored entry, from its anchor's date ("Exilic or post-exilic period, from 587 or 586 BCE").
-- **`undated`**: the sources date it only on a condition, or not at all. The statement keeps the condition inside it and is no stronger than its sources.
+- **`undated`**: the sources date it only on a condition, or not at all. The statement keeps the condition inside it and is no stronger than its sources. A date that rests only on the Bible's own reckoning (regnal years, 1 Kings 6:1) takes this shape too, even when a Reference source states the year flatly: ask what the date rests on, and tie the judgment to a source's words.
 - **`tradition`**: only when a Trigger Claim states the tradition's side and a Tradition-class source gives a date; `holder` uses that source's own words for itself.
 - **`setting`**: composition entries only, cited to Scholarly or Reference sources.
 - **`anchor`** / **`seeAlso`**: only to a published entry.
@@ -79,6 +79,10 @@ Read the card image (`hugo/static/assets/timeline/<id>.png`): title and date fit
 Preview `/timeline/` in Claude in Chrome from the worktree's own `hugo server`: the entry sits in the right era and lane, its sources and Trigger Claims render, its Trigger Claim Episodes link back, and the minimap shows its tick without overlap. With both dates, its Tradition Date sits at its own year (`#<id>-tradition`, a diamond in the minimap) unless the two are under 30 years apart; follow both links between the cards. Open the entry's own URL with no fragment (`/timeline/<id>` live; `/timeline/<id>.html` on `hugo server`, which has no clean URLs): it is the Timeline, opened at the entry as `/timeline/#<id>` would be, with the address left as typed (no fragment appears), and the entry's Copy link gives the same URL. Its sources stay closed, like every entry's, until the reader opens them; the page is never the entry alone (#221). Never give an entry an id ending in `-tradition`. If the entry extends the axis or crowds other ticks, note it on #175.
 
 Commit "Publish the <title> Timeline Entry (#<issue>)", push, and confirm the deploy succeeded and the live `/timeline/#<id>` and `/timeline/<id>` load. Comment on the issue (the `/timeline/<id>` URL, which is the one that carries a link preview, Critical Date or statement, sources behind it, Tradition Date and holder if any, what the second pass changed, leads left open), then close it. File an issue for any follow-on work the leads point to.
+
+## Period bands
+
+A period in `hugo/data/timeline/periods.yaml` has a name a general reader knows. If the only accurate name is jargon ("Chalcolithic"), the span keeps its years label. Do not substitute an inaccurate umbrella term such as "Stone Age".
 
 ## Report
 

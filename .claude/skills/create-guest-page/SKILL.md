@@ -65,7 +65,7 @@ Search public sources on the web for:
 - helpful links — published works, social media profiles, personal website, Linktree, newsletter, free classes, or other public-facing resources
 - headshot image URL
 
-Use Playwriter early for headshot discovery when a public profile page is likely to have a portrait. Prefer opening the institutional or author profile in a browser, locating the profile image visually, and confirming that it is a real headshot before saving anything.
+Treat the headshot as a visual search. Open the institutional or author profile in Claude in Chrome, find the portrait by eye, and confirm it is a real headshot before saving anything. When the obvious profile and publisher pages do not expose a portrait you can download, go straight to Google Images in Claude in Chrome instead of more text fetches, check that the image is the guest and where it comes from, then take a stable image URL. Ask the user for a headshot only when visual search and public sources are exhausted.
 Prefer biographical sources in this order:
 
 1. university or institutional profile pages
@@ -76,20 +76,20 @@ Prefer biographical sources in this order:
 
 For helpful links, use this priority order:
 
-1. **Published works** named in the episode — books, articles, essays, courses. Confirm authorship using at least one strong signal (institutional/profile page, CV, publisher bio, episode discussion, or product page whose author details match the guest's known field). If attribution is ambiguous, omit or ask the user. For books, use Playwriter to find a stable Amazon product page. Do not add an affiliate or Associates tag (`tag=`) to any link. If Amazon lacks the work or a publisher/university press page is more appropriate, use that instead. Prefer product/detail pages over search results.
+1. **Published works** named in the episode — books, articles, essays, courses. Confirm authorship using at least one strong signal (institutional/profile page, CV, publisher bio, episode discussion, or product page whose author details match the guest's known field). If attribution is ambiguous, omit or ask the user. For books, use Claude in Chrome to find a stable Amazon product page. Do not add an affiliate or Associates tag (`tag=`) to any link. If Amazon lacks the work or a publisher/university press page is more appropriate, use that instead. Prefer product/detail pages over search results.
 2. **Social media profiles** — Instagram, TikTok, YouTube, Twitter/X, Threads. Use the handle mentioned in the episode or confirmed on the guest's Linktree/website. Prefer the platform where the guest is most active or best known.
 3. **Personal website or Linktree** — include when it serves as a useful hub for the guest's work and resources.
 4. **Free classes, newsletters, Patreon, or other public resources** mentioned in the episode — especially valuable when the guest offers free educational content.
 
 For guests who primarily work in social media or education rather than publishing, social profiles and class links are the most useful helpful links and should not be omitted just because there are no books.
 
-Before saving, validate every URL using Playwriter when needed. Confirm each link resolves to the intended destination and not a 404, search results page, or unrelated profile. If an Amazon product page is broken, replace it with another stable destination.
+Before saving, validate every URL using Claude in Chrome when needed. Confirm each link resolves to the intended destination and not a 404, search results page, or unrelated profile. If an Amazon product page is broken, replace it with another stable destination.
 
 Use public sources to infer:
 
 - `credentials` — keep this short and traditional, such as `PhD candidate`, `PhD`, `M.Div.`, `M.Ed.`, or similar. For non-academic guests, a short role description like `Content creator & educator` is acceptable. Do not overload this line with affiliations or biography prose.
 - `works` — the frontmatter field name is `works` but it renders as **Helpful Links**. A short non-exhaustive list, usually 2 to 5 items, most useful first. For academic guests prefer published works; for social media or educator guests prefer social profiles, class links, and website. Use linked objects `{ "title": "...", "url": "..." }` whenever a trustworthy destination is available. Always populate this for any guest who has a meaningful public presence — do not leave it empty just because there are no books.
-- `headshotUrl` — use a stable public image URL only after confirming it is a real portrait or profile photo of the guest. Prefer the guest's own About/profile page image, page `og:image`, faculty profile image, or author headshot, and inspect the page in Playwriter if needed to verify the image visually. Avoid homepage hero images, decorative art, manuscript images, book covers, logos, lecture slides, and other topical illustrations.- `imageAlt` — plain literal alt text, usually `Portrait of <Name>`
+- `headshotUrl` — use a stable public image URL only after confirming it is a real portrait or profile photo of the guest. Prefer the guest's own About/profile page image, page `og:image`, faculty profile image, or author headshot, and inspect the page in Claude in Chrome if needed to verify the image visually. Avoid homepage hero images, decorative art, manuscript images, book covers, logos, lecture slides, and other topical illustrations.- `imageAlt` — plain literal alt text, usually `Portrait of <Name>`
 
 If the available public evidence is weak or conflicting, ask the user instead of guessing. Do not ask the user to provide information that can be found confidently from a public institutional profile, CV, publisher page, or the guest's episode introductions.
 
@@ -169,7 +169,7 @@ Prefer stdin via a quoted heredoc. Do not create temporary JSON files unless std
 
 ### 6. Verify
 
-Before building, validate every helpful link in the saved frontmatter. Use Playwriter as the default review path so you confirm the destinations in a normal browser. Open each destination and confirm it lands on the intended page — the correct social profile, work detail page, or resource. If any link is broken, redirected to an unrelated item, or points to a search/results page when a stable detail page should exist, fix the frontmatter first.
+Before building, validate every helpful link in the saved frontmatter. Use Claude in Chrome as the default review path so you confirm the destinations in a normal browser. Open each destination and confirm it lands on the intended page — the correct social profile, work detail page, or resource. If any link is broken, redirected to an unrelated item, or points to a search/results page when a stable detail page should exist, fix the frontmatter first.
 
 Run:
 
@@ -183,11 +183,11 @@ Then review the page at:
 http://localhost:1313/guests/<slug>/
 ```
 
-The Hugo server is already running in this project, so do not start it.
+Reuse the Hugo server if one is listening on 1313; start it yourself when none is.
 
 If aliases are present, do not use them for localhost QA if they redirect to the deployed site. Prefer the canonical localhost URL only.
 
-Before considering the page complete, visually inspect the downloaded `headshot.*` file, the source page in Playwriter, or the rendered page image. Confirm it shows the guest's face as a suitable profile photo, not a manuscript, book cover, logo, decorative artwork, placeholder, cropped body part, or unrelated contextual image. If you cannot visually confirm the photo is an appropriate portrait, do not use it; find a better source or ask the user for help.
+Before considering the page complete, visually inspect the downloaded `headshot.*` file, the source page in Claude in Chrome, or the rendered page image. Confirm it shows the guest's face as a suitable profile photo, not a manuscript, book cover, logo, decorative artwork, placeholder, cropped body part, or unrelated contextual image. Check it in the rendered page or the image itself; do not convert it with Pillow or to an ASCII thumbnail. If you cannot visually confirm the photo is an appropriate portrait, do not use it; find a better source or ask the user for help.
 
 ### 7. Editorial pass
 
