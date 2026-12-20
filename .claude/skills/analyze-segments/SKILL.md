@@ -121,7 +121,7 @@ Segment-specific rules:
 
 - `chapter-and-verse`
   - The label is always a scripture reference: Book, Book Chapter, Book Chapter:Verse or Book Chapter:Verse-Range. Never a motif such as `Bears`.
-  - A label that is a book alone uses the full book name (`Jude`, `Revelation`).
+  - Write the book name in full, with or without a chapter and verse: `Romans 1:26`, `Hosea 1:2`, `Judges 6`, `Psalms 82`, `Jude`. Two exceptions: `Deut` and `1 Thess` / `2 Thess`. The scripture candidates arrive abbreviated (`Rom 1:26`); expand them in `topicLabel`.
   - Prefer the single most central scripture reference when one is clearly central.
   - Treat `primaryScriptureCandidate` as definitive when present unless the transcript clearly introduces a different main passage.
   - Next prefer references explicitly introduced as the verse or passage under discussion.
@@ -193,7 +193,7 @@ For `segments` mode, send JSON like:
     {
       "startTimestamp": "00:05:23",
       "segmentType": "chapter-and-verse",
-      "topicLabel": "Rom 1:26",
+      "topicLabel": "Romans 1:26",
       "summary": "Paul's rhetoric on same-sex relations in Romans",
       "confidence": 90,
       "reasoning": "The hosts center the discussion on Romans 1:26.",
