@@ -1,0 +1,180 @@
+{
+  "kicker": "Claim 1 · Peter",
+  "title": "Every phrase, dated by its earliest source",
+  "from": 30,
+  "to": 400,
+  "ticks": [30, 100, 200, 300, 400],
+  "death": {
+    "year": 65,
+    "label": "PETER DIES · c. 64–67"
+  },
+  "rows": [
+    {
+      "phrase": "Peter went to Rome",
+      "tier": "t2",
+      "bar": 180,
+      "note": "Absent in 57 · said outright by c. 180",
+      "marks": [
+        {
+          "n": 1,
+          "year": 57,
+          "hollow": 1,
+          "cue": "Romans",
+          "ref": {
+            "kind": "c. 56–58 · New Testament",
+            "name": "Romans 16",
+            "about": "Paul greets more than twenty people in Rome by name. Peter is not among them.",
+            "read": "biblegateway.com · Romans 16:3–15"
+          }
+        },
+        {
+          "n": 2,
+          "year": 80,
+          "cue": "Babylon",
+          "ref": {
+            "kind": "c. 70–90 · authorship disputed",
+            "name": "1 Peter 5:13",
+            "about": "“Your sister church in Babylon … sends you greetings.” Babylon was a code name for Rome; most critical scholars think a later writer used Peter's name.",
+            "read": "bible.usccb.org · 1 Peter, introduction"
+          }
+        },
+        {
+          "n": 3,
+          "year": 110,
+          "cue": "Ignatius",
+          "ref": {
+            "kind": "c. 110 · some scholars: 140s",
+            "name": "Ignatius, To the Romans 4",
+            "about": "“I do not, as Peter and Paul, issue commandments unto you.” Implies both taught in Rome; says nothing of a death there.",
+            "read": "newadvent.org/fathers/0107.htm"
+          }
+        },
+        {
+          "n": 4,
+          "year": 180,
+          "cue": "Irenaeus",
+          "ref": {
+            "kind": "c. 180",
+            "name": "Irenaeus, Against Heresies 3.1",
+            "about": "“While Peter and Paul were preaching at Rome, and laying the foundations of the Church.” The first plain statement that Peter worked in Rome.",
+            "read": "newadvent.org/fathers/0103301.htm"
+          }
+        },
+        {
+          "n": 5,
+          "year": 320,
+          "tier": "t4",
+          "cue": "Eusebius",
+          "ref": {
+            "kind": "c. 313–325",
+            "name": "Eusebius, Church History 2.14",
+            "about": "Has Providence lead Peter to Rome under Claudius (41–54). Jerome later fixes it at 42, with a 25-year tenure. Scholars treat both as legend.",
+            "read": "newadvent.org/fathers/250102.htm"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "He led the early church",
+      "tier": "t2",
+      "note": "One of three “pillars”, not the head",
+      "marks": [
+        {
+          "n": 6,
+          "year": 54,
+          "hollow": 1,
+          "cue": "pillars",
+          "ref": {
+            "kind": "c. 54–55 · New Testament",
+            "name": "Galatians 2:9",
+            "about": "Paul, who knew him: “James and Cephas and John, who were acknowledged pillars.” In Acts 15 it is James who gives the ruling.",
+            "read": "biblegateway.com · Galatians 2:9"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "and was crucified",
+      "tier": "t2",
+      "bar": 185,
+      "note": "Hinted c. 95 · stated c. 180–190",
+      "marks": [
+        {
+          "n": 7,
+          "year": 95,
+          "hollow": 1,
+          "cue": "hints",
+          "ref": {
+            "kind": "c. 90–100 · New Testament",
+            "name": "John 21:18–19",
+            "about": "“You will stretch out your hands, and someone else will fasten a belt around you.” A violent death, foretold; the cross is not named.",
+            "read": "biblegateway.com · John 21:18–19"
+          }
+        },
+        {
+          "n": 8,
+          "year": 185,
+          "cue": "outright",
+          "ref": {
+            "kind": "c. 180–190 · not in the Bible",
+            "name": "Acts of Peter",
+            "about": "An anonymous story of Peter's adventures in Rome, never part of the New Testament. The first text to put Peter on a cross.",
+            "read": "earlychristianwritings.com/text/actspeter.html"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "upside down",
+      "tier": "t3",
+      "bar": 185,
+      "note": "First in the Acts of Peter, c. 180–190",
+      "marks": [
+        {
+          "n": 8,
+          "year": 185,
+          "cue": "upside"
+        }
+      ]
+    },
+    {
+      "phrase": "because he felt unworthy",
+      "tier": "t4",
+      "bar": 392,
+      "note": "Origen: no reason · Jerome: “unworthy”, 392",
+      "marks": [
+        {
+          "n": 9,
+          "year": 230,
+          "tier": "t3",
+          "cue": "Origen",
+          "ref": {
+            "kind": "c. 230 · via Eusebius, c. 324",
+            "name": "Origen",
+            "about": "Peter “had requested that he might suffer in this way.” Asked for it, but no reason given.",
+            "read": "newadvent.org/fathers/250103.htm · Church History 3.1"
+          }
+        },
+        {
+          "n": 10,
+          "year": 392,
+          "cue": "Jerome",
+          "ref": {
+            "kind": "392",
+            "name": "Jerome, On Illustrious Men 1",
+            "about": "Peter was crucified head-down, “asserting that he was unworthy to be crucified in the same manner as his Lord.”",
+            "read": "newadvent.org/fathers/2708.htm"
+          }
+        }
+      ]
+    }
+  ],
+  "slug": "peter",
+  "claimId": "c001",
+  "shortSays": "Peter went to Rome. He led the early church and was crucified upside down because he felt unworthy to die like his Lord.",
+  "style": "v3",
+  "verdict": "Mostly right on the death; the famous details are 120–330 years later",
+  "voiceover": "Take it one phrase at a time. Peter went to Rome. Paul's letter to the Romans, around fifty-seven, greets more than twenty people there by name, and Peter isn't one of them. First Peter calls Rome Babylon, but it was probably written decades later. Ignatius, around one ten, implies Peter taught the Romans. By one eighty, Irenaeus says Peter founded the church there. And the idea that he arrived in the year forty-two? That's Eusebius, three centuries on. He led the early church? Paul, writing in the fifties, calls him one of three pillars, alongside James and John. Crucified? John's gospel hints at it. The Acts of Peter, around one eighty, says it outright, and that same book turns him upside down. Origen, around two thirty, says Peter asked for it, but gives no reason. The reason this video gives, that he felt unworthy to die like his Lord, first appears in Jerome, in three ninety-two. More than three hundred years after Peter died.",
+  "mcdowell": null,
+  "hook": "Was Peter really crucified upside down?"
+}

@@ -1,0 +1,534 @@
+<!doctype html><meta charset="utf-8" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=block"
+/><style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html,
+  body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #0d0c0b;
+    font-family: Inter, sans-serif;
+    color: #efe8dc;
+  }
+  .short {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 608px;
+    height: 1080px;
+    background: url(short-10.png) center/cover;
+  }
+  .short::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset -40px 0 60px -30px rgba(0, 0, 0, 0.8);
+  }
+  .said {
+    position: absolute;
+    left: 28px;
+    bottom: 28px;
+    font: 700 15px Inter;
+    letter-spacing: 0.18em;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.65);
+    padding: 8px 12px;
+    border-radius: 4px;
+  }
+  .right {
+    position: absolute;
+    left: 608px;
+    top: 0;
+    width: 1312px;
+    height: 1080px;
+    overflow: hidden;
+  }
+  .serif {
+    font-family: "Cormorant Garamond", serif;
+  }
+  .kicker {
+    font: 700 16px Inter;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .draft {
+    position: absolute;
+    right: 20px;
+    bottom: 14px;
+    font: 600 12px Inter;
+    letter-spacing: 0.15em;
+    color: rgba(255, 255, 255, 0.35);
+  }
+  .t1 {
+    --c: #7fb77e;
+  }
+  .t2 {
+    --c: #d9b45a;
+  }
+  .t3 {
+    --c: #e0874f;
+  }
+  .t4 {
+    --c: #c8556a;
+  }
+</style>
+<style>
+  html,
+  body {
+    width: 1312px;
+    height: 1080px;
+    background: #11100e;
+  }
+  .t1 {
+    --c: #7fb77e;
+  }
+  .t2 {
+    --c: #d9b45a;
+  }
+  .t3 {
+    --c: #e0874f;
+  }
+  .t4 {
+    --c: #c8556a;
+  }
+  .head {
+    position: absolute;
+    left: 60px;
+    top: 50px;
+  }
+  .head h1 {
+    font:
+      600 46px/1.1 "Cormorant Garamond",
+      serif;
+    margin-top: 10px;
+  }
+  .ph {
+    position: absolute;
+    left: 60px;
+    width: 300px;
+  }
+  .ph q {
+    display: block;
+    font:
+      italic 600 29px/1.1 "Cormorant Garamond",
+      serif;
+    color: var(--c);
+    quotes: "“" "”";
+  }
+  .ph small {
+    display: block;
+    font: 500 14px/1.35 Inter;
+    color: #a99d8b;
+    margin-top: 6px;
+  }
+  .track {
+    position: absolute;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .bar {
+    position: absolute;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), var(--c));
+  }
+  .gapl {
+    position: absolute;
+    font: 800 13px Inter;
+    letter-spacing: 0.12em;
+    color: var(--c);
+    white-space: nowrap;
+  }
+  .mk {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 0 5px #11100e;
+  }
+  .mk.h {
+    background: #11100e;
+    border: 3px solid var(--c);
+  }
+  .mk i {
+    position: absolute;
+    left: 50%;
+    top: -30px;
+    transform: translateX(-50%);
+    font: 700 13px Inter;
+    font-style: normal;
+    color: #11100e;
+    background: var(--c);
+    border-radius: 9px;
+    padding: 1px 6px;
+  }
+  .mk.on::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    border: 2px solid var(--c);
+    opacity: var(--pulse);
+  }
+  .axis {
+    position: absolute;
+    height: 2px;
+    background: #4a443b;
+    transform-origin: left;
+  }
+  .tick {
+    position: absolute;
+    font: 600 15px Inter;
+    color: #7d7466;
+    transform: translateX(-50%);
+  }
+  .death {
+    position: absolute;
+    width: 3px;
+    background: #efe8dc;
+    transform-origin: bottom;
+  }
+  .dlab {
+    position: absolute;
+    font: 700 14px Inter;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  .card {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    height: 250px;
+    display: flex;
+    gap: 34px;
+    padding: 30px 34px;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 6px solid var(--c);
+    border-radius: 4px;
+  }
+  .card .n {
+    flex: none;
+    width: 250px;
+  }
+  .card .n em {
+    font: 800 15px Inter;
+    font-style: normal;
+    color: #11100e;
+    background: var(--c);
+    border-radius: 11px;
+    padding: 2px 9px;
+  }
+  .card .n div {
+    font: 700 13px Inter;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--c);
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+  .card .n b {
+    display: block;
+    font:
+      600 34px/1.1 "Cormorant Garamond",
+      serif;
+    color: #efe8dc;
+    margin-top: 8px;
+  }
+  .card p {
+    font: 400 23px/1.5 Inter;
+    color: #ddd3c2;
+  }
+  .card small {
+    display: block;
+    font: 500 16px Inter;
+    color: #8a806f;
+    margin-top: 14px;
+  }
+  .refs {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    top: 752px;
+    columns: 2;
+    column-gap: 40px;
+  }
+  .refs div {
+    break-inside: avoid;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font: 400 16px/1.35 Inter;
+    color: #cfc5b4;
+  }
+  .refs em {
+    font: 800 12px Inter;
+    font-style: normal;
+    color: #11100e;
+    background: var(--c);
+    border-radius: 9px;
+    padding: 1px 7px;
+    margin-right: 8px;
+  }
+  .refs span {
+    color: #7d7466;
+  }
+  .refs h3 {
+    font: 700 13px Inter;
+    letter-spacing: 0.18em;
+    color: #d9b45a;
+    margin-bottom: 6px;
+    column-span: all;
+  }
+</style>
+<div id="root"></div>
+<script src="data.js"></script>
+<style>
+  html:has(body.tall),
+  body.tall {
+    width: 1080px;
+    height: 1920px;
+    background: transparent;
+  }
+  .hook {
+    position: absolute;
+    left: 60px;
+    right: 150px;
+    top: 230px;
+    font: 800 58px/1.12 Inter;
+    color: #fff;
+    text-shadow: 0 4px 24px #000, 0 0 6px #000;
+    background: rgba(17, 16, 14, 0.72);
+    padding: 26px 30px;
+    border-left: 8px solid #d9b45a;
+    border-radius: 6px;
+  }
+  .more {
+    font: 700 22px/1.4 Inter;
+    color: #d9b45a;
+    margin-top: 18px;
+  }
+  .tall .tick {
+    font-size: 21px;
+    color: #c9bfae;
+  }
+  .tall .dlab {
+    font-size: 18px;
+  }
+  .tall .mk i {
+    font-size: 16px;
+    top: -34px;
+  }
+  .tall .gapl {
+    font-size: 16px;
+  }
+  .tall .card .n b {
+    font-size: 40px;
+  }
+  .tall .card .n div {
+    font-size: 15px;
+  }
+  .tall .card small {
+    font-size: 18px;
+  }
+  .tall .head .kicker {
+    font-size: 20px;
+  }
+  .tall .head {
+    left: 70px;
+    top: 190px;
+    right: 150px;
+  }
+  .tall .head h1 {
+    font-size: 50px;
+  }
+  .tall .ph {
+    left: 90px;
+    width: 820px;
+  }
+  .tall .ph q {
+    display: inline;
+    font-size: 40px;
+  }
+  .tall .ph small {
+    display: block;
+    margin: 4px 0 0;
+    font-size: 20px;
+  }
+  .tall .card {
+    left: 60px;
+    right: 150px;
+    height: auto;
+    min-height: 300px;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px 30px;
+  }
+  .tall .card .n {
+    width: auto;
+  }
+  .tall .card p {
+    font-size: 27px;
+  }
+  .tall .refs {
+    left: 60px;
+    right: 150px;
+    columns: 1;
+  }
+  .tall .refs div {
+    font-size: 18px;
+  }
+  .glab {
+    position: absolute;
+    white-space: nowrap;
+  }
+  .glab b {
+    display: block;
+    font: 700 22px Inter;
+    color: var(--c);
+  }
+  .glab span {
+    font: 400 17px Inter;
+    color: #b8ad9c;
+  }
+  .tall .glab b {
+    font-size: 26px;
+  }
+  .tall .glab span {
+    font-size: 19px;
+  }
+  .big .ph q {
+    font-size: 34px;
+  }
+  .ph,
+  .glab,
+  .dlab,
+  .gapl {
+    text-shadow:
+      0 0 10px #000,
+      0 0 4px #000,
+      0 0 2px #000;
+  }
+  .tall .death {
+    opacity: 0.75;
+  }
+</style>
+<script>
+  window.__render = () => {
+    const D = window.DATA,
+      t = parseFloat(location.hash.slice(1) || "999"),
+      tall = D.layout === "tall",
+      gap = D.style === "gap";
+    document.body.className = tall ? "tall" : "";
+    const n = D.rows.length;
+    const G = tall
+      ? {
+          L: 90,
+          R: 930,
+          top: gap ? 560 : 520,
+          gapY: gap ? 160 : Math.min(165, 820 / n),
+          cardTop: 0,
+          W: 1080,
+        }
+      : {
+          L: gap ? 90 : 400,
+          R: gap ? 1222 : 1240,
+          top: gap ? 300 : 250,
+          gapY: gap ? Math.min(120, 440 / n) : Math.min(110, 460 / n),
+          W: 1312,
+        };
+    G.axisY = G.top + (n - 0.4) * G.gapY + (tall ? 40 : 40);
+    if (!tall) G.axisY = Math.max(G.axisY, gap ? 640 : 700);
+    G.cardTop = G.axisY + (tall ? 90 : 70);
+    const x = y => G.L + ((y - D.from) * (G.R - G.L)) / (D.to - D.from);
+    const c = v => Math.max(0, Math.min(1, v)),
+      e = v => 1 - Math.pow(1 - c(v), 3),
+      p = (a, d) => e((t - a) / d);
+    const s0 = D.startAt || 0;
+    let h = "";
+    if (D.hook && t < s0 + 0.4) {
+      const ho = p(0.2, 0.4) * (1 - p(s0 - 0.1, 0.4));
+      h += `<div class=hook style="opacity:${ho}">${D.hook}</div>`;
+    }
+    if (t < s0) {
+      document.getElementById("root").innerHTML = h;
+      return;
+    }
+    h += `<div class=head style="opacity:${p(s0, 0.6)}"><div class=kicker style="color:#d9b45a">${D.kicker}</div><h1>${D.title}</h1></div>`;
+    h += `<div class=axis style="top:${G.axisY}px;left:${G.L}px;width:${G.R - G.L}px;transform:scaleX(${p(s0 + 0.3, 0.8)})"></div>`;
+    for (const y of D.ticks)
+      h += `<div class=tick style="top:${G.axisY + 14}px;left:${x(y)}px;opacity:${p(s0 + 0.5 + ((y - D.from) / (D.to - D.from)) * 0.6, 0.3)}">${y === D.from ? y + " CE" : y}</div>`;
+    const dx = x(D.death.year),
+      dTop = tall ? G.top - 150 : G.top - 50;
+    h += `<div class=death style="top:${dTop}px;height:${G.axisY - dTop}px;left:${dx - 1}px;transform:scaleY(${p(D.death.at, 0.6)})"></div><div class=dlab style="top:${dTop - 28}px;left:${Math.max(dx, G.L + 120)}px;opacity:${p(D.death.at + 0.3, 0.4)}">${D.death.label}</div>`;
+    let act = null;
+    for (const r of D.rows)
+      for (const m of r.marks)
+        if (m.ref && t >= m.at && (!act || m.at >= act.at))
+          act = { ...m, tier: m.tier || r.tier };
+    D.rows.forEach((r, i) => {
+      const y = G.top + i * G.gapY,
+        o = p(r.at, 0.5);
+      if (!gap) {
+        const py = tall ? y - 112 : y - 22;
+        h += `<div class="ph ${r.tier}" style="top:${py}px;opacity:${o};transform:translateX(${(1 - o) * -14}px)"><q>${r.phrase}</q><small>${r.note}</small></div>`;
+      }
+      h += `<div class=track style="left:${G.L}px;width:${G.R - G.L}px;top:${y}px;opacity:${o}"></div>`;
+      const bm =
+        r.bar != null
+          ? r.marks.find(m => m.year === r.bar) || r.marks[r.marks.length - 1]
+          : null;
+      if (bm) {
+        const g = p(bm.at - 1.0, 1.2),
+          w = (x(r.bar) - dx) * g;
+        h += `<div class="bar ${r.tier}" style="left:${dx}px;top:${y - 3}px;width:${Math.max(0, w)}px"></div>`;
+        if (g > 0.05 && r.bar - D.death.year >= 60)
+          h += `<div class="gapl ${r.tier}" style="left:${gap ? dx + 18 : dx + Math.max(0, w) / 2 - 50}px;top:${gap ? y - 30 : y + 12}px">~${Math.round(((r.bar - D.death.year) * g) / 5) * 5} YEARS</div>`;
+      }
+      for (const m of r.marks) {
+        const s = p(m.at, 0.35);
+        if (s <= 0) continue;
+        const on = act && act.n === m.n && act.at === m.at;
+        h += `<div class="mk ${m.hollow ? "h" : ""} ${m.tier || r.tier} ${on ? "on" : ""}" style="left:${x(m.year)}px;top:${y}px;transform:scale(${s});--pulse:${on ? 0.35 + 0.35 * Math.sin(t * 5) : 0}"><i>${m.n}</i></div>`;
+      }
+      if (gap) {
+        const last = r.marks[r.marks.length - 1],
+          lx = x(Math.max(...r.marks.map(m => m.year))),
+          right = lx > (G.L + G.R) / 2,
+          lo = p(last.at + 0.3, 0.4);
+        const pos = tall
+          ? `left:${G.L}px;top:${y + 20}px`
+          : right
+            ? `right:${G.W - lx + 18}px;top:${y + 18}px;text-align:right`
+            : `left:${lx + 26}px;top:${y - 16}px`;
+        h += `<div class="glab ${r.tier}" style="${pos};opacity:${Math.max(o * 0.0, lo)}"><b>“${r.phrase}”</b><span>${r.note}</span></div>`;
+      }
+    });
+    if (t < D.end && act) {
+      const o = p(act.at + 0.15, 0.35);
+      h += `<div class="card ${act.tier}" style="top:${G.cardTop}px;opacity:${o};transform:translateY(${(1 - o) * 12}px)"><div class=n><em>${act.n}</em><div>${act.ref.kind}</div><b>${act.ref.name}</b></div><div><p>${act.ref.about}</p><small>Read: ${act.ref.read}</small></div></div>`;
+    }
+    if (t >= D.end) {
+      const o = p(D.end, 0.6);
+      const all = [],
+        seen = new Set();
+      for (const r of D.rows)
+        for (const m of r.marks)
+          if (m.ref && !seen.has(m.n)) {
+            seen.add(m.n);
+            all.push({ ...m, tier: m.tier || r.tier });
+          }
+      h += `<div class=refs style="top:${G.cardTop - 14}px;opacity:${o}"><h3>SOURCES</h3>${all.map(m => `<div class=${m.tier}><em>${m.n}</em>${m.ref.name} <span>· ${m.ref.kind} · ${m.ref.read}</span></div>`).join("")}${D.layout === "tall" ? `<p class=more>All 12 apostles, every source: full video on the channel.</p>` : ""}</div>`;
+    }
+    document.getElementById("root").innerHTML = h;
+  };
+  window.__render();
+</script>

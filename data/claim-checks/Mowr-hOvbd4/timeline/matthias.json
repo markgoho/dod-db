@@ -1,0 +1,101 @@
+{
+  "slug": "matthias",
+  "claimId": "c011",
+  "shortSays": "Matthias, chosen by lot to replace Judas, preached in Judea and was stoned to death.",
+  "style": "gap",
+  "verdict": "Chosen by lot: right. Everything after: 8th-century and later, and contradictory",
+  "kicker": "Claim 11 · Matthias",
+  "title": "The New Testament never mentions Matthias again. Then:",
+  "from": 30,
+  "to": 1750,
+  "ticks": [30, 400, 800, 1200, 1600],
+  "death": {
+    "year": 33,
+    "label": "LAST MENTION · ACTS 1:26"
+  },
+  "rows": [
+    {
+      "phrase": "chosen by lot to replace Judas",
+      "tier": "t1",
+      "note": "Acts 1:26 · c. 80–90",
+      "marks": [
+        {
+          "n": 1,
+          "year": 85,
+          "hollow": 1,
+          "cue": "lot",
+          "ref": {
+            "kind": "c. 80–90 · New Testament",
+            "name": "Acts 1:23–26",
+            "about": "“And they cast lots for them, and the lot fell on Matthias.” The Short is right — and it is the last time the New Testament names him.",
+            "read": "biblegateway.com · Acts 1:23–26"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "preached … and died",
+      "tier": "t3",
+      "bar": 1320,
+      "note": "Colchis, Britain, Sebastopolis: 8th–14th c.",
+      "marks": [
+        {
+          "n": 2,
+          "year": 750,
+          "cue": "Epiphanius",
+          "ref": {
+            "kind": "8th century",
+            "name": "Pseudo-Epiphanius, apostle list",
+            "about": "Matthias “preached the gospel … in Outer Ethiopia and was martyred there by the Ethiopians at the port of Hyssos.”",
+            "read": "nasscal.com · e-Clavis: Pseudo-Epiphanius"
+          }
+        },
+        {
+          "n": 3,
+          "year": 800,
+          "cue": "Dorotheus",
+          "ref": {
+            "kind": "8th century · before 810/811",
+            "name": "Pseudo-Dorotheus, Synopsis",
+            "about": "Greek copies: “he was crucified in Britain.” Latin copies of the same work: “he died at Sebastopolis.” The same book disagrees with itself.",
+            "read": "nasscal.com/?p=6286 · newadvent.org/cathen/10066a.htm"
+          }
+        },
+        {
+          "n": 4,
+          "year": 1320,
+          "cue": "Nicephorus",
+          "ref": {
+            "kind": "14th century",
+            "name": "Nicephorus Callistus, Church History 2.40",
+            "about": "Has him preach in Judea, then “Ethiopia (that is to say, Colchis)” and be crucified. The stoning in Jerusalem appears in no ancient text we could find.",
+            "read": "newadvent.org/cathen/10066a.htm"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "was stoned to death",
+      "tier": "t4",
+      "bar": 1700,
+      "note": "No ancient source found",
+      "marks": [
+        {
+          "n": 5,
+          "year": 1700,
+          "cue": "couldn't",
+          "ref": {
+            "kind": "1911, citing a 17th-c. historian",
+            "name": "Catholic Encyclopedia, “St. Matthias”",
+            "about": "Reports that “Matthias was stoned at Jerusalem by the Jews, and then beheaded”, citing only Tillemont (late 1600s). We found no ancient text that says it.",
+            "read": "newadvent.org/cathen/10066a.htm"
+          }
+        }
+      ]
+    }
+  ],
+  "voiceover": "Chosen by lot to replace Judas? That's right. Acts, chapter one, tells us the lot fell on Matthias. And then the New Testament never mentions him again. Not once. The next stories about him turn up about seven hundred years later. A list attributed to Epiphanius has him martyred in Colchis, near the Black Sea. A list attributed to Dorotheus has him crucified in Britain, or, in its Latin copies, dying peacefully at Sebastopolis. By the fourteenth century, Nicephorus has him crucified again. And stoned to death in Judea, as this video says? We couldn't find that in any ancient source at all.",
+  "mcdowell": null,
+  "notes": "Stoning tradition: Catholic Encyclopedia cites only Tillemont (17th c.).",
+  "hook": "Was Matthias really stoned to death?"
+}

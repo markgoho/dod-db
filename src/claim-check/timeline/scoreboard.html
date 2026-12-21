@@ -1,0 +1,130 @@
+<!doctype html><meta charset="utf-8" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=block"
+/>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html,
+  body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #0d0c0b;
+    font-family: Inter, sans-serif;
+    color: #efe8dc;
+  }
+  .bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(20, 16, 12, 0.2), rgba(20, 16, 12, 0.94) 30%),
+      url(fresco.jpg) left center/auto 100% no-repeat;
+  }
+  .t0 {
+    --c: #5aa0c8;
+  }
+  .t1 {
+    --c: #7fb77e;
+  }
+  .t2 {
+    --c: #d9b45a;
+  }
+  .t3 {
+    --c: #e0874f;
+  }
+  .t4 {
+    --c: #c8556a;
+  }
+  .board {
+    position: absolute;
+    left: 560px;
+    top: 90px;
+    width: 1280px;
+  }
+  .kicker {
+    font: 700 17px Inter;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #cdb88f;
+  }
+  h1 {
+    font:
+      600 58px/1.1 "Cormorant Garamond",
+      serif;
+    margin-top: 12px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .tile {
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 6px solid var(--c);
+    padding: 20px 22px;
+    border-radius: 4px;
+    min-height: 118px;
+  }
+  .tile b {
+    display: block;
+    font:
+      600 34px "Cormorant Garamond",
+      serif;
+  }
+  .tile span {
+    display: block;
+    font: 700 14px/1.4 Inter;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c);
+    margin-top: 8px;
+  }
+  .tile small {
+    display: block;
+    font: 400 15px/1.35 Inter;
+    color: #a99d8b;
+    margin-top: 6px;
+  }
+  .key {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+    font: 600 16px Inter;
+    color: #b8ad9c;
+  }
+  .key i {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--c);
+    margin-right: 8px;
+    vertical-align: -1px;
+  }
+</style>
+<div class="bg"></div>
+<div id="root"></div>
+<script src="data.js"></script>
+<script>
+  window.__render = () => {
+    const D = window.DATA,
+      t = parseFloat(location.hash.slice(1) || "999");
+    const c = v => Math.max(0, Math.min(1, v)),
+      e = v => 1 - Math.pow(1 - c(v), 3),
+      p = (a, d) => e((t - a) / d);
+    let h = `<div class=board><div style="opacity:${p(0, 0.6)}"><div class=kicker>${D.kicker}</div><h1>${D.title}</h1></div><div class=grid>`;
+    for (const tile of D.tiles) {
+      const o = p(tile.at, 0.45);
+      h += `<div class="tile ${tile.tier}" style="opacity:${o};transform:translateY(${(1 - o) * 18}px) scale(${0.96 + 0.04 * o})"><b>${tile.name}</b><span>${tile.label}</span><small>${tile.detail}</small></div>`;
+    }
+    h += `</div><div class=key style="opacity:${p(D.keyAt, 0.6)}">${D.key.map(k => `<span class=${k.tier}><i></i>${k.label}</span>`).join("")}</div></div>`;
+    document.getElementById("root").innerHTML = h;
+  };
+  window.__render();
+</script>

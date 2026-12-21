@@ -1,0 +1,122 @@
+{
+  "title": "12 Apostles, 12 Deaths: How Old Are These Stories?",
+  "subtitle": "A 94-second Short, checked phrase by phrase against the earliest sources.",
+  "order": [
+    "cold-open",
+    "peter",
+    "john",
+    "thomas",
+    "andrew",
+    "bartholomew",
+    "philip",
+    "matthew",
+    "jude-simon",
+    "james-greater",
+    "james-lesser",
+    "matthias"
+  ],
+  "scoreboard": {
+    "kicker": "The scoreboard · 12 apostles",
+    "title": "One death is in the New Testament. The rest came later.",
+    "voiceover": "So how does the video hold up? Peter: an early martyr's death, with the famous details added centuries later. John: old age is an early tradition, but he wasn't the only one said to die that way. Thomas: India is possible, but the spear comes from a novel. Andrew: the X-shaped cross arrives more than a thousand years late. Bartholomew: three different deaths. Philip: the earliest witness says he died in peace. Matthew: the same witness says he was never martyred. Jude and Simon: Persia comes from a Latin legend. James the Greater: the video gets this one right. James the Lesser: wrong James. Matthias: silence for seven hundred years. Even Sean McDowell, an apologist whose book argues for these martyrdoms, rates most of them only as plausible as not. So, only one died of old age? The earliest list we have names four who weren't martyred.",
+    "tiles": [
+      {
+        "name": "Peter",
+        "label": "Early death · late details",
+        "detail": "Upside down c. 180 · “unworthy” 392",
+        "tier": "t2",
+        "cue": "Peter"
+      },
+      {
+        "name": "John",
+        "label": "Old age: early tradition",
+        "detail": "Boiling oil c. 200 · “only one”: no",
+        "tier": "t2",
+        "cue": "John"
+      },
+      {
+        "name": "Thomas",
+        "label": "India possible",
+        "detail": "The spear: Acts of Thomas, c. 200–225",
+        "tier": "t2",
+        "cue": "Thomas"
+      },
+      {
+        "name": "Andrew",
+        "label": "Later tradition",
+        "detail": "X-shaped cross: 1400s–1593",
+        "tier": "t3",
+        "cue": "Andrew"
+      },
+      {
+        "name": "Bartholomew",
+        "label": "Rival traditions",
+        "detail": "India c. 320 · flayed, beheaded, crucified",
+        "tier": "t3",
+        "cue": "Bartholomew"
+      },
+      {
+        "name": "Philip",
+        "label": "Earliest: died in peace",
+        "detail": "Polycrates c. 190 · Heracleon c. 170",
+        "tier": "t4",
+        "cue": "Philip"
+      },
+      {
+        "name": "Matthew",
+        "label": "Earliest: not a martyr",
+        "detail": "The sword: Latin Passion, by c. 600",
+        "tier": "t4",
+        "cue": "Matthew"
+      },
+      {
+        "name": "Jude & Simon",
+        "label": "Later tradition",
+        "detail": "Persia together: Latin Passion, by c. 600",
+        "tier": "t3",
+        "cue": "Jude"
+      },
+      {
+        "name": "James the Greater",
+        "label": "The video is right",
+        "detail": "Acts 12:2 · killed with the sword, c. 44",
+        "tier": "t1",
+        "cue": "Greater"
+      },
+      {
+        "name": "James the Lesser",
+        "label": "Wrong James",
+        "detail": "The temple story is James, brother of Jesus",
+        "tier": "t4",
+        "cue": "Lesser"
+      },
+      {
+        "name": "Matthias",
+        "label": "No early source",
+        "detail": "Silent 700 years · stoning: no ancient text",
+        "tier": "t4",
+        "cue": "Matthias"
+      },
+      {
+        "name": "“Only one old age”",
+        "label": "Earliest list: four",
+        "detail": "Heracleon, c. 170: Matthew, Philip, Thomas, Levi",
+        "tier": "t4",
+        "cue": "earliest"
+      }
+    ],
+    "key": [
+      { "tier": "t1", "label": "Right" },
+      { "tier": "t2", "label": "Partly right" },
+      { "tier": "t3", "label": "Later tradition" },
+      { "tier": "t4", "label": "Contradicted or mixed up" }
+    ]
+  },
+  "end": {
+    "title": "Every source is on screen, numbered.",
+    "lines": [
+      "Pause any timeline to read its source list.",
+      "Links are in the description."
+    ]
+  }
+}

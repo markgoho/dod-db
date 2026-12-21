@@ -1,0 +1,155 @@
+{
+  "slug": "andrew",
+  "claimId": "c004",
+  "shortSays": "Andrew the first called, preached around the Black Sea and Greece where he was crucified on an X shaped cross.",
+  "style": "v3",
+  "verdict": "“First called” is John's; the Black Sea, Greece and the crucifixion are second- and third-century tradition; the X shape arrives over a thousand years later.",
+  "kicker": "Claim 4 · Andrew",
+  "title": "Every phrase, dated by its earliest source",
+  "from": 30,
+  "to": 1600,
+  "ticks": [30, 400, 800, 1200, 1600],
+  "death": {
+    "year": 60,
+    "label": "ANDREW DIES · tradition: 60",
+    "cue": "sixty"
+  },
+  "rows": [
+    {
+      "phrase": "Andrew the first called",
+      "cue": "First",
+      "tier": "t1",
+      "note": "John says so · Mark has both brothers at once",
+      "marks": [
+        {
+          "n": 1,
+          "year": 70,
+          "cue": "Mark",
+          "ref": {
+            "kind": "c. 65–80 · New Testament",
+            "name": "Mark 1:16–18",
+            "about": "Jesus “saw Simon and his brother Andrew casting a net into the sea … And immediately they left their nets and followed him.” Called together.",
+            "read": "biblegateway.com · Mark 1:16–18 NRSVUE"
+          }
+        },
+        {
+          "n": 2,
+          "year": 95,
+          "cue": "John",
+          "ref": {
+            "kind": "c. 90–120 · New Testament",
+            "name": "John 1:40–42",
+            "about": "Andrew follows Jesus first, then “first found his brother Simon and said to him, ‘We have found the Messiah.’” The source of the title “first called.”",
+            "read": "biblegateway.com · John 1:40–42 NRSVUE"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "preached around the Black Sea",
+      "cue": "Black",
+      "tier": "t3",
+      "bar": 230,
+      "note": "Scythia, from Origen via Eusebius",
+      "marks": [
+        {
+          "n": 3,
+          "year": 230,
+          "cue": "Scythia",
+          "ref": {
+            "kind": "c. 230 · via Eusebius, c. 324",
+            "name": "Eusebius, Church History 3.1",
+            "about": "“Parthia … was allotted to Thomas … Scythia to Andrew.” Scythia: the steppe north of the Black Sea. Eusebius credits the chapter to Origen.",
+            "read": "newadvent.org/fathers/250103.htm"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "and Greece",
+      "cue": "Greece",
+      "tier": "t3",
+      "bar": 175,
+      "note": "Patras, in a c. 150–200 apocryphal Acts",
+      "marks": [
+        {
+          "n": 4,
+          "year": 175,
+          "cue": "Acts",
+          "ref": {
+            "kind": "c. 150–200 · not in the Bible",
+            "name": "Acts of Andrew",
+            "about": "His death is the talk of “all Patrae,” in Greece. Prieur dates the Acts “between 150 and 200, closer to 150 than to 200.” Survives in fragments and later summaries.",
+            "read": "earlychristianwritings.com/text/actsandrew.html · date: /actsandrew.html"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "where he was crucified",
+      "cue": "crucified",
+      "tier": "t3",
+      "bar": 175,
+      "note": "Tied, not nailed · Acts of Andrew",
+      "marks": [
+        {
+          "n": 5,
+          "year": 175,
+          "cue": "tied",
+          "ref": {
+            "kind": "c. 150–200 · not in the Bible",
+            "name": "Acts of Andrew, martyrdom",
+            "about": "They “bound his hands and his feet and nailed them not.” Andrew hails the cross: one part “stretcheth up toward heaven,” another “spread out to the right hand and the left.”",
+            "read": "earlychristianwritings.com/text/actsandrew.html"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "on an X shaped cross",
+      "cue": "X",
+      "tier": "t4",
+      "bar": 1450,
+      "note": "Emblem c. 1190 · standard in art c. 1450",
+      "marks": [
+        {
+          "n": 6,
+          "year": 1190,
+          "cue": "seal",
+          "ref": {
+            "kind": "c. 1190 · Scottish church seal",
+            "name": "Seal of St Andrews Priory",
+            "about": "A charter seal with a “clear impression of the saltire”: “one of the very earliest pictorial associations of St Andrew with the symbolic saltire cross.” An emblem, not his death.",
+            "read": "university-collections.wp.st-andrews.ac.uk · Images of St Andrew"
+          }
+        },
+        {
+          "n": 7,
+          "year": 1450,
+          "cue": "Paintings",
+          "ref": {
+            "kind": "c. 1450 · scholar's survey (1994)",
+            "name": "Ruiz de Elvira, “La crux decussata”",
+            "about": "After doubtful precedents (10th–14th c.), X-cross martyrdom images begin with Fouquet; the X is the usual “cruz de San Andrés” in art “desde 1450.”",
+            "read": "publicaciones.unirioja.es · Cuadernos de Investigación Filológica 19–20, p. 183–84"
+          }
+        },
+        {
+          "n": 8,
+          "year": 1593,
+          "cue": "Lipsius",
+          "ref": {
+            "kind": "1593",
+            "name": "Justus Lipsius, De cruce 1.7",
+            "about": "Ruiz de Elvira: no Acts, passion or martyrdom text describes an X-shaped cross “hasta 1593,” when Lipsius first uses “crux decussata.”",
+            "read": "publicaciones.unirioja.es · Cuadernos de Investigación Filológica 19–20, p. 183"
+          }
+        }
+      ]
+    }
+  ],
+  "voiceover": "Tradition says Andrew died around sixty. First called? Mark, writing around seventy, has Jesus call Andrew and Peter together. It's John, decades later, who has Andrew follow Jesus first. So the Short is following John. The Black Sea comes from Origen, quoted by Eusebius: Andrew's field was Scythia, north of the Black Sea. Greece comes from the Acts of Andrew, a novel from the second half of the second century, which kills him at Patras. That novel has him crucified, but tied, not nailed, and the cross it describes points up to heaven with arms out left and right. The X? Not in any ancient text. A Scottish church seal shows the saltire as Andrew's emblem around eleven ninety. Paintings of him dying on an X become standard around fourteen fifty. And the first text to call it an X cross is Lipsius, in fifteen ninety-three.",
+  "mcdowell": "“More plausible than not” (6 on his scale; summary: “slight positive evidence for Andrew”) — McDowell, “Did the Apostles Really Die as Martyrs for Their Faith?”, Christian Research Journal: https://www.equip.org/articles/apostles-really-die-martyrs-faith/",
+  "notes": "1) 'First called': John 1:40–42 is the only basis; Mark 1:16 calls Peter and Andrew together. 'Protokletos' as a title is later Byzantine usage — not sourced. Tier t1 since John does say it; t2 if you weigh Mark. Mark date from earlychristianwritings.com/mark.html ('Estimated Range of Dating: 65-80 A.D.'); John's from /john.html ('90-120 A.D.') — Peter example said c. 90–100, harmonise. 2) Origen attribution same caveat as Thomas. 'Scythia = north of the Black Sea' is my gloss. Catholic Encyclopedia (newadvent.org/cathen/01471a.htm): 'we have no certainty as to the extent or place of his labours.' Gregory of Tours' 6th-c. Latin epitome adds a Black Sea route (Hellespont, Byzantium, Thrace, Perinthus) — unused. 3) DEATH MARKER — your call: 60 is from the Catholic Encyclopedia ('during the reign of Nero, on 30 November, A.D. 60') = tradition. Alternative: {year: 30, label: 'LAST MENTION · Acts 1:13'}; if switched, drop the VO's first sentence. 4) Acts of Andrew: 'Patrae in Achaia' wording is in James's abstract of Gregory of Tours' epitome; the martyrdom text itself says 'noised throughout all Patrae', which I quote. Date: Prieur (Anchor Bible Dictionary) via earlychristianwritings.com/actsandrew.html. The cross shape: the martyrdom's address to the cross ('the one part of thee stretcheth up toward heaven… another part of thee is spread out to the right hand and the left… another part of thee is planted in the earth') describes an upright with crossbar, not an X — matches claims.json's 'ordinary cross'. 5) X-cross dating, sources reconciled: Ruiz de Elvira, 'La crux decussata y el martirio de San Andrés Apóstol', C.I.F. XIX–XX (1993–94) 183–209 (Univ. Complutense; read the scanned PDF pp. 183–186): no text 'hasta 1593' (Lipsius, De cruce I 7) describes an X; images 'tras dudosos precedentes en los siglos X al XIV' begin with Fouquet; the X is majority iconography 'desde 1450 hasta hoy'; he also notes Cenalis's Historia Gallica (1557, '36 años antes') states it without the term. St Andrews seal c. 1190 = saltire as emblem beside the cathedral, not Andrew on it. NRS/Flag Institute say Scottish saltire seals from c. 1180 (couldn't fetch NRS page, not a ref); Guardians of Scotland seal 1286 shows Andrew on a saltire (Flag Institute: 'earliest known use of the saltire as a national emblem… 1286') — a datable Andrew-on-X image ~160 years before Fouquet, consistent with Ruiz de Elvira's 'doubtful precedents'. Catholic Encyclopedia (1907): 'the evidence for this view seems to be no older than the fourteenth century' — dropped as a mark because the 1190/1286 seals contradict it. Wikipedia's '10th-century' claim unverified. 6) Axis 30–1600 squeezes marks 1–5 into the first ~13%; marks 4 and 5 share 175 (same text). Consider a broken axis or a 30–400 axis with an off-scale arrow for the X row. 7) No hollow marks: Mark and John post-date Andrew's traditional death.",
+  "hook": "Was Andrew really crucified on an X?"
+}

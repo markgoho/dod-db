@@ -1,0 +1,92 @@
+{
+  "slug": "bartholomew",
+  "claimId": "c005",
+  "shortSays": "Bartholomew carried the Gospel to Armenia where he was flayed alive and crucified.",
+  "style": "gap",
+  "verdict": "The earliest report (c. 320) says India; Armenia and the flaying come later, and rival deaths compete.",
+  "kicker": "Claim 5 · Bartholomew",
+  "title": "Armenia, flaying, cross: who said it first?",
+  "from": 30,
+  "to": 1300,
+  "ticks": [30, 300, 600, 900, 1200],
+  "death": {
+    "year": 33,
+    "label": "LAST MENTION · Acts 1:13",
+    "cue": "Acts"
+  },
+  "rows": [
+    {
+      "phrase": "carried the Gospel to Armenia",
+      "cue": "Armenia",
+      "tier": "t3",
+      "note": "India c. 320; Armenia: no dated source to 1260",
+      "marks": [
+        {
+          "n": 1,
+          "year": 320,
+          "tier": "t2",
+          "cue": "Eusebius",
+          "ref": {
+            "kind": "c. 313–325 · reports Pantaenus, c. 180–190",
+            "name": "Eusebius, Church History 5.10",
+            "about": "Pantaenus “is said to have gone to India” and found Matthew's gospel there: “Bartholomew, one of the apostles, had preached to them.” India, not Armenia; first time Bartholomew appears outside the lists.",
+            "read": "newadvent.org/fathers/250105.htm"
+          }
+        },
+        {
+          "n": 2,
+          "year": 375,
+          "tier": "t4",
+          "cue": "Lycaonia",
+          "ref": {
+            "kind": "mid–late 4th c. · apocryphal",
+            "name": "Acts of Philip",
+            "about": "Has Bartholomew sent elsewhere: “Bartholomew has his lot in Lycaonia, and shall be crucified there.” Lycaonia, not Armenia; though it calls him one of the seventy.",
+            "read": "newadvent.org/fathers/0818.htm"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "flayed alive and crucified",
+      "cue": "flayed",
+      "tier": "t4",
+      "bar": 600,
+      "note": "Flayed by c. 600; cross, sword: rival tales",
+      "marks": [
+        {
+          "n": 3,
+          "year": 600,
+          "tier": "t3",
+          "cue": "skinned",
+          "ref": {
+            "kind": "late 6th–7th c. collection · apocryphal",
+            "name": "Passion of Bartholomew (Apostolic Histories)",
+            "about": "Latin legend set in India, compiled by c. 600: Astrige “has Bartholomew beaten with clubs and flayed alive.” The e-Clavis notes “the Greek text says he was beheaded.”",
+            "read": "nasscal.com/e-clavis-christian-apocrypha/passion-of-bartholomew"
+          }
+        },
+        {
+          "n": 4,
+          "year": 900,
+          "cue": "upside"
+        },
+        {
+          "n": 5,
+          "year": 1260,
+          "cue": "Golden",
+          "ref": {
+            "kind": "c. 1260 · medieval saints' lives",
+            "name": "Jacobus de Voragine, Golden Legend",
+            "about": "“There be divers opinions of the manner of his passion.” Stitches them together: crucified, then “flayed and at the last beheaded,” in “Alban, a city of great Armenia.”",
+            "read": "christianiconography.info/goldenLegend/bartholomew.htm"
+          }
+        }
+      ]
+    }
+  ],
+  "voiceover": "Did Bartholomew really take the Gospel to Armenia? After Acts, the Bible never mentions him again. The first story about him comes from Eusebius, around three twenty: a teacher visiting India heard that Bartholomew had preached there. India, nowhere near the Caucasus. A fourth-century tale, the Acts of Philip, sends him to Lycaonia instead, in central Turkey. Armenia only shows up in a list falsely signed with the name Hippolytus, and nobody knows when it was written. And flayed alive? A Latin legend collected by about six hundred has him skinned in India, while the Greek copy says beheaded, and the fake Hippolytus says crucified upside down. By the Golden Legend, around twelve sixty, the writer admits the sources disagree, and stitches all three deaths into one.",
+  "mcdowell": "5/10, “as plausible as not” (Sean McDowell, equip.org/article/apostles-really-die-martyrs-faith)",
+  "notes": "Catholic Encyclopedia (newadvent.org/cathen/02313c.htm): “No mention of St. Bartholomew occurs in ecclesiastical literature before Eusebius.” Eusebius 5.10 reports Pantaenus (c. 180–190) at second hand (‘is said’, ‘It is reported’); CE: “India” was a name covering a very wide area. Socrates (c. 439, Church History 1.19, newadvent.org/fathers/26011.htm) adds Bartholomew allotted ‘the part of India contiguous’ to Ethiopia — optional extra India marker. Acts of Philip calls Bartholomew ‘one of the seventy disciples’, so it may mean a different Bartholomew. Armenia: the only DATED Armenia source I could read is the Golden Legend (c. 1260), so row 1 has no bar. Armenian Martyrdom of Bartholomew (e-Clavis ECCA 200; earliest MS 1194) puts death at Urbianos under King Sanatruk, tortured and thrown out, no flaying/crucifixion — undated, not plotted. Moses of Khorene not checked (no readable text found). Golden Legend's ‘Dorotheus’ (crucified head-down at Alban) not read directly. Pseudo-Hippolytus, On the Twelve Apostles: no composition date in any source I read (ANF/newadvent gives none; e-Clavis lists it as ‘Pseudo-Hippolytus of Thebes’, no date, MSS 13th/14th c.). Its year 900 is an arbitrary display slot; no row bar depends on it. Move or drop it. No marks are hollow: the NT name-list/tax-collector texts (c. 70–90) are not demonstrably from the apostle's lifetime and are not silences; set hollow on them if the Peter convention (NT = hollow) is preferred.",
+  "hook": "Was Bartholomew really flayed alive?"
+}

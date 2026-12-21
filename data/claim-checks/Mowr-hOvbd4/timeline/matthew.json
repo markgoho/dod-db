@@ -1,0 +1,119 @@
+{
+  "slug": "matthew",
+  "claimId": "c007",
+  "shortSays": "Matthew, the tax collector, took the Gospel to Ethiopia and Persia before he was slain with a sword.",
+  "style": "gap",
+  "verdict": "Tax collector is biblical; Ethiopia by c. 439, the sword by c. 600, and the earliest witness says no martyrdom.",
+  "kicker": "Claim 7 · Matthew",
+  "title": "Tax collector, yes. The rest arrives centuries later",
+  "from": 30,
+  "to": 1300,
+  "ticks": [30, 300, 600, 900, 1200],
+  "death": {
+    "year": 33,
+    "label": "LAST MENTION · Acts 1:13",
+    "cue": "Acts"
+  },
+  "rows": [
+    {
+      "phrase": "Matthew, the tax collector",
+      "cue": "collector",
+      "tier": "t1",
+      "bar": 85,
+      "note": "Gospel of Matthew; Mark calls him Levi",
+      "marks": [
+        {
+          "n": 1,
+          "year": 70,
+          "tier": "t2",
+          "cue": "Levi",
+          "ref": {
+            "kind": "c. 70 · New Testament",
+            "name": "Mark 2:14",
+            "about": "“He saw Levi son of Alphaeus sitting at the tax-collection station.” Mark's tax collector is named Levi.",
+            "read": "biblegateway.com · Mark 2:14"
+          }
+        },
+        {
+          "n": 2,
+          "year": 85,
+          "cue": "Matthew",
+          "ref": {
+            "kind": "c. 80–90 · New Testament",
+            "name": "Matthew 9:9; 10:3",
+            "about": "The same scene, renamed: “a man called Matthew sitting at the tax-collection station.” The list says “Matthew the tax collector.”",
+            "read": "biblegateway.com · Matthew 9:9; 10:3"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "took the Gospel to Ethiopia and Persia",
+      "cue": "Ethiopia",
+      "tier": "t3",
+      "bar": 439,
+      "note": "Ethiopia c. 439; Parthia, undated list",
+      "marks": [
+        {
+          "n": 3,
+          "year": 439,
+          "cue": "Socrates",
+          "ref": {
+            "kind": "c. 439",
+            "name": "Socrates, Church History 1.19",
+            "about": "“When the apostles went forth by lot among the nations, Thomas received the apostleship of the Parthians; Matthew was allotted Ethiopia.”",
+            "read": "newadvent.org/fathers/26011.htm"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "slain with a sword",
+      "cue": "sword",
+      "tier": "t4",
+      "bar": 600,
+      "note": "Denied c. 200; sword by c. 600",
+      "marks": [
+        {
+          "n": 4,
+          "year": 200,
+          "tier": "t4",
+          "cue": "Heracleon",
+          "ref": {
+            "kind": "c. 145–180 · quoted by Clement, c. 200",
+            "name": "Heracleon, in Clement, Stromata 4.9",
+            "about": "“For not all who are saved made the confession by mouth, among whom are Matthew, Philip, Thomas, Levi.” Confession before rulers means martyrdom: Matthew was not a martyr.",
+            "read": "earlychristianwritings.com/text/heracleon.html · frag. 50"
+          }
+        },
+        {
+          "n": 5,
+          "year": 600,
+          "tier": "t3",
+          "cue": "Passion",
+          "ref": {
+            "kind": "late 6th–7th c. collection · apocryphal",
+            "name": "Passion of Matthew (Apostolic Histories)",
+            "about": "Set in “Naddaver in Ethiopia.” Compiled by c. 600: “a guard of Hyrtacus strikes Matthew with a sword, killing him.” Earliest dated sword.",
+            "read": "nasscal.com/e-clavis-christian-apocrypha/passion-of-matthew"
+          }
+        },
+        {
+          "n": 6,
+          "year": 1260,
+          "cue": "altar",
+          "ref": {
+            "kind": "c. 1260 · medieval saints' lives",
+            "name": "Jacobus de Voragine, Golden Legend",
+            "about": "The king's man “slew Matthew with a sword behind him, which was standing by the altar.” The version most people know.",
+            "read": "christianiconography.info/goldenLegend/matthew.htm"
+          }
+        }
+      ]
+    }
+  ],
+  "voiceover": "Tax collector? That one's in the Bible. Mark calls the man at the tax booth Levi; the Gospel of Matthew tells the same story and names him Matthew. After Acts, though, he vanishes. Ethiopia first turns up in church histories of the four hundreds; Socrates, writing about four thirty-nine, says Matthew was allotted Ethiopia by lot. Persia? An undated list falsely credited to Hippolytus puts him in Parthia, but says he fell asleep there, a peaceful death. And the sword? The earliest word on how Matthew died comes from Heracleon, quoted around two hundred, who says Matthew was not a martyr. The sword first appears in a Latin Passion collected by about six hundred, and by the Golden Legend he's struck down at the altar.",
+  "mcdowell": "5/10, “as plausible as not” (Sean McDowell, equip.org/article/apostles-really-die-martyrs-faith)",
+  "notes": "Rufinus (Church History, c. 402) is Socrates's source for the lots and is earlier, but I could not find a readable text of the sentence; Ethiopia row bar therefore = 439 (Socrates), and VO says ‘the four hundreds’. A Church History journal article (seen via search only) says Origen calls Matthew missionary to the Ethiopians — unverified, not plotted. Catholic Encyclopedia (newadvent.org/cathen/10056b.htm): ‘Ethiopia’ often meant a region ‘south of the Caspian Sea (not Ethiopia in Africa)’; ‘it is not known whether he was burned, stoned, or beheaded’; Heracleon ‘conflicts with all other ancient testimony’ (all of it later). Coptic/Ethiopic Martyrdom of Matthew in Parthia (e-Clavis ECCA 623) undated — not plotted. Persia has no dated source: its only marker is Pseudo-Hippolytus (Parthia, natural death). Pseudo-Hippolytus, On the Twelve Apostles: no composition date in any source I read (ANF/newadvent gives none; e-Clavis lists it as ‘Pseudo-Hippolytus of Thebes’, no date, MSS 13th/14th c.). Its year 900 is an arbitrary display slot; no row bar depends on it. Move or drop it. Heracleon: quoted from earlychristianwritings.com/text/heracleon.html (frag. 50: ‘For not all who are saved…’). The ANF/newadvent Stromata 4.9 text drops the ‘not’ (prints ‘for all the saved have confessed’), so do not cite newadvent for it. No marks are hollow: the NT name-list/tax-collector texts (c. 70–90) are not demonstrably from the apostle's lifetime and are not silences; set hollow on them if the Peter convention (NT = hollow) is preferred.",
+  "hook": "Was Matthew really killed with a sword?"
+}

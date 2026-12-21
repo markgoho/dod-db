@@ -1,0 +1,169 @@
+{
+  "slug": "james-lesser",
+  "claimId": "c010",
+  "shortSays": "James the Lesser served in Jerusalem where he was thrown from the temple wall and beaten to death.",
+  "style": "v3",
+  "verdict": "Wrong James: the Jerusalem leader thrown from the temple was Jesus's brother; nothing early says how James son of Alphaeus died.",
+  "kicker": "Claim 10 · James the Lesser",
+  "title": "Two Jameses, one death",
+  "from": 30,
+  "to": 400,
+  "ticks": [30, 100, 200, 300, 400],
+  "death": {
+    "year": 62,
+    "label": "JAMES, BROTHER OF JESUS, DIES · 62",
+    "cue": "sixty-two"
+  },
+  "rows": [
+    {
+      "phrase": "James the Lesser",
+      "cue": "Lesser",
+      "tier": "t4",
+      "bar": 383,
+      "note": "Two Jameses by c. 200 · three merged by 383",
+      "marks": [
+        {
+          "n": 1,
+          "year": 70,
+          "hollow": 1,
+          "cue": "Alphaeus",
+          "ref": {
+            "kind": "c. 65–80 · New Testament",
+            "name": "Mark 3:18; Acts 1:13",
+            "about": "“James son of Alphaeus” — a name in the lists of the Twelve. The New Testament says nothing else about him.",
+            "read": "biblegateway.com · Mark 3:18, Acts 1:13 (NRSVUE)"
+          }
+        },
+        {
+          "n": 2,
+          "year": 75,
+          "tier": "t2",
+          "cue": "younger",
+          "ref": {
+            "kind": "c. 65–80 · New Testament",
+            "name": "Mark 15:40",
+            "about": "Women at the cross include “Mary the mother of James the younger and of Joses.” Not called an apostle, nor son of Alphaeus.",
+            "read": "biblegateway.com · Mark 15:40 (NRSVUE)"
+          }
+        },
+        {
+          "n": 3,
+          "year": 195,
+          "tier": "t3",
+          "cue": "Clement",
+          "ref": {
+            "kind": "c. 182–202 · via Eusebius, c. 324",
+            "name": "Clement of Alexandria, via Eusebius, Church History 2.1",
+            "about": "“There were two Jameses: one called the Just, who was thrown from the pinnacle of the temple and was beaten to death with a club by a fuller.” Only two: Alphaeus' son is folded in.",
+            "read": "newadvent.org/fathers/250102.htm"
+          }
+        },
+        {
+          "n": 4,
+          "year": 383,
+          "cue": "Jerome",
+          "ref": {
+            "kind": "c. 383",
+            "name": "Jerome, Against Helvidius 14–16",
+            "about": "Argues the Lord's brother is an apostle, so “he must be the son of Alphæus”, and Mary of Clopas is “the mother of James the Less.” Merges all three.",
+            "read": "newadvent.org/fathers/3007.htm"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "served in Jerusalem",
+      "cue": "Jerusalem",
+      "tier": "t2",
+      "bar": 54,
+      "note": "True of Jesus's brother, not of Alphaeus' son",
+      "marks": [
+        {
+          "n": 5,
+          "year": 54,
+          "hollow": 1,
+          "cue": "Paul",
+          "ref": {
+            "kind": "c. 54 · New Testament",
+            "name": "Galatians 1:19; 2:9",
+            "about": "In Jerusalem Paul met “James the Lord's brother”, later one of “James and Cephas and John” the pillars. Paul knew him personally.",
+            "read": "biblegateway.com · Galatians 1:19, 2:9 (NRSVUE)"
+          }
+        },
+        {
+          "n": 6,
+          "year": 85,
+          "cue": "Acts",
+          "ref": {
+            "kind": "c. 80–90 · New Testament",
+            "name": "Acts 15:13; 21:18",
+            "about": "At the Jerusalem council “James replied” with the ruling; Paul goes “to visit James” and the elders. Acts never says which James.",
+            "read": "biblegateway.com · Acts 15:13, 21:18 (NRSVUE)"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "thrown from the temple wall",
+      "cue": "thrown",
+      "tier": "t4",
+      "bar": 170,
+      "note": "Josephus 93: no fall · Hegesippus c. 170",
+      "marks": [
+        {
+          "n": 7,
+          "year": 93,
+          "tier": "t1",
+          "cue": "Josephus",
+          "ref": {
+            "kind": "c. 93–94 · event dated 62 by scholars",
+            "name": "Josephus, Antiquities 20.200",
+            "about": "High priest Ananus tried “the brother of Jesus, who was called Christ, whose name was James” and “delivered them to be stoned.” No temple fall.",
+            "read": "lexundria.com/j_aj/20.197-20.203/wst (Whiston)"
+          }
+        },
+        {
+          "n": 8,
+          "year": 170,
+          "tier": "t3",
+          "cue": "Hegesippus",
+          "ref": {
+            "kind": "c. 165–175 · via Eusebius, c. 324",
+            "name": "Hegesippus, via Eusebius, Church History 2.23",
+            "about": "They “placed James upon the pinnacle of the temple … threw down the just man”, then began to stone him, “for he was not killed by the fall.”",
+            "read": "newadvent.org/fathers/250102.htm"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "and beaten to death",
+      "cue": "beaten",
+      "tier": "t3",
+      "bar": 170,
+      "note": "Fuller's club: Hegesippus c. 170, Clement c. 200",
+      "marks": [
+        {
+          "n": 8,
+          "year": 170,
+          "cue": "club"
+        },
+        {
+          "n": 3,
+          "year": 195,
+          "cue": "word"
+        },
+        {
+          "n": 7,
+          "year": 93,
+          "tier": "t1",
+          "cue": "stoned"
+        }
+      ]
+    }
+  ],
+  "voiceover": "The Short says James the Lesser. But the Twelve list only a James son of Alphaeus. Mark mentions a James the younger at the cross, never called an apostle. By about two hundred, Clement counts just two Jameses, folding these together, and Jerome, around three eighty-three, argues all three are one man. Many scholars today keep them apart. Served in Jerusalem? That was James, the brother of Jesus. Paul met him there and called him a pillar, and Acts makes him the church's leader. Thrown from the temple wall? Josephus, writing around ninety-three, says the high priest had Jesus's brother stoned, in sixty-two. No fall. Hegesippus, around one seventy, adds the drama: thrown from the temple, then stoned. And beaten to death? Hegesippus again: a laundryman finished him off with a club. Clement repeats it almost word for word. Josephus just says stoned. So the death is real, but it belongs to a different James. For James son of Alphaeus, no early source tells us how he died.",
+  "mcdowell": "James son of Alphaeus: “As plausible as not” (5 of 10). James brother of Jesus: highest possible probability (9–10); his blog: “good reason to believe James died as a martyr in AD 62.” Sources: equip.org/articles/apostles-really-die-martyrs-faith; seanmcdowell.org/blog/did-james-the-brother-of-jesus-die-as-a-martyr",
+  "notes": "1) Presenting the death line: death.year 62 is the Just's (Josephus places it between procurators Festus and Albinus — Albinus 'upon the road'; McDowell blog and BAR sidebar both say 62). James son of Alphaeus has NO death date; his last mention is Acts 1:13 (c. 30). Suggest the death marker label make explicit it's the brother of Jesus, and/or add a faint 'LAST MENTION · Acts 1:13' for Alphaeus at 30. 2) Hegesippus places the death just before Vespasian's siege; NCE (encyclopedia.com, J. A. Lefrançois) reads him as 'around a.d. 66' — conflict with Josephus' 62; Josephus preferred. 3) NCE: 'An ancient tradition has identified this James with James the Less'; 'a number of recent scholars prefer to stress … a distinction between the Apostles and the brethren of the Lord' (Mark 6:3). Cath. Enc. (newadvent cathen/08280a) calls the identity 'contested by many critics' but 'most highly probable' — that's the Catholic view, partly because it supports Mary's perpetual virginity (Jerome's motive against Helvidius; I did not read a source stating that motive explicitly, so it's not on the card). Protestant/critical default: brother of Jesus is a real sibling, distinct from Alphaeus' son. 4) Jerome dated 'about a.d. 383' by NPNF editor note on newadvent. A Papias fragment linking Mary of Alphaeus to James the Less exists but Lightfoot judged it spurious (medieval) — from search summary only, not on the card. 5) 'temple wall': Hegesippus says 'pinnacle of the temple'; I treated the Short's wording as equivalent. 'Laundryman' = fuller ('the club with which he beat out clothes'). 6) Hollow: Galatians c. 54 is in the Just's lifetime; Mark 3:18 hollow as NT near-silence on Alphaeus' son. Mark dated 65–80 on earlychristianwritings (Kirby: 70–75 most plausible); plotted 72. Acts: that site gives 80–130; 80–90 is mainstream. 7) Mark 15:40 Greek is 'ho mikros' (the small/less) — NRSVUE renders 'the younger'; the 'Less' English comes from older translations (KJV), not verified on a page. 8) Row-tier for 'served in Jerusalem' t2: true of a James, wrong James. 9) KEY: Clement of Alexandria (Hypotyposes, via Eusebius HE 2.1.3–4, c. 182–202) already says “there were two Jameses” — the Just (thrown from the pinnacle, beaten to death with a club by a fuller) and the one beheaded — and that apostles chose James the Just bishop of Jerusalem. So the Short's wording ‘thrown … beaten to death’ is nearly verbatim Clement, and the merger of Alphaeus' son into the Just is implicit by c. 200, not first made by Jerome; Jerome (c. 383) is the explicit three-way argument. Don't say ‘Jerome invented it’. 10) Josephus gives no year; 62 comes from the Festus→Albinus interregnum (BAR sidebar library.biblicalarchaeology.org/sidebar/the-last-days-of-james/; McDowell blog). Mark 3:18 and 15:40 nudged to 70 and 75 so markers don't overlap.",
+  "hook": "Was James really thrown from the temple?"
+}
