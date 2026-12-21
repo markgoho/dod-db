@@ -165,7 +165,7 @@
 },
 {
 "title": "Revelation 1:9 (c. 95 · New Testament · author disputed)",
-"url": "https://www.biblegateway.com/passage/?search=Revelation%201%3A9%3B%20bible.usccb.org%2Fbible%2Frevelation%2F0&version=NRSVUE"
+"url": "https://www.biblegateway.com/passage/?search=Revelation%201%3A9&version=NRSVUE"
 },
 {
 "title": "Clement of Alexandria, Who Is the Rich Man 42 (c. 200)",
@@ -229,7 +229,7 @@
 "sources": [
 {
 "title": "John 20:24–29 (c. 90–100 · New Testament)",
-"url": "https://www.biblegateway.com/passage/?search=John%2020%3A24%E2%80%9329%20NRSVUE%20%C2%B7%20date%3A%20bible.usccb.org%2Fbible%2Fjohn%2F0&version=NRSVUE"
+"url": "https://bible.usccb.org/bible/john/0"
 },
 {
 "title": "King Gondophares (c. 20–46 · coins and a dated inscription)",
@@ -285,7 +285,7 @@
 },
 {
 "title": "John 1:40–42 (c. 90–100 · New Testament)",
-"url": "https://www.biblegateway.com/passage/?search=John%201%3A40%E2%80%9342%20NRSVUE%20%C2%B7%20date%3A%20bible.usccb.org%2Fbible%2Fjohn%2F0&version=NRSVUE"
+"url": "https://bible.usccb.org/bible/john/0"
 },
 {
 "title": "Eusebius, Church History 3.1 (c. 230 · via Eusebius, c. 324)",
@@ -397,7 +397,7 @@
 },
 {
 "title": "Hierapolis excavation, F. D'Andria (church 4th–5th c. · found 2011)",
-"url": "https://biblicalarchaeology.org/daily/…/tomb-of-apostle-philip-found"
+"url": "https://biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-sites/tomb-of-apostle-philip-found/"
 },
 {
 "title": "Heracleon, in Clement, Stromata 4.9 (c. 170–180 (Wace, DCB) · quoted by Clement, c. 200)",

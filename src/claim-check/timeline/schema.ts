@@ -109,7 +109,14 @@ export function cueTimeline(timeline: Timeline, words: Word[], offset: number) {
 /** Turn a card's "Read:" line into a link. */
 export function readToUrl(read: string): string | undefined {
   const first = read.split(" · ")[0]?.trim() ?? "";
-  const rest = read.split(" · ").slice(1).join(" · ").trim();
+  const rest = read
+    .split(" · ")
+    .slice(1)
+    .join(" · ")
+    .split(";")
+    .filter(part => !part.includes("/"))
+    .join(";")
+    .trim();
   if (/^[\w.-]+\.\w+\/\S+$/.test(first)) return `https://${first}`;
   if (first === "biblegateway.com" && rest) {
     return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(rest)}&version=NRSVUE`;
