@@ -218,7 +218,7 @@
   }
   .card .n {
     flex: none;
-    width: 250px;
+    width: 380px;
   }
   .card .n em {
     font: 800 15px Inter;
@@ -239,7 +239,7 @@
   .card .n b {
     display: block;
     font:
-      600 34px/1.1 "Cormorant Garamond",
+      600 30px/1.08 "Cormorant Garamond",
       serif;
     color: #efe8dc;
     margin-top: 8px;
@@ -305,7 +305,9 @@
     top: 230px;
     font: 800 58px/1.12 Inter;
     color: #fff;
-    text-shadow: 0 4px 24px #000, 0 0 6px #000;
+    text-shadow:
+      0 4px 24px #000,
+      0 0 6px #000;
     background: rgba(17, 16, 14, 0.72);
     padding: 26px 30px;
     border-left: 8px solid #d9b45a;
@@ -322,6 +324,11 @@
   }
   .tall .dlab {
     font-size: 18px;
+    transform: none;
+  }
+  .tall .refs.dense div {
+    font-size: 15px;
+    padding: 3px 0;
   }
   .tall .mk i {
     font-size: 16px;
@@ -468,7 +475,7 @@
       h += `<div class=tick style="top:${G.axisY + 14}px;left:${x(y)}px;opacity:${p(s0 + 0.5 + ((y - D.from) / (D.to - D.from)) * 0.6, 0.3)}">${y === D.from ? y + " CE" : y}</div>`;
     const dx = x(D.death.year),
       dTop = tall ? G.top - 150 : G.top - 50;
-    h += `<div class=death style="top:${dTop}px;height:${G.axisY - dTop}px;left:${dx - 1}px;transform:scaleY(${p(D.death.at, 0.6)})"></div><div class=dlab style="top:${dTop - 28}px;left:${Math.max(dx, G.L + 120)}px;opacity:${p(D.death.at + 0.3, 0.4)}">${D.death.label}</div>`;
+    h += `<div class=death style="top:${dTop}px;height:${G.axisY - dTop}px;left:${dx - 1}px;transform:scaleY(${p(D.death.at, 0.6)})"></div><div class=dlab style="top:${dTop - 28}px;left:${tall ? Math.max(24, dx - 14) : Math.max(dx, G.L + 120)}px;opacity:${p(D.death.at + 0.3, 0.4)}">${D.death.label}</div>`;
     let act = null;
     for (const r of D.rows)
       for (const m of r.marks)
@@ -505,7 +512,7 @@
           right = lx > (G.L + G.R) / 2,
           lo = p(last.at + 0.3, 0.4);
         const pos = tall
-          ? `left:${G.L}px;top:${y + 20}px`
+          ? `left:${G.L + 16}px;top:${y + 20}px`
           : right
             ? `right:${G.W - lx + 18}px;top:${y + 18}px;text-align:right`
             : `left:${lx + 26}px;top:${y - 16}px`;
@@ -526,7 +533,7 @@
             seen.add(m.n);
             all.push({ ...m, tier: m.tier || r.tier });
           }
-      h += `<div class=refs style="top:${G.cardTop - 14}px;opacity:${o}"><h3>SOURCES</h3>${all.map(m => `<div class=${m.tier}><em>${m.n}</em>${m.ref.name} <span>· ${m.ref.kind} · ${m.ref.read}</span></div>`).join("")}${D.layout === "tall" ? `<p class=more>All 12 apostles, every source: full video on the channel.</p>` : ""}</div>`;
+      h += `<div class="refs ${all.length > 10 ? "dense" : ""}" style="top:${G.cardTop - 14}px;opacity:${o}"><h3>SOURCES</h3>${all.map(m => `<div class=${m.tier}><em>${m.n}</em>${m.ref.name} <span>· ${m.ref.kind} · ${m.ref.read}</span></div>`).join("")}${D.layout === "tall" ? `<p class=more>All 12 apostles, every source: full video on the channel.</p>` : ""}</div>`;
     }
     document.getElementById("root").innerHTML = h;
   };

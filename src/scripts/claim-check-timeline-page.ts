@@ -15,6 +15,7 @@ import {
   VideoMetadataSchema,
 } from "../claim-check/schemas.js";
 import {
+  readToUrl,
   TimelineSchema,
   type Timeline,
 } from "../claim-check/timeline/schema.js";
@@ -57,18 +58,6 @@ const VERDICT: Record<string, { label: string; key: string }> = {
   t3: { label: "Later tradition", key: "later-tradition" },
   t4: { label: "Contradicted", key: "false" },
 };
-
-/** Turn a card's "Read:" line into a link. */
-export function readToUrl(read: string): string | undefined {
-  const first = read.split(" · ")[0]?.trim() ?? "";
-  const rest = read.split(" · ").slice(1).join(" · ").trim();
-  if (/^[\w.-]+\.\w+\/\S+$/.test(first)) return `https://${first}`;
-  if (first === "biblegateway.com" && rest) {
-    return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(rest)}&version=NRSVUE`;
-  }
-  if (/^https?:\/\//.test(first)) return first;
-  return undefined;
-}
 
 const clock = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;

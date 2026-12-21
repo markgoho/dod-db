@@ -1,207 +1,1599 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claim Check: 12 Apostles. Only 1 Died of Old Age.</title>
-<style>
-:root {
-  --bg: #0f1115; --panel: #171a21; --line: #2a2f3a; --text: #e8eaf0; --muted: #9aa3b2;
-  --false: #ef4444; --consensus: #f97316; --misleading: #eab308; --fallacy: #a855f7;
-  --disputed: #3b82f6; --supported: #22c55e; --none: #6b7280;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-header { padding: 16px 24px; border-bottom: 1px solid var(--line); display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
-header h1 { font-size: 18px; margin: 0; }
-header .meta { color: var(--muted); font-size: 13px; }
-.stage { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 0; border-bottom: 1px solid var(--line); }
-.player-wrap { position: relative; aspect-ratio: 16 / 9; background: #000; }
-.player-wrap iframe, #player { position: absolute; inset: 0; width: 100%; height: 100%; }
-.sidebar { background: var(--panel); border-left: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 12px; overflow: auto; max-height: calc((100vw - 400px) * 9 / 16); }
-.sidebar .empty { color: var(--muted); margin: auto; text-align: center; font-size: 14px; }
-.card { border-radius: 10px; background: #1e222b; border-left: 6px solid var(--none); padding: 12px 14px; animation: in .25s ease-out; }
-@keyframes in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
-.card .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
-.tag { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 99px; background: var(--none); color: #fff; }
-.card h3 { margin: 0 0 4px; font-size: 16px; line-height: 1.3; }
-.card .quote { color: var(--muted); font-style: italic; font-size: 13px; margin: 0 0 8px; }
-.card p { margin: 0 0 6px; }
-.card .src { font-size: 12px; color: var(--muted); }
-.card .src a { color: #93c5fd; }
-.v-false { border-color: var(--false); } .t-false { background: var(--false); }
-.v-contrary-to-consensus { border-color: var(--consensus); } .t-contrary-to-consensus { background: var(--consensus); }
-.v-misleading { border-color: var(--misleading); } .t-misleading { background: var(--misleading); color: #111; }
-.v-fallacy { border-color: var(--fallacy); } .t-fallacy { background: var(--fallacy); }
-.v-disputed { border-color: var(--disputed); } .t-disputed { background: var(--disputed); }
-.v-supported { border-color: var(--supported); } .t-supported { background: var(--supported); color: #111; }
-.t-contested { background: #be123c; } .t-verified { background: #0f766e; }
-.t-pending { background: #374151; } .t-approved { background: #15803d; } .t-rejected { background: #7f1d1d; }
-main { padding: 16px 24px 64px; max-width: 1200px; }
-.toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
-.toolbar label { color: var(--muted); font-size: 13px; }
-button, select { background: #252a35; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
-button:hover { border-color: #4b5563; }
-button.primary { background: #2563eb; border-color: #2563eb; }
-.row { display: grid; grid-template-columns: 70px minmax(0, 1fr) 190px; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
-.row.active { background: #1a1f29; }
-.row .time { font-variant-numeric: tabular-nums; color: #93c5fd; cursor: pointer; }
-.row h4 { margin: 0 0 4px; font-size: 15px; }
-.row .claim { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
-.row details { font-size: 13px; color: #cbd5e1; }
-.row details p { margin: 6px 0; }
-.row .actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
-.row textarea, .row input { width: 100%; background: #0b0d11; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px; font: inherit; font-size: 13px; }
-.row .edit { display: none; margin-top: 8px; gap: 6px; flex-direction: column; }
-.row.editing .edit { display: flex; }
-.note { color: var(--muted); font-size: 12px; }
-.stats { color: var(--muted); font-size: 13px; }
-@media (max-width: 900px) { .stage { grid-template-columns: 1fr; } .sidebar { max-height: none; } .row { grid-template-columns: 60px 1fr; } .row .actions { grid-column: 2; flex-direction: row; flex-wrap: wrap; } }
-</style>
-</head>
-<body>
-<header>
-  <h1 id="title"></h1>
-  <span class="meta" id="meta"></span>
-</header>
-<section class="stage">
-  <div class="player-wrap"><div id="player"></div></div>
-  <aside class="sidebar" id="sidebar" aria-live="polite"><div class="empty">Cards appear here as claims are made.</div></aside>
-</section>
-<main>
-  <div class="toolbar">
-    <label>Show <select id="filter">
-      <option value="flagged">Flagged claims</option>
-      <option value="all">All claims</option>
-      <option value="approved">Approved only</option>
-      <option value="contested">Contested (second check disagreed)</option>
-    </select></label>
-    <label><input type="checkbox" id="sidebarApproved"> Sidebar: approved only</label>
-    <span class="stats" id="stats"></span>
-    <span style="flex:1"></span>
-    <button class="primary" id="export">Export reviewed claims.json</button>
-  </div>
-  <p class="note">Review is saved in this browser. Export, then replace <code>data/claim-checks/&lt;id&gt;/claims.json</code> with the file and re-run the render stage. Only approved claims go into the rendered video.</p>
-  <div id="list"></div>
-</main>
-<script id="data" type="application/json">{"metadata":{"videoId":"Mowr-hOvbd4","url":"https://www.youtube.com/watch?v=Mowr-hOvbd4","title":"12 Apostles. Only 1 Died of Old Age.","channel":"Quiet With God","durationSeconds":94,"description":"#god #jesus #apostles #bible #faith","videoFile":"data/claim-checks/.media/Mowr-hOvbd4/Mowr-hOvbd4.video.mp4"},"speakers":{"speakers":[{"label":"A","name":"Narrator","role":"narrator presenting the Christian apologetic case"}],"apologistLabels":["A"]},"claims":{"videoId":"Mowr-hOvbd4","generatedAt":"2026-12-20T22:55:32.784Z","claims":[{"id":"c001","speaker":"Narrator","quote":"Peter went to Rome. He led the early church and was crucified upside down because he felt unworthy to die like his Lord.","claim":"Peter went to Rome, led the early church there, and was crucified upside down at his own request out of unworthiness to die as Jesus did.","kind":"historical","argumentRole":"Supports the claim that the apostles died as martyrs","start":8240,"end":15840,"timing":"word","flagged":true,"review":{"status":"pending"},"check":{"verdict":"misleading","fallacies":[],"headline":"Peter died in Rome, but the 'unworthy' motive is a late legend","explanation":"Early sources (1 Clement, Ignatius, Irenaeus) place Peter's martyrdom in Rome under Nero. The upside-down detail comes from the 2nd-century Acts of Peter, and the 'unworthy' reason is only attested from the late 4th century.","note":"Peter's martyrdom in Rome is early tradition. The upside-down detail comes from the 2nd-century Acts of Peter; the 'unworthy' motive is late (4th c.).","detail":"Peter's presence and death in Rome is supported by early, independent testimony: 1 Clement (c. 95), Ignatius of Antioch, Irenaeus, Dionysius of Corinth, and Tertullian, with the persecution under Nero (c. 64–67) as the setting; John 21:18–19 is widely read as an early hint of martyrdom. So the outline of the claim — Rome, martyrdom, execution — is historically reasonable. The specific manner, however, rests on the Acts of Peter, a second-century apocryphal work whose crucifixion scene has Peter deliver a lengthy theological speech about the fall and the inversion of the cosmos; the text does not actually say Peter asked to be inverted out of humility. That explanation — unworthiness to die like Jesus — appears in Christian tradition only in the late fourth century, and historians note that Roman executioners did not accommodate victims' requests about posture (Bryan Litfin, After Acts). Origen (mid-third century) mentions the upside-down tradition without the speech. Historian Timothy Barnes has further argued that Peter may have been burned rather than crucified, reading John 21:18's 'stretch out your hands' and 'another will dress you' as fitting burning better than crucifixion. The upside-down crucifixion is therefore an early tradition of uncertain origin, not an established fact, and the stated motive is a later pious elaboration.","steelman":"Peter's martyrdom in Rome under Nero is well-attested early tradition, and the upside-down crucifixion is a genuinely early (second-century) tradition rather than a medieval invention.","sources":[{"title":"Peter's fate — Christian History Magazine","url":"https://christianhistoryinstitute.org/magazine/article/ch156-peters-fate","origin":"web"},{"title":"Historical wheat or heretical chaff? — Christian History Magazine","url":"https://christianhistoryinstitute.org/magazine/article/ch156-historical-or-heretical","origin":"web"},{"title":"Was Peter Crucified Upside Down? — The Bart Ehrman Blog","url":"https://ehrmanblog.org/was-peter-crucified-upside-down/","origin":"web"},{"title":"Peter — Bible Odyssey","url":"https://www.bibleodyssey.org/articles/peter/","origin":"web"},{"title":"Saint Peter, Apostle of the City of Rome — Vatican News","url":"https://www.vaticannews.va/en/saints/06/29/saint-peter--apostle-of-the-city-of-rome.html","origin":"web"}],"confidence":0.68,"model":"deepseek/deepseek-v4.1-flash-1214"},"verification":{"verdict":"misleading","fallacies":[],"headline":"Peter's Roman martyrdom is well-attested; the details are later tradition","explanation":"Peter's ministry and martyrdom in Rome are well supported by early sources (1 Clement, c. 95 AD). But the upside-down crucifixion rests on later, partly legendary accounts—and the 'unworthiness' motive only appears in the late 4th century.","note":"Peter's martyrdom in Rome under Nero is well attested by early sources. The upside-down detail comes from later tradition, and the 'unworthiness' reason first appears in the late 300s.","detail":"The core of the claim is historically solid: Jesus' prediction of Peter's martyrdom in John 21:18–19 is the earliest reference, and 1 Clement (c. 95 AD), written within a generation of the apostles, attests that Peter and Paul suffered 'unto death.' From the mid-second century, writers including Ignatius of Antioch, Irenaeus, and Dionysius of Corinth unanimously place Peter in Rome at the end of his life, and most scholars date his death to Nero's persecution (AD 64–67). However, the specific details are shakier. The upside-down crucifixion first appears in the apocryphal Acts of Peter (2nd century), a text with substantial legendary material; Origen (c. 230) is the first church father to mention it, and even sympathetic historians note that Roman executioners did not accommodate victims' requests about the manner of impalement. The humility explanation—that Peter felt unworthy to die like Jesus—does not appear until the late fourth century; the earlier Acts of Peter gives a theological (gnostic-themed) reason instead. Some scholars, such as Timothy David Barnes, have even argued Peter was burned rather than crucified. So while the traditional account is plausible and widely repeated (including by Vatican tradition), the video presents late, uncertain details as settled fact.","steelman":"The central claim—that Peter traveled to Rome, led part of the Christian community there, and was martyred under Nero—is supported by early and near-unanimous Christian tradition, and even skeptical scholars like Bart Ehrman agree John 21 predicts Peter's execution.","sources":[{"title":"Peter's fate | Christian History Magazine (Issue #156, 2025)","url":"https://christianhistoryinstitute.org/magazine/article/ch156-peters-fate","origin":"web"},{"title":"Historical wheat or heretical chaff? | Christian History Magazine","url":"https://christianhistoryinstitute.org/magazine/article/ch156-historical-or-heretical","origin":"web"},{"title":"Was Peter Crucified Upside Down? – The Bart Ehrman Blog","url":"https://ehrmanblog.org/was-peter-crucified-upside-down/","origin":"web"},{"title":"Saint Peter, Apostle of the City of Rome – Vatican News","url":"https://www.vaticannews.va/en/saints/06/29/saint-peter--apostle-of-the-city-of-rome.html","origin":"web"},{"title":"The Martyrdom of Peter | Sean McDowell, The Fate of the Apostles (Routledge, 2nd ed., 2024)","url":"https://www.taylorfrancis.com/chapters/mono/10.4324/9781003442301-5/martyrdom-peter-sean-mcdowell","origin":"web"}],"confidence":0.78,"model":"z-ai/glm-5.3"}},{"id":"c002","speaker":"Narrator","quote":"John travelled to Ephesus. He survived being boiled in oil, was exiled to Patmos and was the only apostle to die of old age.","claim":"John went to Ephesus, survived being boiled in oil, was exiled to Patmos, and was the only one of the twelve who died a natural death in old age.","kind":"historical","argumentRole":"Central thesis: 11 of the 12 apostles died as martyrs","start":16800,"end":24800,"timing":"word","flagged":true,"review":{"status":"pending"},"check":{"verdict":"misleading","fallacies":[],"headline":"John's old age and oil survive are later legends","explanation":"The Ephesus/old-age tradition comes from Irenaeus (c. 180), while the boiling-oil story is Tertullian's (c. 200); both are later legends. Patmos is in Revelation, but its author's identity is disputed, and Papias reportedly has John martyred.","note":"The boiling-oil story and John's old age in Ephesus are second-century traditions, not contemporary records; early writers also report his martyrdom.","detail":"Irenaeus, writing in the late second century (Against Heresies II.22.5; III.1.1), reports that John lived at Ephesus until the reign of Trajan, and Tertullian (On the Prescription of Heretics 36, c. 200) is the earliest source for the boiling-oil episode and subsequent banishment. Revelation 1:9 places its author on Patmos, but critical scholarship disputes that this was John son of Zebedee; many assign it to a separate John of Patmos or John the Elder. A fragment attributed to Papias reports that John was killed by Jews, and Bernard (1908) surveys the resulting debate, while Ehrman notes that later martyrdom and death accounts are legends rather than reliable history. The claim's individual elements are traditional, but presenting them as established fact—and asserting John was the only apostle to die naturally—overstates the evidence.","steelman":"The association of John with Ephesus and a peaceful old age is an old and widely repeated tradition, reported by Irenaeus within roughly a century of his death.","sources":[{"title":"Catholic Encyclopedia: St. John the Evangelist","url":"https://www.newadvent.org/cathen/08492a.htm","origin":"web"},{"title":"The Traditions as to the Death of John the Son of Zebedee (Bernard, 1908)","url":"https://doi.org/10.2307/30066866","origin":"web"},{"title":"Philip Schaff: History of the Christian Church, Volume I","url":"https://ccel.org/ccel/schaff/hcc1.i.VII.40.html","origin":"web"},{"title":"John the Apostle (Wikipedia summary of modern scholarship)","url":"https://en.wikipedia.org/wiki/John_the_Apostle","origin":"web"},{"title":"John - Appendix.","url":"https://stempublishing.com/authors/kelly/2Newtest/John_app.html","origin":"web"}],"confidence":0.82,"model":"deepseek/deepseek-v4.1-flash-1214"},"verification":{"verdict":"misleading","fallacies":[],"headline":"Most scholars accept John died naturally; the oil miracle is legend","explanation":"John living at Ephesus and dying naturally c. AD 100 is early tradition (Irenaeus, c. 180) that most scholars accept. But the boiling-oil escape appears only in Tertullian c. 200 and is treated as legend, and all these fates rest on tradition, not documented history.","note":"John's Ephesus years and natural death are early church tradition; the boiling-in-oil story appears only in Tertullian, c. 200, and is regarded as legend.","detail":"The claim faithfully reports the standard church tradition but presents it as established history. Irenaeus (Against Heresies III.1.1 and II.22.5, c. 180) is the first writer to say John lived at Ephesus until the reign of Trajan and died there at great age, and Eusebius (Church History III.13.1) dates his exile to Patmos to Domitian (81–96). These are early and widely repeated traditions. The boiling-oil episode, however, survives in a single source — Tertullian's De praescriptione haereticorum 36, written around 200 — and even confessional reference works like the Catholic Encyclopedia present it only as Tertullian's testimony within a tradition; historians treat it as legend. The tradition that John alone of the Twelve escaped martyrdom goes back to Irenaeus and remains the majority view (Kurian and Smith's Encyclopedia of Christian Literature: 'most scholars believe that John died of natural causes in Ephesus'), though a Papias fragment preserved by later writers says John was 'killed by Jews' — a minority position held by scholars such as Bacon, Hengel and Swete, while Zahn argued it referred to John the Baptist (see Bernard 1908). More broadly, saying John was 'the only apostle to die of old age' presupposes the other eleven were martyred, and for most of the Twelve the martyrdom accounts are late, legendary traditions: Bart Ehrman notes that 'we simply do not have reliable information about what happened to Jesus' disciples after he died... What we have are legends.'","steelman":"The claim accurately reports the mainstream tradition, going back to Irenaeus c. 180, that John lived at Ephesus, was exiled under Domitian, and died a natural death — a tradition most scholars still accept.","sources":[{"title":"Catholic Encyclopedia: St. John the Evangelist (New Advent)","url":"https://www.newadvent.org/cathen/08492a.htm","origin":"web"},{"title":"John the Apostle (Wikipedia, citing Kurian & Smith, Encyclopedia of Christian Literature, and Bart Ehrman)","url":"https://en.wikipedia.org/wiki/John_the_Apostle","origin":"web"},{"title":"J.H. Bernard, 'The Traditions as to the Death of John the Son of Zebedee', Irish Church Quarterly (1908)","url":"https://doi.org/10.2307/30066866","origin":"web"},{"title":"Philip Schaff, History of the Christian Church, Vol. I: Apostolic Christianity","url":"https://ccel.org/ccel/schaff/hcc1.i.VII.40.html","origin":"web"},{"title":"John - Appendix.","url":"https://stempublishing.com/authors/kelly/2Newtest/John_app.html","origin":"web"}],"confidence":0.7,"model":"z-ai/glm-5.3"}},{"id":"c003","speaker":"Narrator","quote":"The disciple Jesus loved Thomas, who once doubted, carried the faith all the way to India and was killed with a spear.","claim":"Thomas traveled as far as India to preach and was killed there with a spear.","kind":"historical","argumentRole":"Supports the claim that the apostles died as martyrs","start":24880,"end":32780,"timing":"word","flagged":false,"review":{"status":"pending"},"check":{"verdict":"disputed","fallacies":[],"headline":"Thomas's India mission and spear martyrdom are disputed","explanation":"The earliest detailed account, the Acts of Thomas (c. 200–220), is a legendary romance; Indian Christian tradition is strong but later. Scholars genuinely differ over whether a historical core exists.","note":"The Acts of Thomas (c. 200–220) is the earliest detailed account, and scholars debate whether it has a historical core. Indian tradition is strong but later.","detail":"The claim rests on an ancient tradition rather than first-century documentation. The Acts of Thomas (c. AD 200–220) is the earliest literary account and narrates Thomas's mission to India and death by spears, but it is widely classified as a novelistic or legendary romance; even scholars sympathetic to its historical value concede its embellishment and late date. The St. Thomas Christians of southern India preserve a strong living tradition of Thomas's arrival, preaching, and martyrdom near Mylapore, yet this is oral and later, with no written Indian history before the Portuguese. Critical scholars are divided: some regard the whole account as fiction, others allow a historical core or rate the martyrdom more probable than not. Because the evidence supports possibility and tradition rather than established fact, the claim is disputed, not a matter of broad consensus.","steelman":"There is an early third-century literary tradition naming real first-century figures, and a continuous Indian Christian community claims Thomas as founder and martyr, so the claim is not baseless.","sources":[{"title":"The Martyrdom of Thomas (The Fate of the Apostles, 2nd ed.)","url":"https://www.taylorfrancis.com/chapters/mono/10.4324/9781003442301-14/martyrdom-thomas-sean-mcdowell","origin":"web"},{"title":"Did the Apostle Thomas Die as a Martyr?","url":"https://seanmcdowell.org/blog/did-the-apostle-thomas-die-as-a-martyr","origin":"web"},{"title":"Did the Apostles Really Die as Martyrs for Their Faith?","url":"https://www.equip.org/articles/apostles-really-die-martyrs-faith/","origin":"web"},{"title":"How Did the Twelve Apostles Die? What the Bible and Early Sources Say","url":"https://amazingbibletimeline.com/blog/q6_apostles_die/comment-page-2/","origin":"web"},{"title":"Fact vs. Fiction: How Did All the Apostles Die?","url":"https://fromthedesk.org/how-did-all-the-apostles-die/","origin":"web"}],"confidence":0.84,"model":"deepseek/deepseek-v4.1-flash-1214"}},{"id":"c004","speaker":"Narrator","quote":"Andrew the first called, preached around the Black Sea and Greece where he was crucified on an X shaped cross.","claim":"Andrew preached around the Black Sea and in Greece and was crucified on an X-shaped cross.","kind":"historical","argumentRole":"Supports the claim that the apostles died as martyrs","start":33660,"end":39980,"timing":"word","flagged":true,"review":{"status":"pending"},"check":{"verdict":"misleading","fallacies":[],"headline":"X-shaped cross is medieval, not early tradition","explanation":"Andrew's mission around the Black Sea and in Greece rests on early tradition (Origen via Eusebius; the Acts of Andrew). But the earliest account has him bound to an ordinary cross; the X-shaped cross appears only in the Middle Ages, yet is stated here as plain fact.","note":"The earliest account of Andrew's death says he was tied to an ordinary cross. The X-shaped cross appears in art and legend only in the Middle Ages.","detail":"Two parts of the claim are standard tradition. Origen, as reported by Eusebius (Church History III.1), assigned Scythia to Andrew, and later writers (Nicephorus, Gregory of Nazianzus, Jerome, Theodoret) place him in Byzantium, Thrace, Macedonia, Thessaly and Achaia — that is, the Black Sea region and Greece. His crucifixion at Patras under the proconsul Aegeates comes from the Acts of Andrew, a Greek apocryphon composed in the second half of the second century (Rose, EBR); the martyrdom section survives in Greek fragments and a sixth-century Armenian version. The difficulty is the shape of the cross. In the Acts of Andrew, Aegeates orders that Andrew's legs be left unpierced so that he is tied rather than nailed, to prolong his suffering, and the Latin revision known to Gregory of Tours (6th century) likewise describes a standard cross. The Catholic Encyclopedia notes that the decussate or 'St Andrew's cross' has no evidence older than the fourteenth century; Wikipedia, citing scholarship on the iconography, says the bound-to-an-X-cross image was not standardised until the later Middle Ages. So the speaker's first two elements are defensible tradition (though resting on apocryphal, not historical, sources), while the X-shaped cross is a late legendary development presented with the same confidence as the rest.","steelman":"Andrew's mission in the Black Sea region and Greece, and his crucifixion at Patras, are genuine early traditions, and the saltire cross is a widely recognised traditional symbol of his martyrdom.","sources":[{"title":"Catholic Encyclopedia: St. Andrew","url":"https://www.newadvent.org/cathen/01471a.htm","origin":"web"},{"title":"Andrew the Apostle (Wikipedia)","url":"https://en.wikipedia.org/wiki/Andrew_the_Apostle","origin":"web"},{"title":"Rose, 'Andrew, Acts of', Encyclopedia of the Bible and its Reception (Utrecht University Repository)","url":"https://research-portal.uu.nl/ws/files/67714710/Andrew_Acts_of.pdf","origin":"web"},{"title":"How Did the Apostles Die? The Evidence, Graded (HonestApologist)","url":"https://honestapologist.com/articles/how-did-the-apostles-die","origin":"web"},{"title":"Fact vs. Fiction: How Did All the Apostles Die?","url":"https://fromthedesk.org/how-did-all-the-apostles-die/","origin":"web"}],"confidence":0.82,"model":"deepseek/deepseek-v4.1-flash-1214"},"verification":{"verdict":"misleading","fallacies":[],"headline":"The earliest sources give Andrew a Latin cross, not an X-shaped one","explanation":"The Black Sea and Greek missions and the Patras crucifixion do come from church tradition, but the only ancient narrative, the apocryphal Acts of Andrew (2nd–3rd c.), binds him to a Latin cross. The X-shape appears only from about the 14th century.","note":"The earliest account of Andrew's death, the apocryphal Acts of Andrew, has him bound to a Latin cross; the X-shaped cross is a later medieval tradition.","detail":"Tradition does send Andrew around the Black Sea and into Greece: Origen (via Eusebius, Church History III.1) assigned him Scythia, and later lists add Bithynia, Byzantium, Thrace, Macedonia and Achaia (Catholic Encyclopedia, 'St. Andrew') — though that same article concedes 'we have no certainty as to the extent or place of his labours.' The crucifixion at Patras rests on a single ancient narrative, the Acts of Andrew, a Greek apocryphon of the late second or third century that survives mostly in later fragments and a sixth-century Latin epitome by Gregory of Tours (Rose, 'Andrew, Acts of,' Encyclopedia of the Bible and its Reception). In it the proconsul Aegeates has Andrew bound rather than nailed, so as to prolong his suffering, to a cross of the ordinary Latin kind; Gregory of Tours' Latin version likewise describes a Latin cross. The X-shaped crux decussata (the saltire) enters the tradition only in the later Middle Ages — the evidence 'seems to be no older than the fourteenth century' (Catholic Encyclopedia), and the martyrdom iconography was not standardized until then. Reviewers who grade the evidence for the apostles' deaths (HonestApologist, following Sean McDowell) rank Andrew only in their second tier, 'probably a martyr,' on 'late and novelistic' sources. The video's version thus splices a medieval legend onto the early account and presents the whole as settled history.","steelman":"The mission fields and the crucifixion at Patras faithfully reflect the ancient church tradition going back to Origen and the Acts of Andrew, and the X-shaped cross is a genuine, long-standing iconographic tradition in both East and West.","sources":[{"title":"Catholic Encyclopedia: St. Andrew (newadvent.org)","url":"https://www.newadvent.org/cathen/01471a.htm","origin":"web"},{"title":"Andrew the Apostle (en.wikipedia.org)","url":"https://en.wikipedia.org/wiki/Andrew_the_Apostle","origin":"web"},{"title":"How Did the Apostles Die? The Evidence, Graded (honestapologist.com)","url":"https://honestapologist.com/articles/how-did-the-apostles-die","origin":"web"},{"title":"Rose, 'Andrew, Acts of,' Encyclopedia of the Bible and its Reception (research-portal.uu.nl)","url":"https://research-portal.uu.nl/ws/files/67714710/Andrew_Acts_of.pdf","origin":"web"},{"title":"Fact vs. Fiction: How Did All the Apostles Die? (fromthedesk.org)","url":"https://fromthedesk.org/how-did-all-the-apostles-die/amp/","origin":"web"}],"confidence":0.75,"model":"z-ai/glm-5.3"}},{"id":"c005","speaker":"Narrator","quote":"Bartholomew carried the Gospel to Armenia where he was flayed alive and crucified.","claim":"Bartholomew took the gospel to Armenia and was flayed alive and then crucified there.","kind":"historical","argumentRole":"Supports the claim that the apostles died as martyrs","start":40940,"end":45660,"timing":"word","flagged":true,"review":{"status":"pending"},"check":{"verdict":"misleading","fallacies":[],"headline":"Bartholomew’s death rests on late, conflicting legends","explanation":"The New Testament records no mission or death for Bartholomew. Later traditions disagree—beheaded, crucified head-down, or flayed—and the Armenia setting and flaying appear centuries after the Gospels, so the video states one legend as fact.","note":"Bartholomew’s death is not recorded in the New Testament. Later traditions disagree: some say beheaded, others crucified head-down, others flayed alive.","detail":"The New Testament names Bartholomew only in the apostle lists and says nothing of his mission or death. The Catholic Encyclopedia (J. F. Fenlon, 1907) notes that no mention of him occurs in ecclesiastical literature before Eusebius and that the manner of his death, said to be at Albanopolis in Armenia, is “equally uncertain”: some sources say he was beheaded, others that he was flayed alive and crucified head downward by order of Astyages. The earliest mission notice, Pantaenus’s report preserved by Eusebius, places him in “India,” not Armenia; Armenia and his death appear in later, uncertainly dated apostle-list traditions. The Golden Legend (c. 1260) combines conflicting accounts by having him crucified, taken down, flayed, and beheaded. Thus the video presents one late, contested version—flayed alive and crucified in Armenia—as settled history.","steelman":"It accurately retells a well-known Christian tradition found in later apostle lists and the Golden Legend.","sources":[{"title":"Catholic Encyclopedia: St. Bartholomew","url":"https://www.newadvent.org/cathen/02313c.htm","origin":"web"},{"title":"What Do the Apostles’ Deaths Prove? — The Bart Ehrman Blog","url":"https://ehrmanblog.org/what-do-the-apostles-deaths-prove-guest-post-by-kyle-smith/","origin":"web"},{"title":"Bartholomew: the man and the traditions about him","url":"https://historicalchristian.faith/doctrine/doctrines/apostle-bartholomew.html","origin":"web"},{"title":"August 24, 2025 – Pentecost 11 (C) The Feast of St. Bartholomew","url":"https://www.episcopalchurch.org/wp-content/uploads/2025/08/Bulletin-Insert-St.-Bartholomew-English-Half.pdf","origin":"web"},{"title":"Bartholomew the Apostle","url":"https://en.wikipedia.org/wiki/Bartholomew_the_Apostle","origin":"web"}],"confidence":0.86,"model":"deepseek/deepseek-v4.1-flash-1214"},"verification":{"verdict":"misleading","fallacies":[],"headline":"How Bartholomew died is unknown; the flaying is a late tradition","explanation":"The New Testament records nothing of Bartholomew's mission or death; the earliest tradition (Pantaenus, via Eusebius) puts his preaching in 'India,' not Armenia. The flaying appears only centuries later, and ancient sources say crucified, flayed, or beheaded.","note":"Ancient sources disagree on Bartholomew's end—crucified, flayed, or beheaded—and scholars treat these accounts as late, unverifiable tradition.","detail":"The New Testament names Bartholomew only in the lists of the Twelve and records no journey, act, or death of his; the only apostolic death the New Testament reports apart from Judas is James's (Acts 12:2). The earliest surviving tradition about him, reported by Eusebius from the missionary Pantaenus (c. 180), sends him to 'India,' where he was said to have left a Hebrew Gospel of Matthew — not Armenia. An Armenian martyrdom first appears in apostle-lists of uncertain date, which have him crucified head downward and buried at Allanum; the flaying — ordered, in the fuller medieval telling, by King Astyages after Bartholomew converted King Polymius — enters only in later sources, and no Arsacid king of Armenia named Polymius is otherwise attested. Ancient sources genuinely disagree (crucified, flayed, or beheaded; India or Armenia), a disagreement the Golden Legend (c. 1260) itself acknowledges before combining all three. Even confessional reference works call his manner of death 'equally uncertain' (Fenlon, Catholic Encyclopedia, 1907), the Episcopal Church's own liturgical materials concede that 'few other historically reliable sources are available,' and Sean McDowell's academic study The Fate of the Apostles (Routledge, 2015) — a work sympathetic to martyrdom claims — rates the evidence for Bartholomew's martyrdom among the weakest of the Twelve. Stated flatly as fact, the line cherry-picks the most lurid of several contradictory late legends and omits that the earliest evidence points elsewhere.","steelman":"The line accurately retells the account long honored in Christian tradition: the Armenian Apostolic Church counts Bartholomew a patron saint, and the flaying at Albanopolis is the version preserved in the Golden Legend and much Christian art.","sources":[{"title":"Catholic Encyclopedia: St. Bartholomew (Fenlon, 1907)","url":"https://www.newadvent.org/cathen/02313c.htm","origin":"web"},{"title":"Bartholomew: the man and the traditions about him","url":"https://historicalchristian.faith/doctrine/doctrines/apostle-bartholomew.html","origin":"web"},{"title":"Kyle Smith, 'What Do the Apostles' Deaths Prove?' — Bart Ehrman Blog","url":"https://ehrmanblog.org/what-do-the-apostles-deaths-prove-guest-post-by-kyle-smith/","origin":"web"},{"title":"Wikipedia: Bartholomew the Apostle","url":"https://en.wikipedia.org/wiki/Bartholomew_the_Apostle","origin":"web"},{"title":"The Episcopal Church, Feast of St. Bartholomew bulletin insert (2025)","url":"https://www.episcopalchurch.org/wp-content/uploads/2025/08/Bulletin-Insert-St.-Bartholomew-English-Half.pdf","origin":"web"}],"confidence":0.78,"model":"z-ai/glm-5.3"}},{"id":"c006","speaker":"Narrator","quote":"Philip preached in Hierapolis in modern Turkey, where he was executed by crucifixion.","claim":"Philip preached in Hierapolis in Asia Minor and was executed there by crucifixion.","kind":"historical","argumentRole":"Supports the claim that the apostles died as martyrs","start":46780,"end":51980,"timing":"word","flagged":true,"review":{"status":"pending"},"check":{"verdict":"misleading","fallacies":[],"headline":"Hierapolis is early, but Philip's crucifixion is late legend","explanation":"A Philip was remembered and buried at Hierapolis by the late second century, but no early source says he was killed there. The crucifixion account comes only from the fourth–fifth-century Acts of Philip, while other traditions say he was beheaded or died of old age.","note":"Early sources place Philip at Hierapolis, but his crucifixion appears only in the late Acts of Philip; other traditions say he was beheaded or died of old age.","detail":"Papias, Polycrates and the Dialogue of Gaius place a Philip, his daughters and his grave at Hierapolis, and excavations confirmed a martyrium and tomb; the location is therefore early and well attested ([csla.history.ox.ac.uk](http://csla.history.ox.ac.uk/record.php?recid=S00109)). Those sources do not report his death. The vivid death story—including the proconsul, his converted wife and crucifixion upside down—appears only in the Acts of Philip, generally dated to the fourth or fifth century, a romance of low historical value whose inverted cross echoes Peter's martyrdom ([en.wikipedia.org](https://en.wikipedia.org/wiki/Philip_the_Apostle)). Other traditions have Philip beheaded or dying of old age. The later martyrium proves veneration as a martyr, not the manner or certainty of martyrdom ([library.biblicalarchaeology.org](https://library.biblicalarchaeology.org/article/conversion-crucifixion-and-celebration/)). Critical surveys such as Sean McDowell's The Fate of the Apostles grade this tradition among the least secure ([historicalchristian.faith](https://historicalchristian.faith/doctrine/doctrines/apostle-philip/arguments/philip-crucified-head-downward.html)).","steelman":"The core location is well attested—a Philip was remembered, buried and venerated at Hierapolis from early times—and a martyrdom there is possible, so the claim is not baseless.","sources":[{"title":"Cult of Saints: Philip the Apostle (S00109)","url":"http://csla.history.ox.ac.uk/record.php?recid=S00109","origin":"web"},{"title":"Conversion, Crucifixion and Celebration","url":"https://library.biblicalarchaeology.org/article/conversion-crucifixion-and-celebration/","origin":"web"},{"title":"Was Philip crucified head-downward at Hierapolis?","url":"https://historicalchristian.faith/doctrine/doctrines/apostle-philip/arguments/philip-crucified-head-downward.html","origin":"web"},{"title":"Philip the Apostle","url":"https://en.wikipedia.org/wiki/Philip_the_Apostle","origin":"web"},{"title":"Fact vs. Fiction: How Did All the Apostles Die?","url":"https://fromthedesk.org/how-did-all-the-apostles-die/","origin":"web"}],"confidence":0.84,"model":"deepseek/deepseek-v4.1-flash-1214"},"verification":{"verdict":"misleading","fallacies":[],"headline":"Philip's crucifixion is attested only in a late apocryphal text","explanation":"Philip's tie to Hierapolis is attested by Papias and Polycrates — but only as his home and grave. The crucifixion first appears in the Acts of Philip, a 4th–5th-century romance; rival traditions say beheading or natural death. Scholars rank it among the least secure.","note":"Early sources place Philip's home and grave at Hierapolis; the crucifixion appears only in the late Acts of Philip, and traditions differ on how he died.","detail":"Philip's connection with Hierapolis is among the best-attested facts about any apostle's later life: Papias (c. 110–130), Polycrates of Ephesus (c. 190), and the Dialogue of Gaius (c. 200), all preserved by Eusebius, report that the apostle lived and was buried there, and in 2011 Francesco D'Andria's excavations uncovered the fifth-century octagonal martyrium with a first-century tomb beside it. But none of the early witnesses says how Philip died. The crucifixion — the Acts of Philip has him hung head-downward from a tree by his pierced ankles — first appears in that fourth- to fifth-century apocryphal romance, whose inverted cross is modelled on Peter's, and rival traditions have Philip beheaded or dying of old age. Sean McDowell's critical survey The Fate of the Apostles (Routledge, 2015) grades Philip's martyrdom among the least secure of the apostolic-death traditions. So the Hierapolis half of the claim is solid; the crucifixion is stated with a confidence the evidence does not support.","steelman":"Philip's residence and burial at Hierapolis are well attested from the early second century, and the city venerated him as a martyr, so the claim follows the long-dominant tradition.","sources":[{"title":"Was Philip crucified head-downward at Hierapolis? (historicalchristian.faith)","url":"https://historicalchristian.faith/doctrine/doctrines/apostle-philip/arguments/philip-crucified-head-downward.html","origin":"web"},{"title":"Philip the Apostle (Wikipedia)","url":"https://en.wikipedia.org/wiki/Philip_the_Apostle","origin":"web"},{"title":"Partners in mission (Christian History Institute)","url":"https://christianhistoryinstitute.org/magazine/article/ch156-partners-in-mission","origin":"web"},{"title":"Conversion, Crucifixion and Celebration — Francesco D'Andria (BAS Library)","url":"https://library.biblicalarchaeology.org/article/conversion-crucifixion-and-celebration/","origin":"web"},{"title":"Fact vs. Fiction: How Did All the Apostles Die? (fromthedesk.org)","url":"https://fromthedesk.org/how-did-all-the-apostles-die/","origin":"web"}],"confidence":0.75,"model":"z-ai/glm-5.3"}},{"id":"c007","speaker":"Narrator","quote":"Matthew, the tax collector, took the Gospel to Ethiopia and Persia before he was slain with a sword.","claim":"Matthew preached in Ethiopia and Persia and was killed with a sword.","kind":"historical","argumentRole":"Supports the claim that the apostles died as martyrs","start":52940,"end":58540,"timing":"word","flagged":true,"review":{"status":"pending"},"check":{"verdict":"misleading","fallacies":[],"headline":"Matthew’s route and sword death are late, conflicting traditions","explanation":"The New Testament records nothing of Matthew after Pentecost. Later traditions disagree: some place him in Ethiopia, others in Parthia or Persia, and describe death by sword, fire, or in peace. His martyrdom is historically uncertain, not established.","note":"The New Testament says nothing of Matthew’s travels or death. Later traditions disagree, placing him in Ethiopia or Parthia/Persia and giving different fates.","detail":"Matthew is called from the tax booth in Matt 9:9 and appears in the apostolic lists, but the New Testament says nothing further about his travels or death. [biblicaltraining.org](https://www.biblicaltraining.org/library/matthew-martyrdom-of) describes the apocryphal Martyrdom of Matthew as late, textually variable, and of no historical value; there Matthew survives an attempted burning and dies in prayer. [historicalchristian.faith](https://historicalchristian.faith/doctrine/doctrines/apostle-matthew.html) summarizes other strands: Rufinus and Socrates assign him Ethiopia, while Greek and Latin apostle lists send him variously to Parthia/Persia, Macedonia, or the Black Sea, with deaths by sword, fire, or in peace. The sword death at an altar comes from the much later Golden Legend (c. 1260), while the Pseudo-Abdias account gives a different Ethiopia killing. Heracleon, quoted by Clement of Alexandria, also names Matthew in a discussion of confession before authorities, which some read as a non-martyr tradition, though the implication is debated. [taylorfrancis.com](https://www.taylorfrancis.com/chapters/mono/10.4324/9781003442301-13/martyrdom-matthew-sean-mcdowell) Sean McDowell notes both natural-death and martyrdom traditions and ranks the evidence for Matthew’s martyrdom among the least secure. The video’s confident combination of Ethiopia, Persia, and a sword death is therefore a harmonization of late, conflicting traditions, not an established itinerary.","steelman":"The claim reflects real later traditions: the Gospels call Matthew a tax collector, and some accounts do associate him with Ethiopia and a sword death.","sources":[{"title":"The Martyrdom of Matthew | BiblicalTraining Library","url":"https://www.biblicaltraining.org/library/matthew-martyrdom-of","origin":"web"},{"title":"Matthew: the man and the traditions about him","url":"https://historicalchristian.faith/doctrine/doctrines/apostle-matthew.html","origin":"web"},{"title":"Was Matthew martyred in Ethiopia?","url":"https://historicalchristian.faith/doctrine/doctrines/apostle-matthew/arguments/matthew-martyred-in-ethiopia.html","origin":"web"},{"title":"The Martyrdom of Matthew | The Fate of the Apostles","url":"https://www.taylorfrancis.com/chapters/mono/10.4324/9781003442301-13/martyrdom-matthew-sean-mcdowell","origin":"web"},{"title":"Matthew the Apostle","url":"https://en.wikipedia.org/wiki/Matthew_the_Apostle","origin":"web"}],"confidence":0.83,"model":"deepseek/deepseek-v4.1-flash-1214"},"verification":{"verdict":"misleading","fallacies":[],"headline":"Matthew's mission and death rest on conflicting late traditions","explanation":"The NT says nothing of Matthew's later life. Late traditions conflict: Ethiopia, Parthia/Persia, Macedonia; death by sword, fire, or in peace. The earliest witness (Heracleon, c. 200) says he was not martyred; scholars rank the case for his martyrdom among the weakest.","note":"No early source records Matthew's fate. Traditions disagree on where he preached and how he died; the earliest witness says he was not martyred.","detail":"The New Testament says nothing about Matthew after the disciples' gathering in Jerusalem before Pentecost — it records neither where he preached nor how he died. Everything the video asserts comes from later, mutually contradictory traditions. Fourth- and fifth-century historians (Rufinus, Socrates Scholasticus) assign Matthew's mission field as 'Ethiopia' — though Wikipedia notes this may mean a region south of the Caspian in ancient Persia rather than modern Ethiopia. Apostle-lists variously send him to Parthia and Persia, to Macedonia, or to the 'man-eaters' of the Black Sea, with death by sword, fire, or in peace. The apocryphal Martyrdom of Matthew, which has no historical value, has him die in prayer in a city of cannibals; the Latin Pseudo-Abdias tradition and the thirteenth-century Golden Legend place a sword-martyrdom in Ethiopia. None of these can be historically confirmed, and they disagree on basic details. Most significantly, the earliest surviving notice, Heracleon (c. 200, quoted in Clement of Alexandria, Stromata 4.9), explicitly counts Matthew among apostles who did not die a martyr's death. Sean McDowell's The Fate of the Apostles ranks the evidence for Matthew's martyrdom among the least secure of any apostle's. Stating a specific route (Ethiopia and Persia) and a sword death as plain fact, in a video built on the claim that the apostles died as martyrs, presents late legend as established history.","steelman":"The claim faithfully follows genuinely ancient lines of tradition: Rufinus and Socrates assign Matthew Ethiopia, apostle-lists assign Parthia/Persia, and the Golden Legend's sword-martyrdom shaped Western liturgical commemoration of Matthew for centuries.","sources":[{"title":"The Martyrdom of Matthew — Sean McDowell, The Fate of the Apostles (Routledge, 2024)","url":"https://www.taylorfrancis.com/chapters/mono/10.4324/9781003442301-13/martyrdom-matthew-sean-mcdowell","origin":"web"},{"title":"Matthew, Martyrdom of — BiblicalTraining Library","url":"https://www.biblicaltraining.org/library/matthew-martyrdom-of","origin":"web"},{"title":"Was Matthew martyred in Ethiopia? — historicalchristian.faith","url":"https://historicalchristian.faith/doctrine/doctrines/apostle-matthew/arguments/matthew-martyred-in-ethiopia.html","origin":"web"},{"title":"Matthew the Apostle — Wikipedia","url":"https://en.wikipedia.org/wiki/Matthew_the_Apostle","origin":"web"},{"title":"Matthew: the man and the traditions about him","url":"https://historicalchristian.faith/doctrine/doctrines/apostle-matthew.html","origin":"web"}],"confidence":0.82,"model":"z-ai/glm-5.3"}},{"id":"c008","speaker":"Narrator","quote":"Jude, Thaddeus and Simon the Zealot went to Persia together and both gave their lives for Christ.","claim":"Jude, Thaddeus and Simon the Zealot went together to Persia and all gave their lives there for Christ.","kind":"historical","argumentRole":"Supports the claim that the apostles died as martyrs","start":59800,"end":65240,"timing":"word","flagged":true,"review":{"status":"pending"},"check":{"verdict":"misleading","fallacies":[],"headline":"Persia martyrdom tradition rests on late apocryphal Acts","explanation":"Church tradition does place Jude Thaddeus and Simon the Zealot in Persia, but that story comes from the apocryphal Acts of Simon and Jude (roughly 4th–5th century). Scholars rate the martyrdom details as late legend, not established history.","note":"The Persia martyrdom comes from the apocryphal Acts of Simon and Jude; historians treat the details as late tradition, not established fact.","detail":"Jude (called Thaddeus, so the quote's \"Jude, Thaddeus and Simon\" is really two men) and Simon the Zealot are paired in Western and Eastern church tradition as evangelists of Syria and Persia who were martyred together. The narrative source is the apocryphal Acts of Simon and Jude, preserved in a legendary cycle attributed to Bishop Abdias of Babylon, which has them convert 60,000 in Babylon, defeat two Persian magicians, and be killed at a sun-and-moon temple. Even the manner of death varies widely across sources — clubbing, stoning, swords and spears, or Simon being sawn in two — and rival traditions put Jude in Beirut and Simon crucified in Britain or Caucasian Iberia. Critical scholarship therefore treats the Persian mission and martyrdom as late hagiography shaped by local church claims rather than independent historical memory, though it does not rule out that the two apostles preached somewhere east of Judea. The video presents the tradition as flat narrative fact without noting the evidence is centuries later and legendary.","steelman":"Both apostles have been venerated as martyrs of Persia since antiquity, and the Roman and Eastern churches commemorate them together, so the line faithfully reflects church tradition.","sources":[{"title":"Sts. Simon and Jude (Taddeo), Apostles — Vatican News","url":"https://www.vaticannews.va/en/saints/10/28/sts--simon-and-jude--taddeo---apostles.html","origin":"web"},{"title":"Fact vs. Fiction: How Did All the Apostles Die?","url":"https://fromthedesk.org/how-did-all-the-apostles-die/","origin":"web"},{"title":"Courage, zeal, and faithfulness — Christian History Magazine","url":"https://christianhistoryinstitute.org/magazine/article/ch156-the-rest-of-the-apostles","origin":"web"},{"title":"People, Look East: Saints Simon and Jude — CNEWA","url":"https://cnewa.org/people-look-east-saints-simon-and-jude/","origin":"web"},{"title":"Apostles, Disciples, fate and death, Thomas, Bartholomew, John, Peter, Andrew","url":"https://www.ccel.org/bible/phillips/CN500APOSTLES%20FATE.htm","origin":"web"}],"confidence":0.72,"model":"deepseek/deepseek-v4.1-flash-1214"},"verification":{"verdict":"misleading","fallacies":[],"headline":"Jude and Simon's Persian martyrdom is tradition, not verified history","explanation":"This is the standard church tradition, but its source is a late apocryphal legend, the Acts of Simon and Jude. Historians rate its historical likelihood as low, and competing traditions place Simon's death in Britain or Iberia and Jude's in Beirut.","note":"Their joint martyrdom in Persia comes from a late apocryphal legend, not verifiable history; some traditions place Simon's death in Britain or Iberia instead.","detail":"The pairing of Jude Thaddeus and Simon the Zealot in Persia comes from the apocryphal Acts of Simon and Jude, a late legendary romance in which the two convert 60,000 people in Babylon, defeat two evil magicians, and are killed after refusing to sacrifice at a pagan temple. The New Testament records nothing about either man after the resurrection, and no independent historical evidence confirms the Persian mission or the martyrdom. Christian History Institute's survey of the apostles' fates, by church historian Rex D. Butler, treats the story as a late legend and notes that some scholars see the pairing of these two little-known apostles as a literary device, with local churches claiming apostolic martyrdoms for prestige. Summaries of the evidence rate the historical likelihood of both martyrdoms as low and cite rival traditions: Simon crucified in Britain or Caucasian Iberia, Jude killed in Beirut or elsewhere. Even Catholic sources (Vatican News, CNEWA) present the Persian mission only 'according to tradition,' with the relics later translated to St. Peter's Basilica in Rome. (Jude Thaddeus is one apostle, so the video's 'both' correctly refers to two men.) As a summary of what tradition says, the statement is fine; stated as flat history, it overstates what scholarship can establish about these two obscure apostles.","steelman":"As a summary of church tradition the claim is accurate: both Western and Eastern churches have long held that Jude Thaddeus and Simon the Zealot preached and were martyred together in Persia, and the two have shared a joint feast and relics venerated together in St. Peter's Basilica since early medieval times.","sources":[{"title":"Christian History Institute — \"Courage, zeal, and faithfulness\" (Issue 156, Rex D. Butler)","url":"https://christianhistoryinstitute.org/magazine/article/ch156-the-rest-of-the-apostles","origin":"web"},{"title":"fromthedesk.org — \"Fact vs. Fiction: How Did All the Apostles Die?\"","url":"https://fromthedesk.org/how-did-all-the-apostles-die/","origin":"web"},{"title":"Vatican News — \"Sts. Simon and Jude (Taddeo), Apostles\"","url":"https://www.vaticannews.va/en/saints/10/28/sts--simon-and-jude--taddeo---apostles.html","origin":"web"},{"title":"CNEWA — \"People, Look East: Saints Simon and Jude\"","url":"https://cnewa.org/people-look-east-saints-simon-and-jude/","origin":"web"},{"title":"CCEL — \"Apostles, Disciples, fate and death\"","url":"https://www.ccel.org/bible/phillips/CN500APOSTLES%20FATE.htm","origin":"web"}],"confidence":0.7,"model":"z-ai/glm-5.3"}},{"id":"c009","speaker":"Narrator","quote":"James the Greater stayed in Judea and became the first apostle to die for Christ. Beheaded by King Herod,","claim":"James the Greater remained in Judea and was the first apostle put to death, executed by beheading under King Herod.","kind":"historical","argumentRole":"Supports the claim that the apostles died as martyrs","start":66440,"end":72520,"timing":"word","flagged":false,"review":{"status":"pending"},"check":{"verdict":"supported","fallacies":[],"headline":"James the Greater was the first apostle martyred","explanation":"Acts 12:1–2 says Herod Agrippa I had James, brother of John, killed 'with the sword' around 44 CE; the Encyclopedia of the Bible calls him the first martyr among the apostles. Beheading is a reasonable inference and tradition, not stated in Acts.","note":"Acts 12:1–2 says Herod killed James, brother of John, 'with the sword' around 44 CE—the first apostolic martyrdom. Beheading is plausible, not explicit.","detail":"Acts 12:1–2 states that Herod Agrippa I 'laid violent hands upon some who belonged to the church' and 'killed James, the brother of John, with the sword.' The Encyclopedia of the Bible calls James the first martyr among the apostles and dates the execution to about 44 CE, during Agrippa's persecution that also saw Peter arrested ([biblegateway.com](https://www.biblegateway.com/resources/encyclopedia-of-the-bible/James)). The Catholic Encyclopedia likewise dates it to Passover 44 CE and notes the early tradition from Clement of Alexandria that James and his accuser were beheaded together ([newadvent.org](https://www.newadvent.org/cathen/08279b.htm)). The Greek text's 'sword' does not explicitly specify beheading, but it is a common and plausible inference, sometimes listed as probable. The late Spanish mission tradition, not attested before the seventh or eighth century, is rejected by most historians, so the picture of James remaining in Judea until his death is the standard historical reconstruction ([ewtn.com](https://www.ewtn.com/learn/saints/james-the-greater)).","steelman":"Acts 12:1–2 identifies Herod Agrippa I as the killer and records James's death by the sword around 44 CE, the earliest apostolic martyrdom in the New Testament.","sources":[{"title":"James - Encyclopedia of The Bible - Bible Gateway","url":"https://www.biblegateway.com/resources/encyclopedia-of-the-bible/James","origin":"web"},{"title":"St. James the Greater - Catholic Encyclopedia","url":"https://www.newadvent.org/cathen/08279b.htm","origin":"web"},{"title":"James the Greater: Catholic Reference Guide","url":"https://www.ewtn.com/learn/saints/james-the-greater","origin":"web"},{"title":"James the Great","url":"https://en.wikipedia.org/wiki/James_the_Great","origin":"web"},{"title":"Who Was the First Apostle to Be Martyred? | Catholic Answers Magazine","url":"https://www.catholic.com/magazine/online-edition/who-was-the-first-apostle-to-be-martyred","origin":"web"}],"confidence":0.94,"model":"deepseek/deepseek-v4.1-flash-1214"}},{"id":"c010","speaker":"Narrator","quote":"James the Lesser served in Jerusalem where he was thrown from the temple wall and beaten to death.","claim":"James the Lesser ministered in Jerusalem and was thrown from the temple wall and beaten to death there.","kind":"historical","argumentRole":"Supports the claim that the apostles died as martyrs","start":73480,"end":78680,"timing":"word","flagged":false,"review":{"status":"pending"},"check":{"verdict":"disputed","fallacies":[],"headline":"James the Less's death rests on a late, contested tradition","explanation":"The thrown-from-the-Temple, fuller's-club death is told by Hegesippus (c. 170 CE) and Eusebius, not earlier sources. Josephus reports only stoning, and critical scholars often distinguish James son of Alphaeus from James the Lord's brother.","note":"The temple-wall and club death comes from Hegesippus (2nd c.); Josephus says James was stoned. Scholars dispute whether this James is son of Alphaeus.","detail":"The New Testament lists James son of Alphaeus among the Twelve but says nothing of his later ministry or death. The detailed martyrdom—being thrown from the temple pinnacle, stoned, and struck by a fuller's club—comes from Hegesippus in the second century, preserved by Eusebius (Hist. eccl. 2.23). Josephus (Ant. 20.9.1) instead reports that James was stoned around 62 CE after a Sanhedrin trial. The identification is also contested: the Roman Church identifies James the Less with James the Lord's brother and first bishop of Jerusalem, while the Greek Church distinguishes them, and critical scholars commonly separate the figures. The Encyclopedia of the Bible calls Hegesippus's account a more elaborate narrative with legendary embellishments, while allowing that a James died in Jerusalem around 62 CE. Thus the claim reflects a traditional account rather than established history, and experts genuinely disagree over both the identification and the reliability of the death details.","steelman":"The core claim that a James who led the Jerusalem church was executed there around 62 CE has early support in Josephus, and the fuller's-club martyrdom is an old tradition transmitted by Hegesippus and Eusebius.","sources":[{"title":"James - Encyclopedia of The Bible - Bible Gateway","url":"https://www.biblegateway.com/resources/encyclopedia-of-the-bible/James","origin":"web"},{"title":"Anchor Bible Report 17: James the Less – Apocryphicity","url":"https://www.apocryphicity.ca/2023/02/23/anchor-bible-report-17-james-the-less/","origin":"web"},{"title":"Index of Medieval Art: James Minor the Apostle","url":"https://theindex.princeton.edu/s/view/ViewSubject.action?id=8A89B474-8160-4742-893B-8F39412BD4AE","origin":"web"},{"title":"St. James the Less in Art","url":"https://www.christianiconography.info/jamesLess.html","origin":"web"},{"title":"St. James the Lesser - FaithND","url":"https://faith.nd.edu/saint/st-james-the-lesser/","origin":"web"}],"confidence":0.8,"model":"deepseek/deepseek-v4.1-flash-1214"}},{"id":"c011","speaker":"Narrator","quote":"Matthias, chosen by lot to replace Judas, preached in Judea and was stoned to death.","claim":"Matthias, chosen by lot to replace Judas, preached in Judea and was stoned to death.","kind":"historical","argumentRole":"Supports the claim that the apostles died as martyrs","start":79640,"end":84840,"timing":"word","flagged":true,"review":{"status":"pending"},"check":{"verdict":"misleading","fallacies":[],"headline":"Matthias's death is a late, contested tradition, not settled fact","explanation":"Acts names Matthias as chosen by lot but says nothing of his later life. Later sources disagree: stoned (and beheaded) at Jerusalem in one tradition, crucified in Colchis/Ethiopia in another, dying of old age in a third.","note":"The New Testament says nothing of Matthias after Acts 1. Later traditions disagree: stoned in Jerusalem, crucified in Colchis, or dying of old age.","detail":"Acts 1:15-26 does record Matthias being chosen by lot to replace Judas, and the video is right about that. Beyond that, the Catholic Encyclopedia (1911) states plainly: \"All further information concerning the life and death of Matthias is vague and contradictory.\" One late tradition, cited there via Tillemont and reflected in Orthodox synaxaria, has him stoned at Jerusalem by order of the Sanhedrin (and then beheaded). But Nicephorus (Historia eccl. 2.40) has him preach first in Judea, then in Ethiopia/Colchis, where he was crucified; the Synopsis of Dorotheus says he died at Sebastopolis near the Temple of the Sun; Hippolytus says he died of old age in Jerusalem. No second-century or earlier source records his death at all. So \"preached in Judea and was stoned to death\" is one attested late tradition, not an established historical fact; the video presents it with the same certainty as better-attested deaths.","steelman":"Acts 1 does record the lot falling to Matthias, and a genuine tradition of him preaching in Judea and being stoned at Jerusalem (then beheaded) is preserved in the Catholic Encyclopedia and in Orthodox and Coptic tradition.","sources":[{"title":"Catholic Encyclopedia: St. Matthias (newadvent.org)","url":"https://www.newadvent.org/cathen/10066a.htm","origin":"web"},{"title":"Wikipedia: Matthias the Apostle","url":"https://en.wikipedia.org/wiki/Matthias_the_Apostle","origin":"web"},{"title":"Orthodox Church in America: Apostle Matthias of the Seventy","url":"https://www.oca.org/saints/lives/0202/08/09/102243-apostle-matthias-of-the-seventy","origin":"web"},{"title":"Matthias the Apostle — Acta Sanctorum","url":"https://actasanctorum.org/february/day-24/matthias-the-apostle.html","origin":"web"},{"title":"How Did Matthias the Apostle Die? The Apostle the Sources Forgot | BibleTimes","url":"https://www.bibletimes.app/blog/how-did-matthias-die","origin":"web"}],"confidence":0.65,"model":"deepseek/deepseek-v4.1-flash-1214"},"verification":{"verdict":"misleading","fallacies":[],"headline":"Matthias's fate is unknown: stoned, crucified, or died of old age?","explanation":"Stoning in Judea is one tradition, but others contradict it: Nicephorus has Matthias crucified in Colchis (Georgia), and Hippolytus says he died of old age. The Catholic Encyclopedia calls the accounts 'vague and contradictory.'","note":"Acts 1 is the only early record of Matthias. Later traditions split three ways: stoned in Jerusalem, crucified in Colchis, or died naturally.","detail":"The only contemporary evidence for Matthias is Acts 1:15-26, which records his election by lot to replace Judas and nothing else. Everything after that comes from late, mutually contradictory church traditions. One strand (cited by Tillemont, and standard in Western and Orthodox hagiography — the Orthodox Church in America dates it to AD 63) does say he preached in Jerusalem and Judea and was stoned by the Sanhedrin, then beheaded. But Nicephorus Callistus (Church History II.40) says he preached in Judea and then in 'Ethiopia' — meaning Colchis, in modern Georgia — where he was crucified; the Synopsis of Dorotheus has him dying at Sebastopolis near the mouth of the Phasis, buried by a Temple of the Sun; and Hippolytus of Rome says he was not martyred at all but died of old age in Jerusalem. The 1911 Catholic Encyclopedia, after surveying these accounts, concluded that 'all further information concerning the life and death of Matthias is vague and contradictory.' So the stoning is a genuine ancient tradition, but presenting it here as an established fact — in a video arguing that eleven of the twelve apostles died as martyrs — overstates what the evidence can support. For Matthias, that argument rests entirely on late hagiography that cannot be reconciled, and one strand of it would even count him as a second apostle dying of old age.","steelman":"The election by lot to replace Judas is directly scriptural (Acts 1:15-26), and Matthias's stoning in Jerusalem is a genuine ancient tradition preserved in Western and Orthodox martyrdom accounts.","sources":[{"title":"St. Matthias — The Catholic Encyclopedia (1911)","url":"https://www.newadvent.org/cathen/10066a.htm","origin":"web"},{"title":"Matthias the Apostle — Wikipedia","url":"https://en.wikipedia.org/wiki/Matthias_the_Apostle","origin":"web"},{"title":"Apostle Matthias of the Seventy — Orthodox Church in America","url":"https://www.oca.org/saints/lives/0202/08/09/102243-apostle-matthias-of-the-seventy","origin":"web"},{"title":"Matthias the Apostle — Acta Sanctorum","url":"https://actasanctorum.org/february/day-24/matthias-the-apostle.html","origin":"web"},{"title":"Saint Matthias the Apostle: Chosen by Lot to Restore the Twelve","url":"https://garrettham.com/saint-matthias-the-apostle/","origin":"web"}],"confidence":0.75,"model":"z-ai/glm-5.3"}}],"teaserEndMs":86000}}</script>
-<script>
-const { metadata, speakers, claims: file } = JSON.parse(document.getElementById("data").textContent);
-const storeKey = "claim-check-review:" + metadata.videoId;
-const saved = JSON.parse(localStorage.getItem(storeKey) || "{}");
-for (const c of file.claims) if (saved[c.id]) c.review = saved[c.id];
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claim Check: 12 Apostles. Only 1 Died of Old Age.</title>
+    <style>
+      :root {
+        --bg: #0f1115;
+        --panel: #171a21;
+        --line: #2a2f3a;
+        --text: #e8eaf0;
+        --muted: #9aa3b2;
+        --false: #ef4444;
+        --consensus: #f97316;
+        --misleading: #eab308;
+        --fallacy: #a855f7;
+        --disputed: #3b82f6;
+        --supported: #22c55e;
+        --none: #6b7280;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          15px/1.45 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      header {
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        gap: 16px;
+        align-items: baseline;
+        flex-wrap: wrap;
+      }
+      header h1 {
+        font-size: 18px;
+        margin: 0;
+      }
+      header .meta {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 400px;
+        gap: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .player-wrap {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: #000;
+      }
+      .player-wrap iframe,
+      #player {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .sidebar {
+        background: var(--panel);
+        border-left: 1px solid var(--line);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        overflow: auto;
+        max-height: calc((100vw - 400px) * 9 / 16);
+      }
+      .sidebar .empty {
+        color: var(--muted);
+        margin: auto;
+        text-align: center;
+        font-size: 14px;
+      }
+      .card {
+        border-radius: 10px;
+        background: #1e222b;
+        border-left: 6px solid var(--none);
+        padding: 12px 14px;
+        animation: in 0.25s ease-out;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateX(12px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .card .tags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 6px;
+      }
+      .tag {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 2px 7px;
+        border-radius: 99px;
+        background: var(--none);
+        color: #fff;
+      }
+      .card h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        line-height: 1.3;
+      }
+      .card .quote {
+        color: var(--muted);
+        font-style: italic;
+        font-size: 13px;
+        margin: 0 0 8px;
+      }
+      .card p {
+        margin: 0 0 6px;
+      }
+      .card .src {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .card .src a {
+        color: #93c5fd;
+      }
+      .v-false {
+        border-color: var(--false);
+      }
+      .t-false {
+        background: var(--false);
+      }
+      .v-contrary-to-consensus {
+        border-color: var(--consensus);
+      }
+      .t-contrary-to-consensus {
+        background: var(--consensus);
+      }
+      .v-misleading {
+        border-color: var(--misleading);
+      }
+      .t-misleading {
+        background: var(--misleading);
+        color: #111;
+      }
+      .v-fallacy {
+        border-color: var(--fallacy);
+      }
+      .t-fallacy {
+        background: var(--fallacy);
+      }
+      .v-disputed {
+        border-color: var(--disputed);
+      }
+      .t-disputed {
+        background: var(--disputed);
+      }
+      .v-supported {
+        border-color: var(--supported);
+      }
+      .t-supported {
+        background: var(--supported);
+        color: #111;
+      }
+      .t-contested {
+        background: #be123c;
+      }
+      .t-verified {
+        background: #0f766e;
+      }
+      .t-pending {
+        background: #374151;
+      }
+      .t-approved {
+        background: #15803d;
+      }
+      .t-rejected {
+        background: #7f1d1d;
+      }
+      main {
+        padding: 16px 24px 64px;
+        max-width: 1200px;
+      }
+      .toolbar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .toolbar label {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      button,
+      select {
+        background: #252a35;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 5px 10px;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #4b5563;
+      }
+      button.primary {
+        background: #2563eb;
+        border-color: #2563eb;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 70px minmax(0, 1fr) 190px;
+        gap: 14px;
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+      .row.active {
+        background: #1a1f29;
+      }
+      .row .time {
+        font-variant-numeric: tabular-nums;
+        color: #93c5fd;
+        cursor: pointer;
+      }
+      .row h4 {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+      .row .claim {
+        margin: 0 0 6px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .row details {
+        font-size: 13px;
+        color: #cbd5e1;
+      }
+      .row details p {
+        margin: 6px 0;
+      }
+      .row .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        align-items: stretch;
+      }
+      .row textarea,
+      .row input {
+        width: 100%;
+        background: #0b0d11;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 6px;
+        font: inherit;
+        font-size: 13px;
+      }
+      .row .edit {
+        display: none;
+        margin-top: 8px;
+        gap: 6px;
+        flex-direction: column;
+      }
+      .row.editing .edit {
+        display: flex;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .stats {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 900px) {
+        .stage {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          max-height: none;
+        }
+        .row {
+          grid-template-columns: 60px 1fr;
+        }
+        .row .actions {
+          grid-column: 2;
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 id="title"></h1>
+      <span class="meta" id="meta"></span>
+    </header>
+    <section class="stage">
+      <div class="player-wrap"><div id="player"></div></div>
+      <aside class="sidebar" id="sidebar" aria-live="polite">
+        <div class="empty">Cards appear here as claims are made.</div>
+      </aside>
+    </section>
+    <main>
+      <div class="toolbar">
+        <label
+          >Show
+          <select id="filter">
+            <option value="flagged">Flagged claims</option>
+            <option value="all">All claims</option>
+            <option value="approved">Approved only</option>
+            <option value="contested">
+              Contested (second check disagreed)
+            </option>
+          </select></label
+        >
+        <label
+          ><input type="checkbox" id="sidebarApproved" /> Sidebar: approved
+          only</label
+        >
+        <span class="stats" id="stats"></span>
+        <span style="flex: 1"></span>
+        <button class="primary" id="export">Export reviewed claims.json</button>
+      </div>
+      <p class="note">
+        Review is saved in this browser. Export, then replace
+        <code>data/claim-checks/&lt;id&gt;/claims.json</code> with the file and
+        re-run the render stage. Only approved claims go into the rendered
+        video.
+      </p>
+      <div id="list"></div>
+    </main>
+    <script id="data" type="application/json">
+      {
+        "metadata": {
+          "videoId": "Mowr-hOvbd4",
+          "url": "https://www.youtube.com/watch?v=Mowr-hOvbd4",
+          "title": "12 Apostles. Only 1 Died of Old Age.",
+          "channel": "Quiet With God",
+          "durationSeconds": 94,
+          "description": "#god #jesus #apostles #bible #faith",
+          "videoFile": "data/claim-checks/.media/Mowr-hOvbd4/Mowr-hOvbd4.video.mp4"
+        },
+        "speakers": {
+          "speakers": [
+            {
+              "label": "A",
+              "name": "Narrator",
+              "role": "narrator presenting the Christian apologetic case"
+            }
+          ],
+          "apologistLabels": ["A"]
+        },
+        "claims": {
+          "videoId": "Mowr-hOvbd4",
+          "generatedAt": "2026-12-20T22:55:32.784Z",
+          "claims": [
+            {
+              "id": "c001",
+              "speaker": "Narrator",
+              "quote": "Peter went to Rome. He led the early church and was crucified upside down because he felt unworthy to die like his Lord.",
+              "claim": "Peter went to Rome, led the early church there, and was crucified upside down at his own request out of unworthiness to die as Jesus did.",
+              "kind": "historical",
+              "argumentRole": "Supports the claim that the apostles died as martyrs",
+              "start": 8240,
+              "end": 15840,
+              "timing": "word",
+              "flagged": true,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Peter died in Rome, but the 'unworthy' motive is a late legend",
+                "explanation": "Early sources (1 Clement, Ignatius, Irenaeus) place Peter's martyrdom in Rome under Nero. The upside-down detail comes from the 2nd-century Acts of Peter, and the 'unworthy' reason is only attested from the late 4th century.",
+                "note": "Peter's martyrdom in Rome is early tradition. The upside-down detail comes from the 2nd-century Acts of Peter; the 'unworthy' motive is late (4th c.).",
+                "detail": "Peter's presence and death in Rome is supported by early, independent testimony: 1 Clement (c. 95), Ignatius of Antioch, Irenaeus, Dionysius of Corinth, and Tertullian, with the persecution under Nero (c. 64–67) as the setting; John 21:18–19 is widely read as an early hint of martyrdom. So the outline of the claim — Rome, martyrdom, execution — is historically reasonable. The specific manner, however, rests on the Acts of Peter, a second-century apocryphal work whose crucifixion scene has Peter deliver a lengthy theological speech about the fall and the inversion of the cosmos; the text does not actually say Peter asked to be inverted out of humility. That explanation — unworthiness to die like Jesus — appears in Christian tradition only in the late fourth century, and historians note that Roman executioners did not accommodate victims' requests about posture (Bryan Litfin, After Acts). Origen (mid-third century) mentions the upside-down tradition without the speech. Historian Timothy Barnes has further argued that Peter may have been burned rather than crucified, reading John 21:18's 'stretch out your hands' and 'another will dress you' as fitting burning better than crucifixion. The upside-down crucifixion is therefore an early tradition of uncertain origin, not an established fact, and the stated motive is a later pious elaboration.",
+                "steelman": "Peter's martyrdom in Rome under Nero is well-attested early tradition, and the upside-down crucifixion is a genuinely early (second-century) tradition rather than a medieval invention.",
+                "sources": [
+                  {
+                    "title": "Peter's fate — Christian History Magazine",
+                    "url": "https://christianhistoryinstitute.org/magazine/article/ch156-peters-fate",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Historical wheat or heretical chaff? — Christian History Magazine",
+                    "url": "https://christianhistoryinstitute.org/magazine/article/ch156-historical-or-heretical",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Was Peter Crucified Upside Down? — The Bart Ehrman Blog",
+                    "url": "https://ehrmanblog.org/was-peter-crucified-upside-down/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Peter — Bible Odyssey",
+                    "url": "https://www.bibleodyssey.org/articles/peter/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Saint Peter, Apostle of the City of Rome — Vatican News",
+                    "url": "https://www.vaticannews.va/en/saints/06/29/saint-peter--apostle-of-the-city-of-rome.html",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.68,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "verification": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Peter's Roman martyrdom is well-attested; the details are later tradition",
+                "explanation": "Peter's ministry and martyrdom in Rome are well supported by early sources (1 Clement, c. 95 AD). But the upside-down crucifixion rests on later, partly legendary accounts—and the 'unworthiness' motive only appears in the late 4th century.",
+                "note": "Peter's martyrdom in Rome under Nero is well attested by early sources. The upside-down detail comes from later tradition, and the 'unworthiness' reason first appears in the late 300s.",
+                "detail": "The core of the claim is historically solid: Jesus' prediction of Peter's martyrdom in John 21:18–19 is the earliest reference, and 1 Clement (c. 95 AD), written within a generation of the apostles, attests that Peter and Paul suffered 'unto death.' From the mid-second century, writers including Ignatius of Antioch, Irenaeus, and Dionysius of Corinth unanimously place Peter in Rome at the end of his life, and most scholars date his death to Nero's persecution (AD 64–67). However, the specific details are shakier. The upside-down crucifixion first appears in the apocryphal Acts of Peter (2nd century), a text with substantial legendary material; Origen (c. 230) is the first church father to mention it, and even sympathetic historians note that Roman executioners did not accommodate victims' requests about the manner of impalement. The humility explanation—that Peter felt unworthy to die like Jesus—does not appear until the late fourth century; the earlier Acts of Peter gives a theological (gnostic-themed) reason instead. Some scholars, such as Timothy David Barnes, have even argued Peter was burned rather than crucified. So while the traditional account is plausible and widely repeated (including by Vatican tradition), the video presents late, uncertain details as settled fact.",
+                "steelman": "The central claim—that Peter traveled to Rome, led part of the Christian community there, and was martyred under Nero—is supported by early and near-unanimous Christian tradition, and even skeptical scholars like Bart Ehrman agree John 21 predicts Peter's execution.",
+                "sources": [
+                  {
+                    "title": "Peter's fate | Christian History Magazine (Issue #156, 2025)",
+                    "url": "https://christianhistoryinstitute.org/magazine/article/ch156-peters-fate",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Historical wheat or heretical chaff? | Christian History Magazine",
+                    "url": "https://christianhistoryinstitute.org/magazine/article/ch156-historical-or-heretical",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Was Peter Crucified Upside Down? – The Bart Ehrman Blog",
+                    "url": "https://ehrmanblog.org/was-peter-crucified-upside-down/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Saint Peter, Apostle of the City of Rome – Vatican News",
+                    "url": "https://www.vaticannews.va/en/saints/06/29/saint-peter--apostle-of-the-city-of-rome.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "The Martyrdom of Peter | Sean McDowell, The Fate of the Apostles (Routledge, 2nd ed., 2024)",
+                    "url": "https://www.taylorfrancis.com/chapters/mono/10.4324/9781003442301-5/martyrdom-peter-sean-mcdowell",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.78,
+                "model": "z-ai/glm-5.3"
+              }
+            },
+            {
+              "id": "c002",
+              "speaker": "Narrator",
+              "quote": "John travelled to Ephesus. He survived being boiled in oil, was exiled to Patmos and was the only apostle to die of old age.",
+              "claim": "John went to Ephesus, survived being boiled in oil, was exiled to Patmos, and was the only one of the twelve who died a natural death in old age.",
+              "kind": "historical",
+              "argumentRole": "Central thesis: 11 of the 12 apostles died as martyrs",
+              "start": 16800,
+              "end": 24800,
+              "timing": "word",
+              "flagged": true,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "John's old age and oil survive are later legends",
+                "explanation": "The Ephesus/old-age tradition comes from Irenaeus (c. 180), while the boiling-oil story is Tertullian's (c. 200); both are later legends. Patmos is in Revelation, but its author's identity is disputed, and Papias reportedly has John martyred.",
+                "note": "The boiling-oil story and John's old age in Ephesus are second-century traditions, not contemporary records; early writers also report his martyrdom.",
+                "detail": "Irenaeus, writing in the late second century (Against Heresies II.22.5; III.1.1), reports that John lived at Ephesus until the reign of Trajan, and Tertullian (On the Prescription of Heretics 36, c. 200) is the earliest source for the boiling-oil episode and subsequent banishment. Revelation 1:9 places its author on Patmos, but critical scholarship disputes that this was John son of Zebedee; many assign it to a separate John of Patmos or John the Elder. A fragment attributed to Papias reports that John was killed by Jews, and Bernard (1908) surveys the resulting debate, while Ehrman notes that later martyrdom and death accounts are legends rather than reliable history. The claim's individual elements are traditional, but presenting them as established fact—and asserting John was the only apostle to die naturally—overstates the evidence.",
+                "steelman": "The association of John with Ephesus and a peaceful old age is an old and widely repeated tradition, reported by Irenaeus within roughly a century of his death.",
+                "sources": [
+                  {
+                    "title": "Catholic Encyclopedia: St. John the Evangelist",
+                    "url": "https://www.newadvent.org/cathen/08492a.htm",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "The Traditions as to the Death of John the Son of Zebedee (Bernard, 1908)",
+                    "url": "https://doi.org/10.2307/30066866",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Philip Schaff: History of the Christian Church, Volume I",
+                    "url": "https://ccel.org/ccel/schaff/hcc1.i.VII.40.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "John the Apostle (Wikipedia summary of modern scholarship)",
+                    "url": "https://en.wikipedia.org/wiki/John_the_Apostle",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "John - Appendix.",
+                    "url": "https://stempublishing.com/authors/kelly/2Newtest/John_app.html",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.82,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "verification": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Most scholars accept John died naturally; the oil miracle is legend",
+                "explanation": "John living at Ephesus and dying naturally c. AD 100 is early tradition (Irenaeus, c. 180) that most scholars accept. But the boiling-oil escape appears only in Tertullian c. 200 and is treated as legend, and all these fates rest on tradition, not documented history.",
+                "note": "John's Ephesus years and natural death are early church tradition; the boiling-in-oil story appears only in Tertullian, c. 200, and is regarded as legend.",
+                "detail": "The claim faithfully reports the standard church tradition but presents it as established history. Irenaeus (Against Heresies III.1.1 and II.22.5, c. 180) is the first writer to say John lived at Ephesus until the reign of Trajan and died there at great age, and Eusebius (Church History III.13.1) dates his exile to Patmos to Domitian (81–96). These are early and widely repeated traditions. The boiling-oil episode, however, survives in a single source — Tertullian's De praescriptione haereticorum 36, written around 200 — and even confessional reference works like the Catholic Encyclopedia present it only as Tertullian's testimony within a tradition; historians treat it as legend. The tradition that John alone of the Twelve escaped martyrdom goes back to Irenaeus and remains the majority view (Kurian and Smith's Encyclopedia of Christian Literature: 'most scholars believe that John died of natural causes in Ephesus'), though a Papias fragment preserved by later writers says John was 'killed by Jews' — a minority position held by scholars such as Bacon, Hengel and Swete, while Zahn argued it referred to John the Baptist (see Bernard 1908). More broadly, saying John was 'the only apostle to die of old age' presupposes the other eleven were martyred, and for most of the Twelve the martyrdom accounts are late, legendary traditions: Bart Ehrman notes that 'we simply do not have reliable information about what happened to Jesus' disciples after he died... What we have are legends.'",
+                "steelman": "The claim accurately reports the mainstream tradition, going back to Irenaeus c. 180, that John lived at Ephesus, was exiled under Domitian, and died a natural death — a tradition most scholars still accept.",
+                "sources": [
+                  {
+                    "title": "Catholic Encyclopedia: St. John the Evangelist (New Advent)",
+                    "url": "https://www.newadvent.org/cathen/08492a.htm",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "John the Apostle (Wikipedia, citing Kurian & Smith, Encyclopedia of Christian Literature, and Bart Ehrman)",
+                    "url": "https://en.wikipedia.org/wiki/John_the_Apostle",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "J.H. Bernard, 'The Traditions as to the Death of John the Son of Zebedee', Irish Church Quarterly (1908)",
+                    "url": "https://doi.org/10.2307/30066866",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Philip Schaff, History of the Christian Church, Vol. I: Apostolic Christianity",
+                    "url": "https://ccel.org/ccel/schaff/hcc1.i.VII.40.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "John - Appendix.",
+                    "url": "https://stempublishing.com/authors/kelly/2Newtest/John_app.html",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.7,
+                "model": "z-ai/glm-5.3"
+              }
+            },
+            {
+              "id": "c003",
+              "speaker": "Narrator",
+              "quote": "The disciple Jesus loved Thomas, who once doubted, carried the faith all the way to India and was killed with a spear.",
+              "claim": "Thomas traveled as far as India to preach and was killed there with a spear.",
+              "kind": "historical",
+              "argumentRole": "Supports the claim that the apostles died as martyrs",
+              "start": 24880,
+              "end": 32780,
+              "timing": "word",
+              "flagged": false,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "disputed",
+                "fallacies": [],
+                "headline": "Thomas's India mission and spear martyrdom are disputed",
+                "explanation": "The earliest detailed account, the Acts of Thomas (c. 200–220), is a legendary romance; Indian Christian tradition is strong but later. Scholars genuinely differ over whether a historical core exists.",
+                "note": "The Acts of Thomas (c. 200–220) is the earliest detailed account, and scholars debate whether it has a historical core. Indian tradition is strong but later.",
+                "detail": "The claim rests on an ancient tradition rather than first-century documentation. The Acts of Thomas (c. AD 200–220) is the earliest literary account and narrates Thomas's mission to India and death by spears, but it is widely classified as a novelistic or legendary romance; even scholars sympathetic to its historical value concede its embellishment and late date. The St. Thomas Christians of southern India preserve a strong living tradition of Thomas's arrival, preaching, and martyrdom near Mylapore, yet this is oral and later, with no written Indian history before the Portuguese. Critical scholars are divided: some regard the whole account as fiction, others allow a historical core or rate the martyrdom more probable than not. Because the evidence supports possibility and tradition rather than established fact, the claim is disputed, not a matter of broad consensus.",
+                "steelman": "There is an early third-century literary tradition naming real first-century figures, and a continuous Indian Christian community claims Thomas as founder and martyr, so the claim is not baseless.",
+                "sources": [
+                  {
+                    "title": "The Martyrdom of Thomas (The Fate of the Apostles, 2nd ed.)",
+                    "url": "https://www.taylorfrancis.com/chapters/mono/10.4324/9781003442301-14/martyrdom-thomas-sean-mcdowell",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Did the Apostle Thomas Die as a Martyr?",
+                    "url": "https://seanmcdowell.org/blog/did-the-apostle-thomas-die-as-a-martyr",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Did the Apostles Really Die as Martyrs for Their Faith?",
+                    "url": "https://www.equip.org/articles/apostles-really-die-martyrs-faith/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "How Did the Twelve Apostles Die? What the Bible and Early Sources Say",
+                    "url": "https://amazingbibletimeline.com/blog/q6_apostles_die/comment-page-2/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Fact vs. Fiction: How Did All the Apostles Die?",
+                    "url": "https://fromthedesk.org/how-did-all-the-apostles-die/",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.84,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              }
+            },
+            {
+              "id": "c004",
+              "speaker": "Narrator",
+              "quote": "Andrew the first called, preached around the Black Sea and Greece where he was crucified on an X shaped cross.",
+              "claim": "Andrew preached around the Black Sea and in Greece and was crucified on an X-shaped cross.",
+              "kind": "historical",
+              "argumentRole": "Supports the claim that the apostles died as martyrs",
+              "start": 33660,
+              "end": 39980,
+              "timing": "word",
+              "flagged": true,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "X-shaped cross is medieval, not early tradition",
+                "explanation": "Andrew's mission around the Black Sea and in Greece rests on early tradition (Origen via Eusebius; the Acts of Andrew). But the earliest account has him bound to an ordinary cross; the X-shaped cross appears only in the Middle Ages, yet is stated here as plain fact.",
+                "note": "The earliest account of Andrew's death says he was tied to an ordinary cross. The X-shaped cross appears in art and legend only in the Middle Ages.",
+                "detail": "Two parts of the claim are standard tradition. Origen, as reported by Eusebius (Church History III.1), assigned Scythia to Andrew, and later writers (Nicephorus, Gregory of Nazianzus, Jerome, Theodoret) place him in Byzantium, Thrace, Macedonia, Thessaly and Achaia — that is, the Black Sea region and Greece. His crucifixion at Patras under the proconsul Aegeates comes from the Acts of Andrew, a Greek apocryphon composed in the second half of the second century (Rose, EBR); the martyrdom section survives in Greek fragments and a sixth-century Armenian version. The difficulty is the shape of the cross. In the Acts of Andrew, Aegeates orders that Andrew's legs be left unpierced so that he is tied rather than nailed, to prolong his suffering, and the Latin revision known to Gregory of Tours (6th century) likewise describes a standard cross. The Catholic Encyclopedia notes that the decussate or 'St Andrew's cross' has no evidence older than the fourteenth century; Wikipedia, citing scholarship on the iconography, says the bound-to-an-X-cross image was not standardised until the later Middle Ages. So the speaker's first two elements are defensible tradition (though resting on apocryphal, not historical, sources), while the X-shaped cross is a late legendary development presented with the same confidence as the rest.",
+                "steelman": "Andrew's mission in the Black Sea region and Greece, and his crucifixion at Patras, are genuine early traditions, and the saltire cross is a widely recognised traditional symbol of his martyrdom.",
+                "sources": [
+                  {
+                    "title": "Catholic Encyclopedia: St. Andrew",
+                    "url": "https://www.newadvent.org/cathen/01471a.htm",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Andrew the Apostle (Wikipedia)",
+                    "url": "https://en.wikipedia.org/wiki/Andrew_the_Apostle",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Rose, 'Andrew, Acts of', Encyclopedia of the Bible and its Reception (Utrecht University Repository)",
+                    "url": "https://research-portal.uu.nl/ws/files/67714710/Andrew_Acts_of.pdf",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "How Did the Apostles Die? The Evidence, Graded (HonestApologist)",
+                    "url": "https://honestapologist.com/articles/how-did-the-apostles-die",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Fact vs. Fiction: How Did All the Apostles Die?",
+                    "url": "https://fromthedesk.org/how-did-all-the-apostles-die/",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.82,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "verification": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "The earliest sources give Andrew a Latin cross, not an X-shaped one",
+                "explanation": "The Black Sea and Greek missions and the Patras crucifixion do come from church tradition, but the only ancient narrative, the apocryphal Acts of Andrew (2nd–3rd c.), binds him to a Latin cross. The X-shape appears only from about the 14th century.",
+                "note": "The earliest account of Andrew's death, the apocryphal Acts of Andrew, has him bound to a Latin cross; the X-shaped cross is a later medieval tradition.",
+                "detail": "Tradition does send Andrew around the Black Sea and into Greece: Origen (via Eusebius, Church History III.1) assigned him Scythia, and later lists add Bithynia, Byzantium, Thrace, Macedonia and Achaia (Catholic Encyclopedia, 'St. Andrew') — though that same article concedes 'we have no certainty as to the extent or place of his labours.' The crucifixion at Patras rests on a single ancient narrative, the Acts of Andrew, a Greek apocryphon of the late second or third century that survives mostly in later fragments and a sixth-century Latin epitome by Gregory of Tours (Rose, 'Andrew, Acts of,' Encyclopedia of the Bible and its Reception). In it the proconsul Aegeates has Andrew bound rather than nailed, so as to prolong his suffering, to a cross of the ordinary Latin kind; Gregory of Tours' Latin version likewise describes a Latin cross. The X-shaped crux decussata (the saltire) enters the tradition only in the later Middle Ages — the evidence 'seems to be no older than the fourteenth century' (Catholic Encyclopedia), and the martyrdom iconography was not standardized until then. Reviewers who grade the evidence for the apostles' deaths (HonestApologist, following Sean McDowell) rank Andrew only in their second tier, 'probably a martyr,' on 'late and novelistic' sources. The video's version thus splices a medieval legend onto the early account and presents the whole as settled history.",
+                "steelman": "The mission fields and the crucifixion at Patras faithfully reflect the ancient church tradition going back to Origen and the Acts of Andrew, and the X-shaped cross is a genuine, long-standing iconographic tradition in both East and West.",
+                "sources": [
+                  {
+                    "title": "Catholic Encyclopedia: St. Andrew (newadvent.org)",
+                    "url": "https://www.newadvent.org/cathen/01471a.htm",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Andrew the Apostle (en.wikipedia.org)",
+                    "url": "https://en.wikipedia.org/wiki/Andrew_the_Apostle",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "How Did the Apostles Die? The Evidence, Graded (honestapologist.com)",
+                    "url": "https://honestapologist.com/articles/how-did-the-apostles-die",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Rose, 'Andrew, Acts of,' Encyclopedia of the Bible and its Reception (research-portal.uu.nl)",
+                    "url": "https://research-portal.uu.nl/ws/files/67714710/Andrew_Acts_of.pdf",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Fact vs. Fiction: How Did All the Apostles Die? (fromthedesk.org)",
+                    "url": "https://fromthedesk.org/how-did-all-the-apostles-die/amp/",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.75,
+                "model": "z-ai/glm-5.3"
+              }
+            },
+            {
+              "id": "c005",
+              "speaker": "Narrator",
+              "quote": "Bartholomew carried the Gospel to Armenia where he was flayed alive and crucified.",
+              "claim": "Bartholomew took the gospel to Armenia and was flayed alive and then crucified there.",
+              "kind": "historical",
+              "argumentRole": "Supports the claim that the apostles died as martyrs",
+              "start": 40940,
+              "end": 45660,
+              "timing": "word",
+              "flagged": true,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Bartholomew’s death rests on late, conflicting legends",
+                "explanation": "The New Testament records no mission or death for Bartholomew. Later traditions disagree—beheaded, crucified head-down, or flayed—and the Armenia setting and flaying appear centuries after the Gospels, so the video states one legend as fact.",
+                "note": "Bartholomew’s death is not recorded in the New Testament. Later traditions disagree: some say beheaded, others crucified head-down, others flayed alive.",
+                "detail": "The New Testament names Bartholomew only in the apostle lists and says nothing of his mission or death. The Catholic Encyclopedia (J. F. Fenlon, 1907) notes that no mention of him occurs in ecclesiastical literature before Eusebius and that the manner of his death, said to be at Albanopolis in Armenia, is “equally uncertain”: some sources say he was beheaded, others that he was flayed alive and crucified head downward by order of Astyages. The earliest mission notice, Pantaenus’s report preserved by Eusebius, places him in “India,” not Armenia; Armenia and his death appear in later, uncertainly dated apostle-list traditions. The Golden Legend (c. 1260) combines conflicting accounts by having him crucified, taken down, flayed, and beheaded. Thus the video presents one late, contested version—flayed alive and crucified in Armenia—as settled history.",
+                "steelman": "It accurately retells a well-known Christian tradition found in later apostle lists and the Golden Legend.",
+                "sources": [
+                  {
+                    "title": "Catholic Encyclopedia: St. Bartholomew",
+                    "url": "https://www.newadvent.org/cathen/02313c.htm",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "What Do the Apostles’ Deaths Prove? — The Bart Ehrman Blog",
+                    "url": "https://ehrmanblog.org/what-do-the-apostles-deaths-prove-guest-post-by-kyle-smith/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Bartholomew: the man and the traditions about him",
+                    "url": "https://historicalchristian.faith/doctrine/doctrines/apostle-bartholomew.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "August 24, 2025 – Pentecost 11 (C) The Feast of St. Bartholomew",
+                    "url": "https://www.episcopalchurch.org/wp-content/uploads/2025/08/Bulletin-Insert-St.-Bartholomew-English-Half.pdf",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Bartholomew the Apostle",
+                    "url": "https://en.wikipedia.org/wiki/Bartholomew_the_Apostle",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.86,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "verification": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "How Bartholomew died is unknown; the flaying is a late tradition",
+                "explanation": "The New Testament records nothing of Bartholomew's mission or death; the earliest tradition (Pantaenus, via Eusebius) puts his preaching in 'India,' not Armenia. The flaying appears only centuries later, and ancient sources say crucified, flayed, or beheaded.",
+                "note": "Ancient sources disagree on Bartholomew's end—crucified, flayed, or beheaded—and scholars treat these accounts as late, unverifiable tradition.",
+                "detail": "The New Testament names Bartholomew only in the lists of the Twelve and records no journey, act, or death of his; the only apostolic death the New Testament reports apart from Judas is James's (Acts 12:2). The earliest surviving tradition about him, reported by Eusebius from the missionary Pantaenus (c. 180), sends him to 'India,' where he was said to have left a Hebrew Gospel of Matthew — not Armenia. An Armenian martyrdom first appears in apostle-lists of uncertain date, which have him crucified head downward and buried at Allanum; the flaying — ordered, in the fuller medieval telling, by King Astyages after Bartholomew converted King Polymius — enters only in later sources, and no Arsacid king of Armenia named Polymius is otherwise attested. Ancient sources genuinely disagree (crucified, flayed, or beheaded; India or Armenia), a disagreement the Golden Legend (c. 1260) itself acknowledges before combining all three. Even confessional reference works call his manner of death 'equally uncertain' (Fenlon, Catholic Encyclopedia, 1907), the Episcopal Church's own liturgical materials concede that 'few other historically reliable sources are available,' and Sean McDowell's academic study The Fate of the Apostles (Routledge, 2015) — a work sympathetic to martyrdom claims — rates the evidence for Bartholomew's martyrdom among the weakest of the Twelve. Stated flatly as fact, the line cherry-picks the most lurid of several contradictory late legends and omits that the earliest evidence points elsewhere.",
+                "steelman": "The line accurately retells the account long honored in Christian tradition: the Armenian Apostolic Church counts Bartholomew a patron saint, and the flaying at Albanopolis is the version preserved in the Golden Legend and much Christian art.",
+                "sources": [
+                  {
+                    "title": "Catholic Encyclopedia: St. Bartholomew (Fenlon, 1907)",
+                    "url": "https://www.newadvent.org/cathen/02313c.htm",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Bartholomew: the man and the traditions about him",
+                    "url": "https://historicalchristian.faith/doctrine/doctrines/apostle-bartholomew.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Kyle Smith, 'What Do the Apostles' Deaths Prove?' — Bart Ehrman Blog",
+                    "url": "https://ehrmanblog.org/what-do-the-apostles-deaths-prove-guest-post-by-kyle-smith/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Wikipedia: Bartholomew the Apostle",
+                    "url": "https://en.wikipedia.org/wiki/Bartholomew_the_Apostle",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "The Episcopal Church, Feast of St. Bartholomew bulletin insert (2025)",
+                    "url": "https://www.episcopalchurch.org/wp-content/uploads/2025/08/Bulletin-Insert-St.-Bartholomew-English-Half.pdf",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.78,
+                "model": "z-ai/glm-5.3"
+              }
+            },
+            {
+              "id": "c006",
+              "speaker": "Narrator",
+              "quote": "Philip preached in Hierapolis in modern Turkey, where he was executed by crucifixion.",
+              "claim": "Philip preached in Hierapolis in Asia Minor and was executed there by crucifixion.",
+              "kind": "historical",
+              "argumentRole": "Supports the claim that the apostles died as martyrs",
+              "start": 46780,
+              "end": 51980,
+              "timing": "word",
+              "flagged": true,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Hierapolis is early, but Philip's crucifixion is late legend",
+                "explanation": "A Philip was remembered and buried at Hierapolis by the late second century, but no early source says he was killed there. The crucifixion account comes only from the fourth–fifth-century Acts of Philip, while other traditions say he was beheaded or died of old age.",
+                "note": "Early sources place Philip at Hierapolis, but his crucifixion appears only in the late Acts of Philip; other traditions say he was beheaded or died of old age.",
+                "detail": "Papias, Polycrates and the Dialogue of Gaius place a Philip, his daughters and his grave at Hierapolis, and excavations confirmed a martyrium and tomb; the location is therefore early and well attested ([csla.history.ox.ac.uk](http://csla.history.ox.ac.uk/record.php?recid=S00109)). Those sources do not report his death. The vivid death story—including the proconsul, his converted wife and crucifixion upside down—appears only in the Acts of Philip, generally dated to the fourth or fifth century, a romance of low historical value whose inverted cross echoes Peter's martyrdom ([en.wikipedia.org](https://en.wikipedia.org/wiki/Philip_the_Apostle)). Other traditions have Philip beheaded or dying of old age. The later martyrium proves veneration as a martyr, not the manner or certainty of martyrdom ([library.biblicalarchaeology.org](https://library.biblicalarchaeology.org/article/conversion-crucifixion-and-celebration/)). Critical surveys such as Sean McDowell's The Fate of the Apostles grade this tradition among the least secure ([historicalchristian.faith](https://historicalchristian.faith/doctrine/doctrines/apostle-philip/arguments/philip-crucified-head-downward.html)).",
+                "steelman": "The core location is well attested—a Philip was remembered, buried and venerated at Hierapolis from early times—and a martyrdom there is possible, so the claim is not baseless.",
+                "sources": [
+                  {
+                    "title": "Cult of Saints: Philip the Apostle (S00109)",
+                    "url": "http://csla.history.ox.ac.uk/record.php?recid=S00109",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Conversion, Crucifixion and Celebration",
+                    "url": "https://library.biblicalarchaeology.org/article/conversion-crucifixion-and-celebration/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Was Philip crucified head-downward at Hierapolis?",
+                    "url": "https://historicalchristian.faith/doctrine/doctrines/apostle-philip/arguments/philip-crucified-head-downward.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Philip the Apostle",
+                    "url": "https://en.wikipedia.org/wiki/Philip_the_Apostle",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Fact vs. Fiction: How Did All the Apostles Die?",
+                    "url": "https://fromthedesk.org/how-did-all-the-apostles-die/",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.84,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "verification": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Philip's crucifixion is attested only in a late apocryphal text",
+                "explanation": "Philip's tie to Hierapolis is attested by Papias and Polycrates — but only as his home and grave. The crucifixion first appears in the Acts of Philip, a 4th–5th-century romance; rival traditions say beheading or natural death. Scholars rank it among the least secure.",
+                "note": "Early sources place Philip's home and grave at Hierapolis; the crucifixion appears only in the late Acts of Philip, and traditions differ on how he died.",
+                "detail": "Philip's connection with Hierapolis is among the best-attested facts about any apostle's later life: Papias (c. 110–130), Polycrates of Ephesus (c. 190), and the Dialogue of Gaius (c. 200), all preserved by Eusebius, report that the apostle lived and was buried there, and in 2011 Francesco D'Andria's excavations uncovered the fifth-century octagonal martyrium with a first-century tomb beside it. But none of the early witnesses says how Philip died. The crucifixion — the Acts of Philip has him hung head-downward from a tree by his pierced ankles — first appears in that fourth- to fifth-century apocryphal romance, whose inverted cross is modelled on Peter's, and rival traditions have Philip beheaded or dying of old age. Sean McDowell's critical survey The Fate of the Apostles (Routledge, 2015) grades Philip's martyrdom among the least secure of the apostolic-death traditions. So the Hierapolis half of the claim is solid; the crucifixion is stated with a confidence the evidence does not support.",
+                "steelman": "Philip's residence and burial at Hierapolis are well attested from the early second century, and the city venerated him as a martyr, so the claim follows the long-dominant tradition.",
+                "sources": [
+                  {
+                    "title": "Was Philip crucified head-downward at Hierapolis? (historicalchristian.faith)",
+                    "url": "https://historicalchristian.faith/doctrine/doctrines/apostle-philip/arguments/philip-crucified-head-downward.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Philip the Apostle (Wikipedia)",
+                    "url": "https://en.wikipedia.org/wiki/Philip_the_Apostle",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Partners in mission (Christian History Institute)",
+                    "url": "https://christianhistoryinstitute.org/magazine/article/ch156-partners-in-mission",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Conversion, Crucifixion and Celebration — Francesco D'Andria (BAS Library)",
+                    "url": "https://library.biblicalarchaeology.org/article/conversion-crucifixion-and-celebration/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Fact vs. Fiction: How Did All the Apostles Die? (fromthedesk.org)",
+                    "url": "https://fromthedesk.org/how-did-all-the-apostles-die/",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.75,
+                "model": "z-ai/glm-5.3"
+              }
+            },
+            {
+              "id": "c007",
+              "speaker": "Narrator",
+              "quote": "Matthew, the tax collector, took the Gospel to Ethiopia and Persia before he was slain with a sword.",
+              "claim": "Matthew preached in Ethiopia and Persia and was killed with a sword.",
+              "kind": "historical",
+              "argumentRole": "Supports the claim that the apostles died as martyrs",
+              "start": 52940,
+              "end": 58540,
+              "timing": "word",
+              "flagged": true,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Matthew’s route and sword death are late, conflicting traditions",
+                "explanation": "The New Testament records nothing of Matthew after Pentecost. Later traditions disagree: some place him in Ethiopia, others in Parthia or Persia, and describe death by sword, fire, or in peace. His martyrdom is historically uncertain, not established.",
+                "note": "The New Testament says nothing of Matthew’s travels or death. Later traditions disagree, placing him in Ethiopia or Parthia/Persia and giving different fates.",
+                "detail": "Matthew is called from the tax booth in Matt 9:9 and appears in the apostolic lists, but the New Testament says nothing further about his travels or death. [biblicaltraining.org](https://www.biblicaltraining.org/library/matthew-martyrdom-of) describes the apocryphal Martyrdom of Matthew as late, textually variable, and of no historical value; there Matthew survives an attempted burning and dies in prayer. [historicalchristian.faith](https://historicalchristian.faith/doctrine/doctrines/apostle-matthew.html) summarizes other strands: Rufinus and Socrates assign him Ethiopia, while Greek and Latin apostle lists send him variously to Parthia/Persia, Macedonia, or the Black Sea, with deaths by sword, fire, or in peace. The sword death at an altar comes from the much later Golden Legend (c. 1260), while the Pseudo-Abdias account gives a different Ethiopia killing. Heracleon, quoted by Clement of Alexandria, also names Matthew in a discussion of confession before authorities, which some read as a non-martyr tradition, though the implication is debated. [taylorfrancis.com](https://www.taylorfrancis.com/chapters/mono/10.4324/9781003442301-13/martyrdom-matthew-sean-mcdowell) Sean McDowell notes both natural-death and martyrdom traditions and ranks the evidence for Matthew’s martyrdom among the least secure. The video’s confident combination of Ethiopia, Persia, and a sword death is therefore a harmonization of late, conflicting traditions, not an established itinerary.",
+                "steelman": "The claim reflects real later traditions: the Gospels call Matthew a tax collector, and some accounts do associate him with Ethiopia and a sword death.",
+                "sources": [
+                  {
+                    "title": "The Martyrdom of Matthew | BiblicalTraining Library",
+                    "url": "https://www.biblicaltraining.org/library/matthew-martyrdom-of",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Matthew: the man and the traditions about him",
+                    "url": "https://historicalchristian.faith/doctrine/doctrines/apostle-matthew.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Was Matthew martyred in Ethiopia?",
+                    "url": "https://historicalchristian.faith/doctrine/doctrines/apostle-matthew/arguments/matthew-martyred-in-ethiopia.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "The Martyrdom of Matthew | The Fate of the Apostles",
+                    "url": "https://www.taylorfrancis.com/chapters/mono/10.4324/9781003442301-13/martyrdom-matthew-sean-mcdowell",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Matthew the Apostle",
+                    "url": "https://en.wikipedia.org/wiki/Matthew_the_Apostle",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.83,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "verification": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Matthew's mission and death rest on conflicting late traditions",
+                "explanation": "The NT says nothing of Matthew's later life. Late traditions conflict: Ethiopia, Parthia/Persia, Macedonia; death by sword, fire, or in peace. The earliest witness (Heracleon, c. 200) says he was not martyred; scholars rank the case for his martyrdom among the weakest.",
+                "note": "No early source records Matthew's fate. Traditions disagree on where he preached and how he died; the earliest witness says he was not martyred.",
+                "detail": "The New Testament says nothing about Matthew after the disciples' gathering in Jerusalem before Pentecost — it records neither where he preached nor how he died. Everything the video asserts comes from later, mutually contradictory traditions. Fourth- and fifth-century historians (Rufinus, Socrates Scholasticus) assign Matthew's mission field as 'Ethiopia' — though Wikipedia notes this may mean a region south of the Caspian in ancient Persia rather than modern Ethiopia. Apostle-lists variously send him to Parthia and Persia, to Macedonia, or to the 'man-eaters' of the Black Sea, with death by sword, fire, or in peace. The apocryphal Martyrdom of Matthew, which has no historical value, has him die in prayer in a city of cannibals; the Latin Pseudo-Abdias tradition and the thirteenth-century Golden Legend place a sword-martyrdom in Ethiopia. None of these can be historically confirmed, and they disagree on basic details. Most significantly, the earliest surviving notice, Heracleon (c. 200, quoted in Clement of Alexandria, Stromata 4.9), explicitly counts Matthew among apostles who did not die a martyr's death. Sean McDowell's The Fate of the Apostles ranks the evidence for Matthew's martyrdom among the least secure of any apostle's. Stating a specific route (Ethiopia and Persia) and a sword death as plain fact, in a video built on the claim that the apostles died as martyrs, presents late legend as established history.",
+                "steelman": "The claim faithfully follows genuinely ancient lines of tradition: Rufinus and Socrates assign Matthew Ethiopia, apostle-lists assign Parthia/Persia, and the Golden Legend's sword-martyrdom shaped Western liturgical commemoration of Matthew for centuries.",
+                "sources": [
+                  {
+                    "title": "The Martyrdom of Matthew — Sean McDowell, The Fate of the Apostles (Routledge, 2024)",
+                    "url": "https://www.taylorfrancis.com/chapters/mono/10.4324/9781003442301-13/martyrdom-matthew-sean-mcdowell",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Matthew, Martyrdom of — BiblicalTraining Library",
+                    "url": "https://www.biblicaltraining.org/library/matthew-martyrdom-of",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Was Matthew martyred in Ethiopia? — historicalchristian.faith",
+                    "url": "https://historicalchristian.faith/doctrine/doctrines/apostle-matthew/arguments/matthew-martyred-in-ethiopia.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Matthew the Apostle — Wikipedia",
+                    "url": "https://en.wikipedia.org/wiki/Matthew_the_Apostle",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Matthew: the man and the traditions about him",
+                    "url": "https://historicalchristian.faith/doctrine/doctrines/apostle-matthew.html",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.82,
+                "model": "z-ai/glm-5.3"
+              }
+            },
+            {
+              "id": "c008",
+              "speaker": "Narrator",
+              "quote": "Jude, Thaddeus and Simon the Zealot went to Persia together and both gave their lives for Christ.",
+              "claim": "Jude, Thaddeus and Simon the Zealot went together to Persia and all gave their lives there for Christ.",
+              "kind": "historical",
+              "argumentRole": "Supports the claim that the apostles died as martyrs",
+              "start": 59800,
+              "end": 65240,
+              "timing": "word",
+              "flagged": true,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Persia martyrdom tradition rests on late apocryphal Acts",
+                "explanation": "Church tradition does place Jude Thaddeus and Simon the Zealot in Persia, but that story comes from the apocryphal Acts of Simon and Jude (roughly 4th–5th century). Scholars rate the martyrdom details as late legend, not established history.",
+                "note": "The Persia martyrdom comes from the apocryphal Acts of Simon and Jude; historians treat the details as late tradition, not established fact.",
+                "detail": "Jude (called Thaddeus, so the quote's \"Jude, Thaddeus and Simon\" is really two men) and Simon the Zealot are paired in Western and Eastern church tradition as evangelists of Syria and Persia who were martyred together. The narrative source is the apocryphal Acts of Simon and Jude, preserved in a legendary cycle attributed to Bishop Abdias of Babylon, which has them convert 60,000 in Babylon, defeat two Persian magicians, and be killed at a sun-and-moon temple. Even the manner of death varies widely across sources — clubbing, stoning, swords and spears, or Simon being sawn in two — and rival traditions put Jude in Beirut and Simon crucified in Britain or Caucasian Iberia. Critical scholarship therefore treats the Persian mission and martyrdom as late hagiography shaped by local church claims rather than independent historical memory, though it does not rule out that the two apostles preached somewhere east of Judea. The video presents the tradition as flat narrative fact without noting the evidence is centuries later and legendary.",
+                "steelman": "Both apostles have been venerated as martyrs of Persia since antiquity, and the Roman and Eastern churches commemorate them together, so the line faithfully reflects church tradition.",
+                "sources": [
+                  {
+                    "title": "Sts. Simon and Jude (Taddeo), Apostles — Vatican News",
+                    "url": "https://www.vaticannews.va/en/saints/10/28/sts--simon-and-jude--taddeo---apostles.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Fact vs. Fiction: How Did All the Apostles Die?",
+                    "url": "https://fromthedesk.org/how-did-all-the-apostles-die/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Courage, zeal, and faithfulness — Christian History Magazine",
+                    "url": "https://christianhistoryinstitute.org/magazine/article/ch156-the-rest-of-the-apostles",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "People, Look East: Saints Simon and Jude — CNEWA",
+                    "url": "https://cnewa.org/people-look-east-saints-simon-and-jude/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Apostles, Disciples, fate and death, Thomas, Bartholomew, John, Peter, Andrew",
+                    "url": "https://www.ccel.org/bible/phillips/CN500APOSTLES%20FATE.htm",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.72,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "verification": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Jude and Simon's Persian martyrdom is tradition, not verified history",
+                "explanation": "This is the standard church tradition, but its source is a late apocryphal legend, the Acts of Simon and Jude. Historians rate its historical likelihood as low, and competing traditions place Simon's death in Britain or Iberia and Jude's in Beirut.",
+                "note": "Their joint martyrdom in Persia comes from a late apocryphal legend, not verifiable history; some traditions place Simon's death in Britain or Iberia instead.",
+                "detail": "The pairing of Jude Thaddeus and Simon the Zealot in Persia comes from the apocryphal Acts of Simon and Jude, a late legendary romance in which the two convert 60,000 people in Babylon, defeat two evil magicians, and are killed after refusing to sacrifice at a pagan temple. The New Testament records nothing about either man after the resurrection, and no independent historical evidence confirms the Persian mission or the martyrdom. Christian History Institute's survey of the apostles' fates, by church historian Rex D. Butler, treats the story as a late legend and notes that some scholars see the pairing of these two little-known apostles as a literary device, with local churches claiming apostolic martyrdoms for prestige. Summaries of the evidence rate the historical likelihood of both martyrdoms as low and cite rival traditions: Simon crucified in Britain or Caucasian Iberia, Jude killed in Beirut or elsewhere. Even Catholic sources (Vatican News, CNEWA) present the Persian mission only 'according to tradition,' with the relics later translated to St. Peter's Basilica in Rome. (Jude Thaddeus is one apostle, so the video's 'both' correctly refers to two men.) As a summary of what tradition says, the statement is fine; stated as flat history, it overstates what scholarship can establish about these two obscure apostles.",
+                "steelman": "As a summary of church tradition the claim is accurate: both Western and Eastern churches have long held that Jude Thaddeus and Simon the Zealot preached and were martyred together in Persia, and the two have shared a joint feast and relics venerated together in St. Peter's Basilica since early medieval times.",
+                "sources": [
+                  {
+                    "title": "Christian History Institute — \"Courage, zeal, and faithfulness\" (Issue 156, Rex D. Butler)",
+                    "url": "https://christianhistoryinstitute.org/magazine/article/ch156-the-rest-of-the-apostles",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "fromthedesk.org — \"Fact vs. Fiction: How Did All the Apostles Die?\"",
+                    "url": "https://fromthedesk.org/how-did-all-the-apostles-die/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Vatican News — \"Sts. Simon and Jude (Taddeo), Apostles\"",
+                    "url": "https://www.vaticannews.va/en/saints/10/28/sts--simon-and-jude--taddeo---apostles.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "CNEWA — \"People, Look East: Saints Simon and Jude\"",
+                    "url": "https://cnewa.org/people-look-east-saints-simon-and-jude/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "CCEL — \"Apostles, Disciples, fate and death\"",
+                    "url": "https://www.ccel.org/bible/phillips/CN500APOSTLES%20FATE.htm",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.7,
+                "model": "z-ai/glm-5.3"
+              }
+            },
+            {
+              "id": "c009",
+              "speaker": "Narrator",
+              "quote": "James the Greater stayed in Judea and became the first apostle to die for Christ. Beheaded by King Herod,",
+              "claim": "James the Greater remained in Judea and was the first apostle put to death, executed by beheading under King Herod.",
+              "kind": "historical",
+              "argumentRole": "Supports the claim that the apostles died as martyrs",
+              "start": 66440,
+              "end": 72520,
+              "timing": "word",
+              "flagged": false,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "James the Greater was the first apostle martyred",
+                "explanation": "Acts 12:1–2 says Herod Agrippa I had James, brother of John, killed 'with the sword' around 44 CE; the Encyclopedia of the Bible calls him the first martyr among the apostles. Beheading is a reasonable inference and tradition, not stated in Acts.",
+                "note": "Acts 12:1–2 says Herod killed James, brother of John, 'with the sword' around 44 CE—the first apostolic martyrdom. Beheading is plausible, not explicit.",
+                "detail": "Acts 12:1–2 states that Herod Agrippa I 'laid violent hands upon some who belonged to the church' and 'killed James, the brother of John, with the sword.' The Encyclopedia of the Bible calls James the first martyr among the apostles and dates the execution to about 44 CE, during Agrippa's persecution that also saw Peter arrested ([biblegateway.com](https://www.biblegateway.com/resources/encyclopedia-of-the-bible/James)). The Catholic Encyclopedia likewise dates it to Passover 44 CE and notes the early tradition from Clement of Alexandria that James and his accuser were beheaded together ([newadvent.org](https://www.newadvent.org/cathen/08279b.htm)). The Greek text's 'sword' does not explicitly specify beheading, but it is a common and plausible inference, sometimes listed as probable. The late Spanish mission tradition, not attested before the seventh or eighth century, is rejected by most historians, so the picture of James remaining in Judea until his death is the standard historical reconstruction ([ewtn.com](https://www.ewtn.com/learn/saints/james-the-greater)).",
+                "steelman": "Acts 12:1–2 identifies Herod Agrippa I as the killer and records James's death by the sword around 44 CE, the earliest apostolic martyrdom in the New Testament.",
+                "sources": [
+                  {
+                    "title": "James - Encyclopedia of The Bible - Bible Gateway",
+                    "url": "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/James",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "St. James the Greater - Catholic Encyclopedia",
+                    "url": "https://www.newadvent.org/cathen/08279b.htm",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "James the Greater: Catholic Reference Guide",
+                    "url": "https://www.ewtn.com/learn/saints/james-the-greater",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "James the Great",
+                    "url": "https://en.wikipedia.org/wiki/James_the_Great",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Who Was the First Apostle to Be Martyred? | Catholic Answers Magazine",
+                    "url": "https://www.catholic.com/magazine/online-edition/who-was-the-first-apostle-to-be-martyred",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.94,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              }
+            },
+            {
+              "id": "c010",
+              "speaker": "Narrator",
+              "quote": "James the Lesser served in Jerusalem where he was thrown from the temple wall and beaten to death.",
+              "claim": "James the Lesser ministered in Jerusalem and was thrown from the temple wall and beaten to death there.",
+              "kind": "historical",
+              "argumentRole": "Supports the claim that the apostles died as martyrs",
+              "start": 73480,
+              "end": 78680,
+              "timing": "word",
+              "flagged": false,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "disputed",
+                "fallacies": [],
+                "headline": "James the Less's death rests on a late, contested tradition",
+                "explanation": "The thrown-from-the-Temple, fuller's-club death is told by Hegesippus (c. 170 CE) and Eusebius, not earlier sources. Josephus reports only stoning, and critical scholars often distinguish James son of Alphaeus from James the Lord's brother.",
+                "note": "The temple-wall and club death comes from Hegesippus (2nd c.); Josephus says James was stoned. Scholars dispute whether this James is son of Alphaeus.",
+                "detail": "The New Testament lists James son of Alphaeus among the Twelve but says nothing of his later ministry or death. The detailed martyrdom—being thrown from the temple pinnacle, stoned, and struck by a fuller's club—comes from Hegesippus in the second century, preserved by Eusebius (Hist. eccl. 2.23). Josephus (Ant. 20.9.1) instead reports that James was stoned around 62 CE after a Sanhedrin trial. The identification is also contested: the Roman Church identifies James the Less with James the Lord's brother and first bishop of Jerusalem, while the Greek Church distinguishes them, and critical scholars commonly separate the figures. The Encyclopedia of the Bible calls Hegesippus's account a more elaborate narrative with legendary embellishments, while allowing that a James died in Jerusalem around 62 CE. Thus the claim reflects a traditional account rather than established history, and experts genuinely disagree over both the identification and the reliability of the death details.",
+                "steelman": "The core claim that a James who led the Jerusalem church was executed there around 62 CE has early support in Josephus, and the fuller's-club martyrdom is an old tradition transmitted by Hegesippus and Eusebius.",
+                "sources": [
+                  {
+                    "title": "James - Encyclopedia of The Bible - Bible Gateway",
+                    "url": "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/James",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Anchor Bible Report 17: James the Less – Apocryphicity",
+                    "url": "https://www.apocryphicity.ca/2023/02/23/anchor-bible-report-17-james-the-less/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Index of Medieval Art: James Minor the Apostle",
+                    "url": "https://theindex.princeton.edu/s/view/ViewSubject.action?id=8A89B474-8160-4742-893B-8F39412BD4AE",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "St. James the Less in Art",
+                    "url": "https://www.christianiconography.info/jamesLess.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "St. James the Lesser - FaithND",
+                    "url": "https://faith.nd.edu/saint/st-james-the-lesser/",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.8,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              }
+            },
+            {
+              "id": "c011",
+              "speaker": "Narrator",
+              "quote": "Matthias, chosen by lot to replace Judas, preached in Judea and was stoned to death.",
+              "claim": "Matthias, chosen by lot to replace Judas, preached in Judea and was stoned to death.",
+              "kind": "historical",
+              "argumentRole": "Supports the claim that the apostles died as martyrs",
+              "start": 79640,
+              "end": 84840,
+              "timing": "word",
+              "flagged": true,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Matthias's death is a late, contested tradition, not settled fact",
+                "explanation": "Acts names Matthias as chosen by lot but says nothing of his later life. Later sources disagree: stoned (and beheaded) at Jerusalem in one tradition, crucified in Colchis/Ethiopia in another, dying of old age in a third.",
+                "note": "The New Testament says nothing of Matthias after Acts 1. Later traditions disagree: stoned in Jerusalem, crucified in Colchis, or dying of old age.",
+                "detail": "Acts 1:15-26 does record Matthias being chosen by lot to replace Judas, and the video is right about that. Beyond that, the Catholic Encyclopedia (1911) states plainly: \"All further information concerning the life and death of Matthias is vague and contradictory.\" One late tradition, cited there via Tillemont and reflected in Orthodox synaxaria, has him stoned at Jerusalem by order of the Sanhedrin (and then beheaded). But Nicephorus (Historia eccl. 2.40) has him preach first in Judea, then in Ethiopia/Colchis, where he was crucified; the Synopsis of Dorotheus says he died at Sebastopolis near the Temple of the Sun; Hippolytus says he died of old age in Jerusalem. No second-century or earlier source records his death at all. So \"preached in Judea and was stoned to death\" is one attested late tradition, not an established historical fact; the video presents it with the same certainty as better-attested deaths.",
+                "steelman": "Acts 1 does record the lot falling to Matthias, and a genuine tradition of him preaching in Judea and being stoned at Jerusalem (then beheaded) is preserved in the Catholic Encyclopedia and in Orthodox and Coptic tradition.",
+                "sources": [
+                  {
+                    "title": "Catholic Encyclopedia: St. Matthias (newadvent.org)",
+                    "url": "https://www.newadvent.org/cathen/10066a.htm",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Wikipedia: Matthias the Apostle",
+                    "url": "https://en.wikipedia.org/wiki/Matthias_the_Apostle",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Orthodox Church in America: Apostle Matthias of the Seventy",
+                    "url": "https://www.oca.org/saints/lives/0202/08/09/102243-apostle-matthias-of-the-seventy",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Matthias the Apostle — Acta Sanctorum",
+                    "url": "https://actasanctorum.org/february/day-24/matthias-the-apostle.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "How Did Matthias the Apostle Die? The Apostle the Sources Forgot | BibleTimes",
+                    "url": "https://www.bibletimes.app/blog/how-did-matthias-die",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.65,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "verification": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Matthias's fate is unknown: stoned, crucified, or died of old age?",
+                "explanation": "Stoning in Judea is one tradition, but others contradict it: Nicephorus has Matthias crucified in Colchis (Georgia), and Hippolytus says he died of old age. The Catholic Encyclopedia calls the accounts 'vague and contradictory.'",
+                "note": "Acts 1 is the only early record of Matthias. Later traditions split three ways: stoned in Jerusalem, crucified in Colchis, or died naturally.",
+                "detail": "The only contemporary evidence for Matthias is Acts 1:15-26, which records his election by lot to replace Judas and nothing else. Everything after that comes from late, mutually contradictory church traditions. One strand (cited by Tillemont, and standard in Western and Orthodox hagiography — the Orthodox Church in America dates it to AD 63) does say he preached in Jerusalem and Judea and was stoned by the Sanhedrin, then beheaded. But Nicephorus Callistus (Church History II.40) says he preached in Judea and then in 'Ethiopia' — meaning Colchis, in modern Georgia — where he was crucified; the Synopsis of Dorotheus has him dying at Sebastopolis near the mouth of the Phasis, buried by a Temple of the Sun; and Hippolytus of Rome says he was not martyred at all but died of old age in Jerusalem. The 1911 Catholic Encyclopedia, after surveying these accounts, concluded that 'all further information concerning the life and death of Matthias is vague and contradictory.' So the stoning is a genuine ancient tradition, but presenting it here as an established fact — in a video arguing that eleven of the twelve apostles died as martyrs — overstates what the evidence can support. For Matthias, that argument rests entirely on late hagiography that cannot be reconciled, and one strand of it would even count him as a second apostle dying of old age.",
+                "steelman": "The election by lot to replace Judas is directly scriptural (Acts 1:15-26), and Matthias's stoning in Jerusalem is a genuine ancient tradition preserved in Western and Orthodox martyrdom accounts.",
+                "sources": [
+                  {
+                    "title": "St. Matthias — The Catholic Encyclopedia (1911)",
+                    "url": "https://www.newadvent.org/cathen/10066a.htm",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Matthias the Apostle — Wikipedia",
+                    "url": "https://en.wikipedia.org/wiki/Matthias_the_Apostle",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Apostle Matthias of the Seventy — Orthodox Church in America",
+                    "url": "https://www.oca.org/saints/lives/0202/08/09/102243-apostle-matthias-of-the-seventy",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Matthias the Apostle — Acta Sanctorum",
+                    "url": "https://actasanctorum.org/february/day-24/matthias-the-apostle.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Saint Matthias the Apostle: Chosen by Lot to Restore the Twelve",
+                    "url": "https://garrettham.com/saint-matthias-the-apostle/",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.75,
+                "model": "z-ai/glm-5.3"
+              }
+            }
+          ],
+          "teaserEndMs": 86000
+        }
+      }
+    </script>
+    <script>
+      const {
+        metadata,
+        speakers,
+        claims: file,
+      } = JSON.parse(document.getElementById("data").textContent);
+      const storeKey = "claim-check-review:" + metadata.videoId;
+      const saved = JSON.parse(localStorage.getItem(storeKey) || "{}");
+      for (const c of file.claims) if (saved[c.id]) c.review = saved[c.id];
 
-const LABEL = { "false": "False", "contrary-to-consensus": "Against consensus", "misleading": "Misleading", "disputed": "Disputed", "supported": "Supported", "not-checkable": "Not checkable" };
-const $ = (s) => document.querySelector(s);
-const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
-const clock = (ms) => { const t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0"); };
-const headline = (c) => c.review.headline || c.check?.headline || c.claim;
-const explanation = (c) => c.review.explanation || c.check?.explanation || "";
-function kindClass(c) {
-  const v = c.check?.verdict;
-  if (["false", "contrary-to-consensus", "misleading", "disputed", "supported"].includes(v)) return v;
-  return c.check?.fallacies?.length ? "fallacy" : "none";
-}
-function tags(c) {
-  const out = [];
-  const v = c.check?.verdict;
-  if (v && v !== "not-checkable") out.push('<span class="tag t-' + v + '">' + LABEL[v] + "</span>");
-  for (const f of c.check?.fallacies || []) out.push('<span class="tag t-fallacy">' + esc(f.name) + "</span>");
-  if (c.contested) out.push('<span class="tag t-contested">Contested</span>');
-  else if (c.verification) out.push('<span class="tag t-verified">2nd check agrees</span>');
-  return out.join("");
-}
-function sourcesHtml(c) {
-  const s = (c.check?.sources || []).filter((x) => x.url).slice(0, 3);
-  if (!s.length) return "";
-  return '<div class="src">Sources: ' + s.map((x) => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title.slice(0, 60)) + "</a>").join(" · ") + "</div>";
-}
+      const LABEL = {
+        false: "False",
+        "contrary-to-consensus": "Against consensus",
+        misleading: "Misleading",
+        disputed: "Disputed",
+        supported: "Supported",
+        "not-checkable": "Not checkable",
+      };
+      const $ = s => document.querySelector(s);
+      const esc = t =>
+        String(t ?? "").replace(
+          /[&<>"]/g,
+          ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch],
+        );
+      const clock = ms => {
+        const t = Math.floor(ms / 1000),
+          h = Math.floor(t / 3600),
+          m = Math.floor((t % 3600) / 60),
+          s = t % 60;
+        return (
+          (h ? h + ":" + String(m).padStart(2, "0") : m) +
+          ":" +
+          String(s).padStart(2, "0")
+        );
+      };
+      const headline = c => c.review.headline || c.check?.headline || c.claim;
+      const explanation = c =>
+        c.review.explanation || c.check?.explanation || "";
+      function kindClass(c) {
+        const v = c.check?.verdict;
+        if (
+          [
+            "false",
+            "contrary-to-consensus",
+            "misleading",
+            "disputed",
+            "supported",
+          ].includes(v)
+        )
+          return v;
+        return c.check?.fallacies?.length ? "fallacy" : "none";
+      }
+      function tags(c) {
+        const out = [];
+        const v = c.check?.verdict;
+        if (v && v !== "not-checkable")
+          out.push('<span class="tag t-' + v + '">' + LABEL[v] + "</span>");
+        for (const f of c.check?.fallacies || [])
+          out.push('<span class="tag t-fallacy">' + esc(f.name) + "</span>");
+        if (c.contested)
+          out.push('<span class="tag t-contested">Contested</span>');
+        else if (c.verification)
+          out.push('<span class="tag t-verified">2nd check agrees</span>');
+        return out.join("");
+      }
+      function sourcesHtml(c) {
+        const s = (c.check?.sources || []).filter(x => x.url).slice(0, 3);
+        if (!s.length) return "";
+        return (
+          '<div class="src">Sources: ' +
+          s
+            .map(
+              x =>
+                '<a href="' +
+                esc(x.url) +
+                '" target="_blank" rel="noopener">' +
+                esc(x.title.slice(0, 60)) +
+                "</a>",
+            )
+            .join(" · ") +
+          "</div>"
+        );
+      }
 
-$("#title").textContent = "Claim Check: " + metadata.title;
-const apologists = speakers.speakers.filter((s) => speakers.apologistLabels.includes(s.label)).map((s) => s.name).join(", ");
-$("#meta").textContent = metadata.channel + " · claims by " + apologists + " · generated " + file.generatedAt.slice(0, 10);
+      $("#title").textContent = "Claim Check: " + metadata.title;
+      const apologists = speakers.speakers
+        .filter(s => speakers.apologistLabels.includes(s.label))
+        .map(s => s.name)
+        .join(", ");
+      $("#meta").textContent =
+        metadata.channel +
+        " · claims by " +
+        apologists +
+        " · generated " +
+        file.generatedAt.slice(0, 10);
 
-// Player
-let player, playerReady = false;
-window.onYouTubeIframeAPIReady = () => {
-  player = new YT.Player("player", { videoId: metadata.videoId, playerVars: { rel: 0, modestbranding: 1 }, events: { onReady: () => { playerReady = true; } } });
-};
-const api = document.createElement("script");
-api.src = "https://www.youtube.com/iframe_api";
-document.head.append(api);
-function seek(ms) { if (playerReady) { player.seekTo(Math.max(0, ms / 1000 - 2), true); player.playVideo(); } window.scrollTo({ top: 0, behavior: "smooth" }); }
+      // Player
+      let player,
+        playerReady = false;
+      window.onYouTubeIframeAPIReady = () => {
+        player = new YT.Player("player", {
+          videoId: metadata.videoId,
+          playerVars: { rel: 0, modestbranding: 1 },
+          events: {
+            onReady: () => {
+              playerReady = true;
+            },
+          },
+        });
+      };
+      const api = document.createElement("script");
+      api.src = "https://www.youtube.com/iframe_api";
+      document.head.append(api);
+      function seek(ms) {
+        if (playerReady) {
+          player.seekTo(Math.max(0, ms / 1000 - 2), true);
+          player.playVideo();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
 
-// Sidebar: a card stays up from the claim's start for at least 12 s.
-const HOLD = 12000;
-let shown = "";
-function tick() {
-  if (!playerReady || typeof player.getCurrentTime !== "function") return;
-  const now = player.getCurrentTime() * 1000;
-  const approvedOnly = $("#sidebarApproved").checked;
-  const active = file.claims.filter((c) => c.flagged && c.review.status !== "rejected" && (!approvedOnly || c.review.status === "approved") && now >= c.start && now <= Math.max(c.end, c.start + HOLD)).slice(-3);
-  const key = active.map((c) => c.id).join();
-  if (key === shown) return;
-  shown = key;
-  $("#sidebar").innerHTML = active.length ? active.map((c) =>
-    '<div class="card v-' + kindClass(c) + '"><div class="tags">' + tags(c) + "</div><h3>" + esc(headline(c)) + '</h3><p class="quote">“' + esc(c.quote) + '” — ' + esc(c.speaker) + "</p><p>" + esc(explanation(c)) + "</p>" + sourcesHtml(c) + "</div>"
-  ).join("") : '<div class="empty">Cards appear here as claims are made.</div>';
-  document.querySelectorAll(".row").forEach((r) => r.classList.toggle("active", active.some((c) => c.id === r.dataset.id)));
-}
-setInterval(tick, 250);
+      // Sidebar: a card stays up from the claim's start for at least 12 s.
+      const HOLD = 12000;
+      let shown = "";
+      function tick() {
+        if (!playerReady || typeof player.getCurrentTime !== "function") return;
+        const now = player.getCurrentTime() * 1000;
+        const approvedOnly = $("#sidebarApproved").checked;
+        const active = file.claims
+          .filter(
+            c =>
+              c.flagged &&
+              c.review.status !== "rejected" &&
+              (!approvedOnly || c.review.status === "approved") &&
+              now >= c.start &&
+              now <= Math.max(c.end, c.start + HOLD),
+          )
+          .slice(-3);
+        const key = active.map(c => c.id).join();
+        if (key === shown) return;
+        shown = key;
+        $("#sidebar").innerHTML = active.length
+          ? active
+              .map(
+                c =>
+                  '<div class="card v-' +
+                  kindClass(c) +
+                  '"><div class="tags">' +
+                  tags(c) +
+                  "</div><h3>" +
+                  esc(headline(c)) +
+                  '</h3><p class="quote">“' +
+                  esc(c.quote) +
+                  "” — " +
+                  esc(c.speaker) +
+                  "</p><p>" +
+                  esc(explanation(c)) +
+                  "</p>" +
+                  sourcesHtml(c) +
+                  "</div>",
+              )
+              .join("")
+          : '<div class="empty">Cards appear here as claims are made.</div>';
+        document.querySelectorAll(".row").forEach(r =>
+          r.classList.toggle(
+            "active",
+            active.some(c => c.id === r.dataset.id),
+          ),
+        );
+      }
+      setInterval(tick, 250);
 
-// List and review
-function save() {
-  const out = {};
-  for (const c of file.claims) if (c.review.status !== "pending" || c.review.headline || c.review.explanation || c.review.note) out[c.id] = c.review;
-  localStorage.setItem(storeKey, JSON.stringify(out));
-}
-function renderList() {
-  const filter = $("#filter").value;
-  const items = file.claims.filter((c) => filter === "all" || (filter === "flagged" ? c.flagged : filter === "contested" ? c.contested : c.review.status === "approved"));
-  const flagged = file.claims.filter((c) => c.flagged);
-  $("#stats").textContent = file.claims.length + " claims · " + flagged.length + " flagged · " + flagged.filter((c) => c.review.status === "approved").length + " approved · " + flagged.filter((c) => c.review.status === "pending").length + " pending";
-  $("#list").innerHTML = items.map((c) => {
-    const ch = c.check;
-    const fallacies = (ch?.fallacies || []).map((f) => "<p><b>" + esc(f.name) + ":</b> " + esc(f.explanation) + "</p>").join("");
-    const sources = (ch?.sources || []).map((s) => "<li>" + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + "</a>" : esc(s.title)) + " <span class=note>(" + s.origin + ")</span></li>").join("");
-    return '<div class="row" data-id="' + c.id + '">' +
-      '<div class="time" data-seek="' + c.start + '">' + clock(c.start) + (c.timing === "turn" ? " ≈" : "") + "</div>" +
-      "<div>" + '<div class="tags">' + tags(c) + '<span class="tag t-' + c.review.status + '">' + c.review.status + "</span>" + (ch ? '<span class="tag">conf ' + Math.round(ch.confidence * 100) + "%</span>" : "") + "</div>" +
-      "<h4>" + esc(headline(c)) + "</h4>" +
-      '<p class="claim">“' + esc(c.quote) + "” — " + esc(c.speaker) + "</p>" +
-      (ch ? "<details><summary>" + esc(explanation(c)) + "</summary><p>" + esc(ch.detail) + "</p>" + fallacies + (ch.steelman ? "<p><b>Steelman:</b> " + esc(ch.steelman) + "</p>" : "") +
-        (c.verification ? "<p><b>Second check (" + esc(c.verification.model || "") + "):</b> " + esc(LABEL[c.verification.verdict] || c.verification.verdict) + (c.verification.fallacies.length ? "; " + c.verification.fallacies.map((f) => esc(f.name)).join(", ") : "") + " — " + esc(c.verification.explanation) + "</p>" : "") + "<p><b>Claim:</b> " + esc(c.claim) + " <span class=note>(" + c.kind + "; supports: " + esc(c.argumentRole) + ")</span></p><ul>" + sources + "</ul></details>" : "<p class=note>Not checked.</p>") +
-      '<div class="edit"><input data-field="headline" placeholder="Card headline" value="' + esc(headline(c)) + '"><textarea data-field="explanation" rows="3" placeholder="Card text">' + esc(explanation(c)) + '</textarea><input data-field="note" placeholder="Review note (not shown on screen)" value="' + esc(c.review.note) + '"></div>' +
-      "</div>" +
-      '<div class="actions"><button data-act="approved">Approve</button><button data-act="rejected">Reject</button><button data-act="pending">Reset</button><button data-act="edit">Edit card text</button></div>' +
-      "</div>";
-  }).join("");
-  shown = "";
-}
-$("#list").addEventListener("click", (e) => {
-  const t = e.target.closest("[data-seek],[data-act]");
-  if (!t) return;
-  if (t.dataset.seek) return seek(Number(t.dataset.seek));
-  const row = t.closest(".row");
-  const c = file.claims.find((x) => x.id === row.dataset.id);
-  if (t.dataset.act === "edit") { row.classList.toggle("editing"); return; }
-  c.review = { ...c.review, status: t.dataset.act };
-  save(); renderList();
-});
-$("#list").addEventListener("change", (e) => {
-  const field = e.target.dataset.field;
-  if (!field) return;
-  const c = file.claims.find((x) => x.id === e.target.closest(".row").dataset.id);
-  c.review = { ...c.review, [field]: e.target.value.trim() || undefined };
-  save();
-});
-$("#filter").addEventListener("change", renderList);
-$("#export").addEventListener("click", () => {
-  const blob = new Blob([JSON.stringify(file, null, 2) + "\n"], { type: "application/json" });
-  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "claims.json" });
-  a.click();
-});
-renderList();
-</script>
-</body>
+      // List and review
+      function save() {
+        const out = {};
+        for (const c of file.claims)
+          if (
+            c.review.status !== "pending" ||
+            c.review.headline ||
+            c.review.explanation ||
+            c.review.note
+          )
+            out[c.id] = c.review;
+        localStorage.setItem(storeKey, JSON.stringify(out));
+      }
+      function renderList() {
+        const filter = $("#filter").value;
+        const items = file.claims.filter(
+          c =>
+            filter === "all" ||
+            (filter === "flagged"
+              ? c.flagged
+              : filter === "contested"
+                ? c.contested
+                : c.review.status === "approved"),
+        );
+        const flagged = file.claims.filter(c => c.flagged);
+        $("#stats").textContent =
+          file.claims.length +
+          " claims · " +
+          flagged.length +
+          " flagged · " +
+          flagged.filter(c => c.review.status === "approved").length +
+          " approved · " +
+          flagged.filter(c => c.review.status === "pending").length +
+          " pending";
+        $("#list").innerHTML = items
+          .map(c => {
+            const ch = c.check;
+            const fallacies = (ch?.fallacies || [])
+              .map(
+                f =>
+                  "<p><b>" +
+                  esc(f.name) +
+                  ":</b> " +
+                  esc(f.explanation) +
+                  "</p>",
+              )
+              .join("");
+            const sources = (ch?.sources || [])
+              .map(
+                s =>
+                  "<li>" +
+                  (s.url
+                    ? '<a href="' +
+                      esc(s.url) +
+                      '" target="_blank" rel="noopener">' +
+                      esc(s.title) +
+                      "</a>"
+                    : esc(s.title)) +
+                  " <span class=note>(" +
+                  s.origin +
+                  ")</span></li>",
+              )
+              .join("");
+            return (
+              '<div class="row" data-id="' +
+              c.id +
+              '">' +
+              '<div class="time" data-seek="' +
+              c.start +
+              '">' +
+              clock(c.start) +
+              (c.timing === "turn" ? " ≈" : "") +
+              "</div>" +
+              "<div>" +
+              '<div class="tags">' +
+              tags(c) +
+              '<span class="tag t-' +
+              c.review.status +
+              '">' +
+              c.review.status +
+              "</span>" +
+              (ch
+                ? '<span class="tag">conf ' +
+                  Math.round(ch.confidence * 100) +
+                  "%</span>"
+                : "") +
+              "</div>" +
+              "<h4>" +
+              esc(headline(c)) +
+              "</h4>" +
+              '<p class="claim">“' +
+              esc(c.quote) +
+              "” — " +
+              esc(c.speaker) +
+              "</p>" +
+              (ch
+                ? "<details><summary>" +
+                  esc(explanation(c)) +
+                  "</summary><p>" +
+                  esc(ch.detail) +
+                  "</p>" +
+                  fallacies +
+                  (ch.steelman
+                    ? "<p><b>Steelman:</b> " + esc(ch.steelman) + "</p>"
+                    : "") +
+                  (c.verification
+                    ? "<p><b>Second check (" +
+                      esc(c.verification.model || "") +
+                      "):</b> " +
+                      esc(
+                        LABEL[c.verification.verdict] || c.verification.verdict,
+                      ) +
+                      (c.verification.fallacies.length
+                        ? "; " +
+                          c.verification.fallacies
+                            .map(f => esc(f.name))
+                            .join(", ")
+                        : "") +
+                      " — " +
+                      esc(c.verification.explanation) +
+                      "</p>"
+                    : "") +
+                  "<p><b>Claim:</b> " +
+                  esc(c.claim) +
+                  " <span class=note>(" +
+                  c.kind +
+                  "; supports: " +
+                  esc(c.argumentRole) +
+                  ")</span></p><ul>" +
+                  sources +
+                  "</ul></details>"
+                : "<p class=note>Not checked.</p>") +
+              '<div class="edit"><input data-field="headline" placeholder="Card headline" value="' +
+              esc(headline(c)) +
+              '"><textarea data-field="explanation" rows="3" placeholder="Card text">' +
+              esc(explanation(c)) +
+              '</textarea><input data-field="note" placeholder="Review note (not shown on screen)" value="' +
+              esc(c.review.note) +
+              '"></div>' +
+              "</div>" +
+              '<div class="actions"><button data-act="approved">Approve</button><button data-act="rejected">Reject</button><button data-act="pending">Reset</button><button data-act="edit">Edit card text</button></div>' +
+              "</div>"
+            );
+          })
+          .join("");
+        shown = "";
+      }
+      $("#list").addEventListener("click", e => {
+        const t = e.target.closest("[data-seek],[data-act]");
+        if (!t) return;
+        if (t.dataset.seek) return seek(Number(t.dataset.seek));
+        const row = t.closest(".row");
+        const c = file.claims.find(x => x.id === row.dataset.id);
+        if (t.dataset.act === "edit") {
+          row.classList.toggle("editing");
+          return;
+        }
+        c.review = { ...c.review, status: t.dataset.act };
+        save();
+        renderList();
+      });
+      $("#list").addEventListener("change", e => {
+        const field = e.target.dataset.field;
+        if (!field) return;
+        const c = file.claims.find(
+          x => x.id === e.target.closest(".row").dataset.id,
+        );
+        c.review = { ...c.review, [field]: e.target.value.trim() || undefined };
+        save();
+      });
+      $("#filter").addEventListener("change", renderList);
+      $("#export").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(file, null, 2) + "\n"], {
+          type: "application/json",
+        });
+        const a = Object.assign(document.createElement("a"), {
+          href: URL.createObjectURL(blob),
+          download: "claims.json",
+        });
+        a.click();
+      });
+      renderList();
+    </script>
+  </body>
 </html>

@@ -105,3 +105,17 @@ export function cueTimeline(timeline: Timeline, words: Word[], offset: number) {
     end: offset + last + 0.8,
   };
 }
+
+/** Turn a card's "Read:" line into a link. */
+export function readToUrl(read: string): string | undefined {
+  const first = read.split(" · ")[0]?.trim() ?? "";
+  const rest = read.split(" · ").slice(1).join(" · ").trim();
+  if (/^[\w.-]+\.\w+\/\S+$/.test(first)) return `https://${first}`;
+  if (first === "biblegateway.com" && rest) {
+    return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(rest)}&version=NRSVUE`;
+  }
+  if (/^https?:\/\//.test(first)) return first;
+  // Several reads in one line ("a.org/x (3.31) · b.org/y"): link the first.
+  const path = /([\w-]+(?:\.[\w-]+)+\/[^\s;,()]+)/.exec(read)?.[1];
+  return path ? `https://${path}` : undefined;
+}
