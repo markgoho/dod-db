@@ -223,7 +223,10 @@ const parts = [
   board,
   end,
 ];
+const names = ["Title", ...plan.order, "Scoreboard", "Sources"];
 const list: string[] = [];
+const chapters: { name: string; at: number }[] = [];
+let clock = 0;
 for (const [index, part] of parts.entries()) {
   if (!(await Bun.file(part).exists()))
     throw new Error(`missing segment: ${part}`);
@@ -243,7 +246,27 @@ for (const [index, part] of parts.entries()) {
     out,
   ]);
   list.push(`file '${out}'`);
+  chapters.push({
+    name: names[index] ?? `part ${index}`,
+    at: Math.round(clock),
+  });
+  const probe = Bun.spawnSync([
+    "ffprobe",
+    "-v",
+    "error",
+    "-show_entries",
+    "format=duration",
+    "-of",
+    "csv=p=0",
+    out,
+  ]);
+  clock += Number(probe.stdout.toString().trim());
 }
+// Where each segment starts: YouTube chapters and the site page's links.
+await Bun.write(
+  path.join(dataDir, "longform-chapters.json"),
+  JSON.stringify(chapters, null, 1) + "\n",
+);
 await Bun.write(path.join(work, "list.txt"), list.join("\n"));
 const out = path.join(mediaDir, `${videoId}-longform.mp4`);
 await run([

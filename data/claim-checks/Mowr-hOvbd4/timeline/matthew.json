@@ -3,7 +3,7 @@
   "claimId": "c007",
   "shortSays": "Matthew, the tax collector, took the Gospel to Ethiopia and Persia before he was slain with a sword.",
   "style": "gap",
-  "verdict": "Tax collector is biblical; Ethiopia by c. 439, the sword by c. 600, and the earliest witness says no martyrdom.",
+  "verdict": "Tax collector is biblical; Ethiopia by the 400s, the sword by c. 600, and the earliest witness says no martyrdom.",
   "kicker": "Claim 7 · Matthew",
   "title": "Tax collector, yes. The rest arrives centuries later",
   "from": 30,
@@ -28,11 +28,12 @@
           "tier": "t2",
           "cue": "Levi",
           "ref": {
-            "kind": "c. 70 · New Testament",
+            "kind": "c. 65–80 · New Testament",
             "name": "Mark 2:14",
             "about": "“He saw Levi son of Alphaeus sitting at the tax-collection station.” Mark's tax collector is named Levi.",
             "read": "biblegateway.com · Mark 2:14"
-          }
+          },
+          "hollow": 1
         },
         {
           "n": 2,
@@ -52,17 +53,29 @@
       "cue": "Ethiopia",
       "tier": "t3",
       "bar": 439,
-      "note": "Ethiopia c. 439; Parthia, undated list",
+      "note": "Ethiopia c. 439 (from Rufinus); Parthia: list",
       "marks": [
         {
           "n": 3,
           "year": 439,
           "cue": "Socrates",
           "ref": {
-            "kind": "c. 439",
+            "kind": "c. 439 · copies Rufinus, c. 402–403",
             "name": "Socrates, Church History 1.19",
-            "about": "“When the apostles went forth by lot among the nations, Thomas received the apostleship of the Parthians; Matthew was allotted Ethiopia.”",
-            "read": "newadvent.org/fathers/26011.htm"
+            "about": "“Thomas received the apostleship of the Parthians; Matthew was allotted Ethiopia.” NPNF: Socrates copies Rufinus “almost word for word.” Cath. Enc.: “Ethiopia to the south of the Caspian Sea.”",
+            "read": "newadvent.org/fathers/26011.htm · ccel.org/ccel/schaff/npnf202.ii.iv.xix.html fn. 220 · newadvent.org/cathen/10056b.htm"
+          }
+        },
+        {
+          "n": 4,
+          "year": 1000,
+          "tier": "t4",
+          "cue": "Hippolytus",
+          "ref": {
+            "kind": "undated · earliest copy 10th c. · not in the Bible",
+            "name": "Pseudo-Hippolytus, On the Twelve Apostles 7",
+            "about": "Matthew “fell asleep at Hierees, a town of Parthia.” Parthia, roughly Persia; no martyrdom mentioned.",
+            "read": "newadvent.org/fathers/0524.htm · date: nasscal.com e-Clavis, Pseudo-Hippolytus of Thebes"
           }
         }
       ]
@@ -72,22 +85,22 @@
       "cue": "sword",
       "tier": "t4",
       "bar": 600,
-      "note": "Denied c. 200; sword by c. 600",
+      "note": "Denied c. 175; sword by c. 600",
       "marks": [
         {
-          "n": 4,
-          "year": 200,
+          "n": 5,
+          "year": 175,
           "tier": "t4",
           "cue": "Heracleon",
           "ref": {
-            "kind": "c. 145–180 · quoted by Clement, c. 200",
+            "kind": "c. 170–180 (Wace, DCB) · quoted by Clement, c. 200",
             "name": "Heracleon, in Clement, Stromata 4.9",
             "about": "“For not all who are saved made the confession by mouth, among whom are Matthew, Philip, Thomas, Levi.” Confession before rulers means martyrdom: Matthew was not a martyr.",
-            "read": "earlychristianwritings.com/text/heracleon.html · frag. 50"
+            "read": "earlychristianwritings.com/text/heracleon.html · Fragment 50 · date: earlychristianwritings.com/info/heracleon-wace.html"
           }
         },
         {
-          "n": 5,
+          "n": 6,
           "year": 600,
           "tier": "t3",
           "cue": "Passion",
@@ -99,7 +112,7 @@
           }
         },
         {
-          "n": 6,
+          "n": 7,
           "year": 1260,
           "cue": "altar",
           "ref": {
@@ -112,8 +125,8 @@
       ]
     }
   ],
-  "voiceover": "Tax collector? That one's in the Bible. Mark calls the man at the tax booth Levi; the Gospel of Matthew tells the same story and names him Matthew. After Acts, though, he vanishes. Ethiopia first turns up in church histories of the four hundreds; Socrates, writing about four thirty-nine, says Matthew was allotted Ethiopia by lot. Persia? An undated list falsely credited to Hippolytus puts him in Parthia, but says he fell asleep there, a peaceful death. And the sword? The earliest word on how Matthew died comes from Heracleon, quoted around two hundred, who says Matthew was not a martyr. The sword first appears in a Latin Passion collected by about six hundred, and by the Golden Legend he's struck down at the altar.",
-  "mcdowell": "5/10, “as plausible as not” (Sean McDowell, equip.org/article/apostles-really-die-martyrs-faith)",
-  "notes": "Rufinus (Church History, c. 402) is Socrates's source for the lots and is earlier, but I could not find a readable text of the sentence; Ethiopia row bar therefore = 439 (Socrates), and VO says ‘the four hundreds’. A Church History journal article (seen via search only) says Origen calls Matthew missionary to the Ethiopians — unverified, not plotted. Catholic Encyclopedia (newadvent.org/cathen/10056b.htm): ‘Ethiopia’ often meant a region ‘south of the Caspian Sea (not Ethiopia in Africa)’; ‘it is not known whether he was burned, stoned, or beheaded’; Heracleon ‘conflicts with all other ancient testimony’ (all of it later). Coptic/Ethiopic Martyrdom of Matthew in Parthia (e-Clavis ECCA 623) undated — not plotted. Persia has no dated source: its only marker is Pseudo-Hippolytus (Parthia, natural death). Pseudo-Hippolytus, On the Twelve Apostles: no composition date in any source I read (ANF/newadvent gives none; e-Clavis lists it as ‘Pseudo-Hippolytus of Thebes’, no date, MSS 13th/14th c.). Its year 900 is an arbitrary display slot; no row bar depends on it. Move or drop it. Heracleon: quoted from earlychristianwritings.com/text/heracleon.html (frag. 50: ‘For not all who are saved…’). The ANF/newadvent Stromata 4.9 text drops the ‘not’ (prints ‘for all the saved have confessed’), so do not cite newadvent for it. No marks are hollow: the NT name-list/tax-collector texts (c. 70–90) are not demonstrably from the apostle's lifetime and are not silences; set hollow on them if the Peter convention (NT = hollow) is preferred.",
+  "voiceover": "Tax collector? That one's in the Bible. Mark calls the man at the tax booth Levi; the Gospel of Matthew tells the same story and names him Matthew. After Acts, though, he vanishes. Ethiopia first turns up in church histories of the four hundreds: Socrates, copying Rufinus, says Matthew was allotted Ethiopia by lot, though old writers often meant a land south of the Caspian. Persia? An undated list falsely credited to Hippolytus puts him in Parthia, but says he fell asleep there, with no martyrdom. And the sword? The earliest word on how Matthew died comes from Heracleon, around one seventy-five, who says Matthew was not a martyr. The sword first appears in a Latin Passion collected by about six hundred, and by the Golden Legend he's struck down at the altar.",
+  "mcdowell": "5/10, “as plausible as not” (Sean McDowell, equip.org/articles/apostles-really-die-martyrs-faith)",
+  "notes": "Rufinus (Church History, c. 402) is Socrates's source for the lots and is earlier, but I could not find a readable text of the sentence; Ethiopia row bar therefore = 439 (Socrates), and VO says ‘the four hundreds’. A Church History journal article (seen via search only) says Origen calls Matthew missionary to the Ethiopians — unverified, not plotted. Catholic Encyclopedia (newadvent.org/cathen/10056b.htm): ‘Ethiopia’ often meant a region ‘south of the Caspian Sea (not Ethiopia in Africa)’; ‘it is not known whether he was burned, stoned, or beheaded’; Heracleon ‘conflicts with all other ancient testimony’ (all of it later). Coptic/Ethiopic Martyrdom of Matthew in Parthia (e-Clavis ECCA 623) undated — not plotted. Persia has no dated source: its only marker is Pseudo-Hippolytus (Parthia, natural death). Pseudo-Hippolytus, On the Twelve Apostles: no composition date in any source I read (ANF/newadvent gives none; e-Clavis lists it as ‘Pseudo-Hippolytus of Thebes’, no date, MSS 13th/14th c.). Its year 900 is an arbitrary display slot; no row bar depends on it. Move or drop it. Heracleon: quoted from earlychristianwritings.com/text/heracleon.html (frag. 50: ‘For not all who are saved…’). The ANF/newadvent Stromata 4.9 text drops the ‘not’ (prints ‘for all the saved have confessed’), so do not cite newadvent for it. No marks are hollow: the NT name-list/tax-collector texts (c. 70–90) are not demonstrably from the apostle's lifetime and are not silences; set hollow on them if the Peter convention (NT = hollow) is preferred. Review applied: Rufinus (c. 402–403) checked but his own sentence was not readable online, so the mark stays on Socrates (439); NPNF fn. 220 (ccel.org) says Socrates 'translated Rufinus (H. E. I. 9) almost word for word', which the ref quotes.",
   "hook": "Was Matthew really killed with a sword?"
 }

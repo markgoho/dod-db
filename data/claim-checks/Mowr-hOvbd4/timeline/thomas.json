@@ -1,7 +1,7 @@
 {
   "slug": "thomas",
   "claimId": "c003",
-  "shortSays": "The disciple Jesus loved Thomas, who once doubted, carried the faith all the way to India and was killed with a spear.",
+  "shortSays": "Thomas, who once doubted, carried the faith all the way to India and was killed with a spear.",
   "style": "v3",
   "verdict": "The doubting is in John. India and the spear first appear in a third-century novel; an earlier writer lists Thomas among those who never confessed before the authorities.",
   "kicker": "Claim 3 · Thomas",
@@ -11,7 +11,7 @@
   "ticks": [30, 100, 200, 300, 400],
   "death": {
     "year": 72,
-    "label": "THOMAS DIES · tradition: 72",
+    "label": "THOMAS DIES · Indian tradition: 72",
     "cue": "seventy-two"
   },
   "rows": [
@@ -19,17 +19,17 @@
       "phrase": "who once doubted",
       "cue": "doubted",
       "tier": "t1",
-      "note": "In John's Gospel, c. 90–120",
+      "note": "In John's Gospel, c. 90–100",
       "marks": [
         {
           "n": 1,
           "year": 95,
           "cue": "John",
           "ref": {
-            "kind": "c. 90–120 · New Testament",
+            "kind": "c. 90–100 · New Testament",
             "name": "John 20:24–29",
             "about": "“Unless I see the mark of the nails in his hands … I will not believe.” A week later: “My Lord and my God!” Only John tells this story.",
-            "read": "biblegateway.com · John 20:24–29 NRSVUE"
+            "read": "biblegateway.com · John 20:24–29 NRSVUE · date: bible.usccb.org/bible/john/0"
           }
         }
       ]
@@ -116,16 +116,16 @@
           "tier": "t4",
           "cue": "Heracleon",
           "ref": {
-            "kind": "c. 170–180 · via Clement, c. 200",
+            "kind": "c. 170–180 (Wace, DCB) · quoted by Clement, c. 200",
             "name": "Heracleon, in Clement, Stromata 4.9",
             "about": "“Not all who are saved made the confession by mouth, among whom are Matthew, Philip, Thomas, Levi.” Confession before the authorities meant martyrdom. Earlier than the Acts.",
-            "read": "earlychristianwritings.com/text/heracleon.html · Fragment 50"
+            "read": "earlychristianwritings.com/text/heracleon.html · Fragment 50 · date: earlychristianwritings.com/info/heracleon-wace.html"
           }
         }
       ]
     }
   ],
-  "voiceover": "Tradition says Thomas died in seventy-two. Who once doubted? That's in John's Gospel, written decades later. Fair enough. India is harder. There really was a king called Gondophares; an inscription shows him reigning in the forties. But the first text that sends Thomas to India is the Acts of Thomas, a novel from around two hundred and ten. Meanwhile Origen, quoted by Eusebius, says Thomas got Parthia, not India. By the three seventies, Ephrem of Edessa says Thomas died in India and his bones lie in Edessa. The spear? It first shows up in that same novel, where four soldiers run him through with spears. And before the novel, a teacher named Heracleon listed Thomas among the saved who never confessed before the authorities. In other words, no martyrdom.",
+  "voiceover": "Indian church tradition says Thomas died in seventy-two. Who once doubted? That's in John's Gospel, written decades later. Fair enough. India is harder. There really was a king called Gondophares; an inscription shows him reigning in the forties. But the first text that sends Thomas to India is the Acts of Thomas, a novel from the early two hundreds. Meanwhile Origen, quoted by Eusebius, says Thomas got Parthia, not India. By the three seventies, Ephrem of Edessa says Thomas died in India and his bones lie in Edessa. The spear? It first shows up in that same novel, where four soldiers run him through with spears. And before the novel, a Valentinian teacher named Heracleon listed Thomas among the saved who never confessed before the authorities. In other words, no martyrdom.",
   "mcdowell": "“More probable than not” (7 on his scale) — McDowell, “Did the Apostles Really Die as Martyrs for Their Faith?”, Christian Research Journal: https://www.equip.org/articles/apostles-really-die-martyrs-faith/ (also seanmcdowell.org/blog/did-the-apostle-thomas-die-as-a-martyr, which dates the Acts c. 200–220)",
   "notes": "1) Caption mis-join: transcript runs '...the only apostle to die of old age. The disciple Jesus loved Thomas, who once doubted...' — 'The disciple Jesus loved' belongs to John's sentence; not a Thomas row. claims.json's c003 quote inherits the mis-join; fix any on-screen quote. 2) Heracleon: quoted from the Fragment 50 translation on earlychristianwritings.com/text/heracleon.html ('For not all who are saved made the confession by mouth, among whom are Matthew, Philip, Thomas, Levi, and many others'). The ANF translation on newadvent (02104.htm, ch. 9) drops the 'not' ('for all the saved have confessed…') — don't use it. Wace's Dictionary of Christian Biography (earlychristianwritings.com/info/heracleon-wace.html) paraphrases the same way ('never been called on to make it') and dates Heracleon: 'The decade 170-180 may probably be fixed for the centre of his activity.' Heracleon's text does not literally say 'he died naturally'; it says Thomas never made the confession before the authorities, i.e. was not a martyr — the VO's 'in other words, no martyrdom' is our inference, a fair one. 3) Origen attribution: 'These facts are related by Origen in the third volume of his Commentary on Genesis' closes HE 3.1; whether it covers the Thomas/Andrew allotments or only Peter/Paul is debated. The Origen commentary is lost. 4) Parthia vs India isn't a clean contradiction: Gondophares was Indo-Parthian (LRB: 'A Parthian prince'); hence gold. 5) DEATH MARKER — your call: 72 is Indian church tradition only (mosc.in: 'martyred and buried at Mylapur (near Madras) in AD 72'; LRB, Charles Nicholl, 'The Other Thomas', 2012). Alternative per the brief: {year: 30, label: 'LAST MENTION · Acts 1:13'}. If you switch, drop the VO's first sentence and the death cue. 6) Hollow: only Gondophares (46, within Thomas's lifetime) is hollow; John is post-72 so solid. Note the Peter example made all NT marks hollow (but 1 Peter solid), so the renderer's meaning of hollow should be checked. 7) John's date: earlychristianwritings gives 'Estimated Range of Dating: 90-120 A.D.'; Peter example said c. 90–100 — harmonise. 8) Available but unused: Gregory of Tours (before 590) reports a church at Thomas's first tomb in India (Mylapore); LRB: the bones were moved to Edessa 'around 230 to 250 AD'. Britannica and Iranica blocked fetches.",
   "hook": "Was Thomas really speared in India?"

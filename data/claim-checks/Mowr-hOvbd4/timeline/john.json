@@ -3,7 +3,7 @@
   "claimId": "c002",
   "shortSays": "John travelled to Ephesus. He survived being boiled in oil, was exiled to Patmos and was the only apostle to die of old age.",
   "style": "v3",
-  "verdict": "Ephesus and old age are real 2nd-century tradition; the oil is a story from c. 200; ‘only apostle’ is contradicted by early sources.",
+  "verdict": "Ephesus and old age are real 2nd-century tradition; the oil is a story from c. 200; ‘only apostle’ is challenged by a c. 175 list naming others not martyred.",
   "kicker": "Claim 2 · John",
   "title": "Every phrase, dated by its earliest source",
   "from": 30,
@@ -23,7 +23,7 @@
       "marks": [
         {
           "n": 1,
-          "year": 50,
+          "year": 54,
           "hollow": 1,
           "cue": "Galatians",
           "ref": {
@@ -127,7 +127,7 @@
       "cue": "old",
       "tier": "t3",
       "bar": 175,
-      "note": "Implied c. 175–180 · “old age” in Jerome, 392",
+      "note": "“Fell asleep at Ephesus” c. 190 · “old age” 392",
       "marks": [
         {
           "n": 8,
@@ -160,6 +160,18 @@
         },
         {
           "n": 10,
+          "year": 190,
+          "tier": "t2",
+          "cue": "Polycrates",
+          "ref": {
+            "kind": "c. 190 · via Eusebius, c. 324",
+            "name": "Polycrates of Ephesus, in Church History 5.24",
+            "about": "John, “who was both a witness and a teacher, who reclined upon the bosom of the Lord … He fell asleep at Ephesus.”",
+            "read": "newadvent.org/fathers/250105.htm"
+          }
+        },
+        {
+          "n": 11,
           "year": 392,
           "cue": "Jerome",
           "ref": {
@@ -178,19 +190,20 @@
       "note": "Others named; one source says John was killed",
       "marks": [
         {
-          "n": 11,
+          "n": 12,
           "year": 70,
           "tier": "t2",
           "cue": "Mark",
           "ref": {
-            "kind": "c. 70 · New Testament",
+            "kind": "c. 65–80 · New Testament",
             "name": "Mark 10:39",
             "about": "Jesus to James and John: “The cup that I drink you will drink.” Read by many critics as foretelling both brothers' martyrdom; James was killed c. 44 (Acts 12:2).",
             "read": "biblegateway.com · Mark 10:39; Acts 12:2"
-          }
+          },
+          "hollow": 1
         },
         {
-          "n": 12,
+          "n": 13,
           "year": 130,
           "cue": "Papias",
           "ref": {
@@ -201,21 +214,21 @@
           }
         },
         {
-          "n": 13,
-          "year": 170,
+          "n": 14,
+          "year": 175,
           "cue": "Heracleon",
           "ref": {
-            "kind": "c. 170 (est.) · quoted by Clement, c. 200",
+            "kind": "c. 170–180 (Wace, DCB) · quoted by Clement, c. 200",
             "name": "Heracleon, in Clement, Stromata 4.9",
-            "about": "Not every saved person died confessing before the authorities: “Of whom are Matthew, Philip, Thomas, Levi, and many others.”",
-            "read": "newadvent.org/fathers/02104.htm"
+            "about": "“For not all who are saved made the confession by mouth, among whom are Matthew, Philip, Thomas, Levi.” A Valentinian teacher; Levi may not be one of the Twelve.",
+            "read": "earlychristianwritings.com/text/heracleon.html · Fragment 50 · date: earlychristianwritings.com/info/heracleon-wace.html"
           }
         }
       ]
     }
   ],
-  "voiceover": "Paul's letter to the Galatians puts John in Jerusalem around fifty, and the New Testament never puts him in Ephesus. Justin, around one fifty-five, already calls the prophet John an apostle, and Irenaeus, around one eighty, has him living in Ephesus. The boiling oil first shows up with Tertullian, around two hundred, and he sets it in Rome. Revelation's author is a John on Patmos, but he never claims to be the apostle. Clement joins Patmos to Ephesus around two hundred, while Dionysius of Alexandria, in the two fifties, doubted it was the apostle at all. John's gospel mentions a rumor that this disciple would not die. The Acts of John, a second-century novel, has him lie down in a grave in peace. Irenaeus says he lived into Trajan's reign, and Jerome, in three ninety-two, says old age. But Mark has Jesus promise John his cup of suffering, Papias reportedly said he was killed, and Heracleon names other apostles who weren't martyred.",
-  "mcdowell": "John: “Improbable (3)” on McDowell's martyrdom scale; footnote: “While I believe John died a natural death.” https://www.equip.org/article/apostles-really-die-martyrs-faith",
+  "voiceover": "Paul's letter to the Galatians puts John in Jerusalem around fifty, and the New Testament never puts him in Ephesus. Justin, around one fifty-five, calls the prophet John an apostle, and Irenaeus, around one eighty, has him living in Ephesus. The boiling oil first shows up with Tertullian, around two hundred, set in Rome. Revelation's author is a John on Patmos, but never claims to be the apostle. Clement joins Patmos to Ephesus around two hundred, while Dionysius of Alexandria, in the two fifties, doubted it was the apostle. John's gospel mentions a rumor that this disciple would not die. The Acts of John, a second-century novel, has him lie down in a grave in peace. Irenaeus says he lived into Trajan's reign, Polycrates, around one ninety, says he fell asleep at Ephesus, and Jerome, in three ninety-two, says old age. But Mark has Jesus promise John his cup of suffering, Papias reportedly said he was killed, and Heracleon names other apostles who weren't martyred.",
+  "mcdowell": "John: “Improbable (3)” on McDowell's martyrdom scale; footnote: “While I believe John died a natural death.” https://www.equip.org/articles/apostles-really-die-martyrs-faith",
   "notes": "Death year 100 is the traditional date (Irenaeus 'until Trajan' = after 98; Jerome '68th year after the passion' ≈ 98–101); if the Papias/Philip of Side report is right he died much earlier — flag on screen as 'by tradition'. John the Elder: Papias (Eusebius HE 3.39.4) lists 'John' among the disciples AND 'the presbyter John'; Eusebius 3.39.6 notes 'two tombs in Ephesus, each … called John's' and suggests the Elder may have seen Revelation; Jerome (Illustrious Men 9, 18) repeats both. Many critical scholars think Ephesian 'John' traditions may stem from the Elder, not the son of Zebedee. Silence worth knowing (not plotted): Ignatius, To the Ephesians 12 (c. 110), praises Paul to the Ephesians and never mentions John (newadvent.org/fathers/0104.htm). Polycrates of Ephesus (c. 190, Eusebius HE 3.31 and 5.24) says John 'sleeps at Ephesus' but calls him 'a witness' (Greek martys) and a priest who 'wore the sacerdotal plate' — ambiguous between martyr and witness; I left it out of the marks for space. Origen (via HE 3.1, c. 230s): 'Asia to John, who … died at Ephesus.' Newadvent's Jerome translation says John returned 'under Pertinax' — almost certainly a translation slip for Nerva (Latin 'sub Nerva Pertinace'); I avoided quoting that bit. Papias date: CathEnc says 'between the years 115 and 140'; Philip of Side 'flourished in the beginning of the fifth century' (c. 430 is the usual estimate, not from a page I read); George Hamartolos (9th c.) repeats the report — I did not read a page for Hamartolos. Mark 10:39 dated c. 70 (standard; not from a page I read). Justin's Dialogue is set at Ephesus per Eusebius HE 4.18, so 'with us' hints at Ephesus, but Justin doesn't name the city in ch. 81 — I placed Justin in the Ephesus row as the first apostle identification; could move to Patmos row. Heracleon's Levi may be a separate person from Matthew (so not one of the Twelve). The ANF English of Stromata 4.9 drops a 'not' ('for all the saved have confessed…'); the sense, and the Greek, is 'not all'.",
   "hook": "Did John really survive boiling oil?"
 }

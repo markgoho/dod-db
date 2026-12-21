@@ -3,9 +3,9 @@
   "claimId": "c006",
   "shortSays": "Philip preached in Hierapolis in modern Turkey, where he was executed by crucifixion.",
   "style": "gap",
-  "verdict": "Hierapolis is early (c. 190), but may be the other Philip; the earliest witness says he died in peace.",
+  "verdict": "Hierapolis is early (c. 190), but may be the other Philip; the earliest witnesses don't call him a martyr.",
   "kicker": "Claim 6 · Philip",
-  "title": "Hierapolis, yes. Crucified? The early source says no",
+  "title": "Hierapolis, yes. Crucified? The early sources say no martyrdom",
   "from": 30,
   "to": 450,
   "ticks": [30, 100, 200, 300, 400],
@@ -25,14 +25,15 @@
         {
           "n": 1,
           "year": 85,
-          "tier": "t4",
+          "tier": "t2",
           "cue": "evangelist",
           "ref": {
             "kind": "c. 80–90 · New Testament",
             "name": "Acts 21:8–9",
             "about": "A different Philip: “Philip the evangelist, one of the seven … He had four unmarried daughters who had the gift of prophecy.” Hold on to those daughters.",
             "read": "biblegateway.com · Acts 21:8–9"
-          }
+          },
+          "hollow": 1
         },
         {
           "n": 2,
@@ -41,9 +42,10 @@
           "ref": {
             "kind": "c. 190 · via Eusebius, c. 324",
             "name": "Polycrates of Ephesus, letter to Victor",
-            "about": "“Philip, one of the twelve apostles, who fell asleep in Hierapolis; and his two aged virgin daughters.” Earliest Hierapolis witness, and he “fell asleep”: no execution.",
+            "about": "“Philip, one of the twelve apostles, who fell asleep in Hierapolis; and his two aged virgin daughters.” He calls others in this list “martyr”; not Philip.",
             "read": "newadvent.org/fathers/250105.htm · Church History 5.24"
-          }
+          },
+          "tier": "t2"
         },
         {
           "n": 3,
@@ -76,24 +78,24 @@
       "cue": "crucifixion",
       "tier": "t4",
       "bar": 375,
-      "note": "Natural death c. 190; hung head-down c. 375",
+      "note": "No martyr c. 175–190; hung head-down c. 375",
       "marks": [
         {
           "n": 2,
           "year": 190,
-          "tier": "t1",
+          "tier": "t2",
           "cue": "asleep"
         },
         {
           "n": 5,
-          "year": 200,
+          "year": 175,
           "tier": "t4",
           "cue": "Heracleon",
           "ref": {
-            "kind": "c. 145–180 · quoted by Clement, c. 200",
+            "kind": "c. 170–180 (Wace, DCB) · quoted by Clement, c. 200",
             "name": "Heracleon, in Clement, Stromata 4.9",
             "about": "“For not all who are saved made the confession by mouth, among whom are Matthew, Philip, Thomas, Levi.” Confession before rulers means martyrdom: Philip was not a martyr.",
-            "read": "earlychristianwritings.com/text/heracleon.html · frag. 50"
+            "read": "earlychristianwritings.com/text/heracleon.html · Fragment 50 · date: earlychristianwritings.com/info/heracleon-wace.html"
           }
         },
         {
@@ -107,12 +109,24 @@
             "about": "At Hierapolis the proconsul orders Philip “to be hanged, and his ankles to be pierced … and to be hanged head downwards, opposite the temple on a certain tree.”",
             "read": "newadvent.org/fathers/0818.htm"
           }
+        },
+        {
+          "n": 7,
+          "year": 450,
+          "tier": "t4",
+          "cue": "Hippolytus",
+          "ref": {
+            "kind": "undated · earliest copy 10th c. · shown at axis end",
+            "name": "Pseudo-Hippolytus, On the Twelve Apostles 5",
+            "about": "Philip “was crucified in Hierapolis with his head downward in the time of Domitian.” Date unknown; copies from the 10th c..",
+            "read": "newadvent.org/fathers/0524.htm · date: nasscal.com e-Clavis, Pseudo-Hippolytus of Thebes"
+          }
         }
       ]
     }
   ],
-  "voiceover": "Hierapolis is a fair call, and it's early. But first, Acts mentions another Philip, the evangelist, with four daughters who prophesied. Around one ninety, Bishop Polycrates names Philip one of the twelve, buried in Hierapolis with his daughters. A few years later, Proclus says four daughters, which sounds like the evangelist's family. So which Philip? Scholars still argue. In two thousand eleven, archaeologists found a tomb there honored by a church from the fourth or fifth century; that proves a cult, not whose bones. Now the crucifixion. Polycrates says Philip fell asleep, an ordinary death. Heracleon, quoted around two hundred, lists Philip among apostles who did not die as martyrs. Philip hanging upside down first appears in the Acts of Philip, a legend from the late three hundreds.",
-  "mcdowell": "5/10, “as plausible as not” (Sean McDowell, equip.org/article/apostles-really-die-martyrs-faith)",
+  "voiceover": "Hierapolis is a fair call, and it's early. But first, Acts mentions another Philip, the evangelist, with four daughters who prophesied. Around one ninety, Bishop Polycrates names Philip one of the twelve, buried in Hierapolis with his daughters. A few years later, Proclus says four daughters, which sounds like the evangelist's family. So which Philip? Scholars still argue. In two thousand eleven, archaeologists found a tomb there honored by a church from the fourth or fifth century; that proves a cult, not whose bones. Now the crucifixion. Polycrates says Philip fell asleep there, and though he calls others in his list martyrs, he doesn't call Philip one. Heracleon, around one seventy-five, lists Philip among apostles who did not die as martyrs. Philip hanging upside down first appears in the Acts of Philip, a legend from the late three hundreds. An undated list under Hippolytus's name also has him crucified head down.",
+  "mcdowell": "5/10, “as plausible as not” (Sean McDowell, equip.org/articles/apostles-really-die-martyrs-faith)",
   "notes": "Catholic Encyclopedia Philip (newadvent.org/cathen/11799a.htm): “Many modern historians believe that it was the deacon” buried at Hierapolis. Polycrates quoted from Eusebius 5.24 (‘fell asleep in Hierapolis’); Eusebius 3.31 gives the same letter as ‘sleeps in Hierapolis’. Tomb: BAS staff piece (biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-sites/tomb-of-apostle-philip-found/): church ‘built around the tomb in the fourth or fifth century’, martyrium early 5th c.; plotted at 400 (church), not 2011; identification is D'Andria's belief. Acts of Philip date: Christian History Institute (Alan S. Bandy, christianhistoryinstitute.org/magazine/article/ch156-partners-in-mission) ‘most likely’ 4th c.; e-Clavis gives none; plotted 375. Pseudo-Hippolytus (undated) also has Philip ‘crucified in Hierapolis with his head downward in the time of Domitian’ — not plotted. Heracleon: quoted from earlychristianwritings.com/text/heracleon.html (frag. 50: ‘For not all who are saved…’). The ANF/newadvent Stromata 4.9 text drops the ‘not’ (prints ‘for all the saved have confessed’), so do not cite newadvent for it. No marks are hollow: the NT name-list/tax-collector texts (c. 70–90) are not demonstrably from the apostle's lifetime and are not silences; set hollow on them if the Peter convention (NT = hollow) is preferred.",
   "hook": "Was Philip really crucified?"
 }

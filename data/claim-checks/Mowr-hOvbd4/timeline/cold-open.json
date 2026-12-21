@@ -3,7 +3,7 @@
   "claimId": "title",
   "shortSays": "12 Apostles. Only 1 Died of Old Age.",
   "style": "gap",
-  "verdict": "The NT records one apostle's death; the earliest list of apostles who died naturally names four, not one.",
+  "verdict": "The NT records one apostle's martyrdom; the earliest list of apostles who were not martyred names Matthew, Philip and Thomas.",
   "kicker": "The Title",
   "title": "Only one died of old age?",
   "from": 30,
@@ -18,7 +18,7 @@
       "phrase": "12 Apostles",
       "cue": "twelve",
       "tier": "t1",
-      "note": "NT records one death: James, c. 44",
+      "note": "NT records one martyrdom: James, c. 44",
       "marks": [
         {
           "n": 1,
@@ -27,7 +27,7 @@
           "ref": {
             "kind": "c. 80–90 · New Testament · event c. 44",
             "name": "Acts 12:2",
-            "about": "“He had James, the brother of John, killed with the sword.” The only apostle's death the New Testament narrates.",
+            "about": "“He had James, the brother of John, killed with the sword.” The only martyrdom of one of the Twelve that the New Testament narrates.",
             "read": "biblegateway.com · Acts 12:2 NRSVUE"
           }
         }
@@ -37,18 +37,18 @@
       "phrase": "Only 1 Died of Old Age",
       "cue": "only",
       "tier": "t4",
-      "bar": 170,
-      "note": "c. 170: four named who were not martyred",
+      "bar": 175,
+      "note": "c. 175: three apostles named as not martyrs",
       "marks": [
         {
           "n": 2,
-          "year": 170,
+          "year": 175,
           "cue": "Heracleon",
           "ref": {
-            "kind": "c. 170 (est.) · quoted by Clement, Stromata c. 200",
+            "kind": "c. 170–180 (Wace, DCB) · quoted by Clement, c. 200",
             "name": "Heracleon, in Clement, Stromata 4.9",
-            "about": "Not all the saved confessed before the authorities and died: “Of whom are Matthew, Philip, Thomas, Levi, and many others.”",
-            "read": "newadvent.org/fathers/02104.htm"
+            "about": "A Valentinian teacher, quoted by Clement: “For not all who are saved made the confession by mouth, among whom are Matthew, Philip, Thomas, Levi.”",
+            "read": "earlychristianwritings.com/text/heracleon.html · Fragment 50 · date: earlychristianwritings.com/info/heracleon-wace.html"
           }
         },
         {
@@ -59,13 +59,13 @@
           "ref": {
             "kind": "c. 190 · via Eusebius, c. 324",
             "name": "Polycrates of Ephesus, in Church History 3.31",
-            "about": "“Philip, one of the twelve apostles, who sleeps in Hierapolis.” No martyrdom; but he may be confusing him with Philip the evangelist.",
-            "read": "newadvent.org/fathers/250103.htm"
+            "about": "“Philip, one of the twelve apostles, who sleeps in Hierapolis.” Polycrates calls others “martyr”, not Philip; but he may mean Philip the evangelist.",
+            "read": "newadvent.org/fathers/250103.htm (3.31) · newadvent.org/fathers/250105.htm (5.24)"
           }
         },
         {
           "n": 4,
-          "year": 212,
+          "year": 210,
           "tier": "t3",
           "cue": "spears",
           "ref": {
@@ -78,8 +78,8 @@
       ]
     }
   ],
-  "voiceover": "The title says twelve apostles, and only one died of old age. The New Testament records exactly one apostle's death: James, the brother of John, killed by Herod around forty-four. Everything else comes later. And the earliest list we have points the other way. Around one seventy, a teacher named Heracleon, quoted by Clement of Alexandria around two hundred, says not everyone saved died confessing before the authorities, and names Matthew, Philip, Thomas and Levi. Around one ninety, Polycrates, bishop of Ephesus, says Philip of the twelve lies asleep in Hierapolis, with no martyrdom, though he may be mixing him up with Philip the evangelist. By the early two hundreds, the Acts of Thomas has Thomas killed with spears. The martyr stories grew over time. Even the Christian apologist Sean McDowell rates Matthew's and Philip's martyrdoms as plausible as not.",
-  "mcdowell": "Matthew, Philip (and Bartholomew, James son of Alphaeus, Thaddeus, Simon, Matthias): “As plausible as not (5)”; Thomas “More probable than not (7)”; John “Improbable (3)”. https://www.equip.org/article/apostles-really-die-martyrs-faith",
+  "voiceover": "The title says twelve apostles, and only one died of old age. The New Testament records exactly one apostle's martyrdom: James, the brother of John, killed by Herod around forty-four. Everything else comes later. And the earliest list we have points the other way. Around one seventy-five, a Valentinian teacher named Heracleon, quoted by Clement of Alexandria around two hundred, says not everyone saved died confessing before the authorities, and names Matthew, Philip, Thomas and Levi. Around one ninety, Polycrates, bishop of Ephesus, says Philip of the twelve lies asleep in Hierapolis, and, unlike others in his list, he doesn't call him a martyr, though he may be mixing him up with Philip the evangelist. By the early two hundreds, the Acts of Thomas has Thomas killed with spears. The martyr stories grew over time. Even the Christian apologist Sean McDowell rates Matthew's and Philip's martyrdoms as plausible as not.",
+  "mcdowell": "Matthew, Philip (and Bartholomew, James son of Alphaeus, Thaddeus, Simon, Matthias): “As plausible as not (5)”; Thomas “More probable than not (7)”; John “Improbable (3)”. https://www.equip.org/articles/apostles-really-die-martyrs-faith",
   "notes": "Death anchor 33 = start of the apostolic mission (crucifixion c. 30–33), since this row set is about the Twelve as a group; the axis just shows how far each source is from them. Heracleon date: no page I could read gave it (biblicaltraining/sacred-texts/studylight blocked); 170–180 is the usual secondary estimate (Wikipedia, Mead 1900), 145–180 sometimes cited — treat 'c. 170' as estimate. Stromata: CathEnc says the first books were written around the persecution of 202, Clement d. c. 215 → 'c. 200'. Caveats: (1) Heracleon was a Valentinian (gnostic) teacher, but Clement quotes him without disputing the list; (2) 'Levi' is listed separately from Matthew, so may not be one of the Twelve; (3) the ANF English drops a 'not' ('for all the saved have confessed…'), the sense is 'not all'; (4) Clement in the same chapter says the apostles 'suffered for the Churches which they founded' — not necessarily death. Polycrates' Philip has daughters, matching Philip the evangelist of Acts 21:8–9, so the apostle/evangelist conflation is widely suspected; the Acts of Philip (undated on nasscal e-Clavis, late antique) later has Philip die in Hierapolis after torture — I didn't plot it. Acts 12:2 placed at writing date (c. 80–90, standard estimate) to match the Peter file's convention; event was under Herod Agrippa I, d. 44. No early source besides Heracleon/Polycrates names another apostle dying naturally that I found.",
   "clip": {
     "start": 0,

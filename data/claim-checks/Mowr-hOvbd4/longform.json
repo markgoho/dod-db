@@ -17,8 +17,8 @@
   ],
   "scoreboard": {
     "kicker": "The scoreboard · 12 apostles",
-    "title": "One death is in the New Testament. The rest came later.",
-    "voiceover": "So how does the video hold up? Peter: an early martyr's death, with the famous details added centuries later. John: old age is an early tradition, but he wasn't the only one said to die that way. Thomas: India is possible, but the spear comes from a novel. Andrew: the X-shaped cross arrives more than a thousand years late. Bartholomew: three different deaths. Philip: the earliest witness says he died in peace. Matthew: the same witness says he was never martyred. Jude and Simon: Persia comes from a Latin legend. James the Greater: the video gets this one right. James the Lesser: wrong James. Matthias: silence for seven hundred years. Even Sean McDowell, an apologist whose book argues for these martyrdoms, rates most of them only as plausible as not. So, only one died of old age? The earliest list we have names four who weren't martyred.",
+    "title": "One martyrdom is in the New Testament. The rest came later.",
+    "voiceover": "So how does the video hold up? Peter: an early martyr's death, with the famous details added centuries later. John: old age is an early tradition, but he wasn't the only one said to die that way. Thomas: India is possible, but the spear comes from a novel. Andrew: the X-shaped cross arrives more than a thousand years late. Bartholomew: three different deaths. Philip: his earliest witness never calls him a martyr. Matthew: an early writer says he never confessed before the authorities. Jude and Simon: the trip to Persia comes from a Latin story written down around six hundred. James the Greater: the video gets this one right. James the Lesser: wrong James. Matthias: the stoning story turns up in the Middle Ages. Even Sean McDowell, an apologist whose book argues for these martyrdoms, rates most of them only as plausible as not. So, only one died of old age? The earliest list we have names several who were never martyred.",
     "tiles": [
       {
         "name": "Peter",
@@ -57,15 +57,15 @@
       },
       {
         "name": "Philip",
-        "label": "Earliest: died in peace",
-        "detail": "Polycrates c. 190 · Heracleon c. 170",
+        "label": "Not called a martyr",
+        "detail": "Polycrates c. 190 · Heracleon c. 170–180",
         "tier": "t4",
         "cue": "Philip"
       },
       {
         "name": "Matthew",
-        "label": "Earliest: not a martyr",
-        "detail": "The sword: Latin Passion, by c. 600",
+        "label": "Earliest: no martyrdom",
+        "detail": "Heracleon c. 170–180 · the sword: by c. 600",
         "tier": "t4",
         "cue": "Matthew"
       },
@@ -92,24 +92,36 @@
       },
       {
         "name": "Matthias",
-        "label": "No early source",
-        "detail": "Silent 700 years · stoning: no ancient text",
+        "label": "Stoning: medieval",
+        "detail": "Golden Legend, c. 1260 · nothing early",
         "tier": "t4",
         "cue": "Matthias"
       },
       {
         "name": "“Only one old age”",
-        "label": "Earliest list: four",
-        "detail": "Heracleon, c. 170: Matthew, Philip, Thomas, Levi",
+        "label": "Earliest list: several",
+        "detail": "Heracleon: Matthew, Philip, Thomas, Levi",
         "tier": "t4",
         "cue": "earliest"
       }
     ],
     "key": [
-      { "tier": "t1", "label": "Right" },
-      { "tier": "t2", "label": "Partly right" },
-      { "tier": "t3", "label": "Later tradition" },
-      { "tier": "t4", "label": "Contradicted or mixed up" }
+      {
+        "tier": "t1",
+        "label": "Right"
+      },
+      {
+        "tier": "t2",
+        "label": "Partly right"
+      },
+      {
+        "tier": "t3",
+        "label": "Later tradition"
+      },
+      {
+        "tier": "t4",
+        "label": "Contradicted or mixed up"
+      }
     ]
   },
   "end": {

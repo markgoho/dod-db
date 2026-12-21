@@ -3,15 +3,15 @@
   "claimId": "c011",
   "shortSays": "Matthias, chosen by lot to replace Judas, preached in Judea and was stoned to death.",
   "style": "gap",
-  "verdict": "Chosen by lot: right. Everything after: 8th-century and later, and contradictory",
+  "verdict": "Chosen by lot: right. Everything after: 8th-century and later, and contradictory; the stoning is medieval, c. 1260.",
   "kicker": "Claim 11 · Matthias",
   "title": "The New Testament never mentions Matthias again. Then:",
   "from": 30,
-  "to": 1750,
-  "ticks": [30, 400, 800, 1200, 1600],
+  "to": 1400,
+  "ticks": [30, 350, 700, 1050, 1400],
   "death": {
     "year": 33,
-    "label": "LAST MENTION · ACTS 1:26"
+    "label": "LAST MENTION · Acts 1:26"
   },
   "rows": [
     {
@@ -22,7 +22,6 @@
         {
           "n": 1,
           "year": 85,
-          "hollow": 1,
           "cue": "lot",
           "ref": {
             "kind": "c. 80–90 · New Testament",
@@ -36,8 +35,8 @@
     {
       "phrase": "preached … and died",
       "tier": "t3",
-      "bar": 1320,
-      "note": "Colchis, Britain, Sebastopolis: 8th–14th c.",
+      "bar": 750,
+      "note": "Colchis, Britain, Sebastopolis: 8th c. on",
       "marks": [
         {
           "n": 2,
@@ -46,8 +45,8 @@
           "ref": {
             "kind": "8th century",
             "name": "Pseudo-Epiphanius, apostle list",
-            "about": "Matthias “preached the gospel … in Outer Ethiopia and was martyred there by the Ethiopians at the port of Hyssos.”",
-            "read": "nasscal.com · e-Clavis: Pseudo-Epiphanius"
+            "about": "Matthias was “martyred there by the Ethiopians at the port of Hyssos.” Cath. Enc.: Hyssus is at “the mouth of the river Phasis”, i.e. Colchis.",
+            "read": "nasscal.com/e-clavis-christian-apocrypha/list-of-the-apostles-and-disciples-by-pseudo-epiphanius-of-salamis · newadvent.org/cathen/10066a.htm"
           }
         },
         {
@@ -63,12 +62,24 @@
         },
         {
           "n": 4,
+          "year": 1000,
+          "tier": "t4",
+          "cue": "Hippolytus",
+          "ref": {
+            "kind": "undated · earliest copy 10th c. · not in the Bible",
+            "name": "Pseudo-Hippolytus, On the Twelve Apostles 12",
+            "about": "Matthias “preached in Jerusalem, and fell asleep and was buried there.” Judea, yes; no martyrdom. Date unknown.",
+            "read": "newadvent.org/fathers/0524.htm · date: nasscal.com e-Clavis, Pseudo-Hippolytus of Thebes"
+          }
+        },
+        {
+          "n": 5,
           "year": 1320,
           "cue": "Nicephorus",
           "ref": {
             "kind": "14th century",
             "name": "Nicephorus Callistus, Church History 2.40",
-            "about": "Has him preach in Judea, then “Ethiopia (that is to say, Colchis)” and be crucified. The stoning in Jerusalem appears in no ancient text we could find.",
+            "about": "Has him preach in Judea, then “Ethiopia (that is to say, Colchis)” and be crucified. No stoning.",
             "read": "newadvent.org/cathen/10066a.htm"
           }
         }
@@ -77,25 +88,25 @@
     {
       "phrase": "was stoned to death",
       "tier": "t4",
-      "bar": 1700,
-      "note": "No ancient source found",
+      "bar": 1260,
+      "note": "First c. 1260 · no ancient source",
       "marks": [
         {
-          "n": 5,
-          "year": 1700,
-          "cue": "couldn't",
+          "n": 6,
+          "year": 1260,
+          "cue": "Golden",
           "ref": {
-            "kind": "1911, citing a 17th-c. historian",
-            "name": "Catholic Encyclopedia, “St. Matthias”",
-            "about": "Reports that “Matthias was stoned at Jerusalem by the Jews, and then beheaded”, citing only Tillemont (late 1600s). We found no ancient text that says it.",
-            "read": "newadvent.org/cathen/10066a.htm"
+            "kind": "c. 1260 · medieval saints' lives (from a Trier legend)",
+            "name": "Jacobus de Voragine, Golden Legend",
+            "about": "Matthias preaches “about Jerusalem”; the Jews stone him, then he is “slain with an axe after the manner of the Romans.” Medieval; no ancient source.",
+            "read": "christianiconography.info/goldenLegend/matthias.htm"
           }
         }
       ]
     }
   ],
-  "voiceover": "Chosen by lot to replace Judas? That's right. Acts, chapter one, tells us the lot fell on Matthias. And then the New Testament never mentions him again. Not once. The next stories about him turn up about seven hundred years later. A list attributed to Epiphanius has him martyred in Colchis, near the Black Sea. A list attributed to Dorotheus has him crucified in Britain, or, in its Latin copies, dying peacefully at Sebastopolis. By the fourteenth century, Nicephorus has him crucified again. And stoned to death in Judea, as this video says? We couldn't find that in any ancient source at all.",
-  "mcdowell": null,
-  "notes": "Stoning tradition: Catholic Encyclopedia cites only Tillemont (17th c.).",
+  "voiceover": "Chosen by lot to replace Judas? That's right. Acts, chapter one, tells us the lot fell on Matthias. And then the New Testament never mentions him again. Not once. The next stories about where he went and how he died turn up about seven hundred years later. A list attributed to Epiphanius has him martyred in Colchis, near the Black Sea. A list attributed to Dorotheus has him crucified in Britain, or, in its Latin copies, simply dying at Sebastopolis. An undated list under Hippolytus's name has him preach in Jerusalem and fall asleep there. By the fourteenth century, Nicephorus has him crucified. And stoned to death in Judea, as this video says? That comes from a medieval legend, retold in the Golden Legend around twelve sixty. No ancient source says it.",
+  "mcdowell": "“As plausible as not” (5) — equip.org/articles/apostles-really-die-martyrs-faith",
+  "notes": "Stoning tradition: Catholic Encyclopedia cites only Tillemont (17th c.). Applied review: the stoning is in the Golden Legend (c. 1260, from a Trier legend); the Catholic Encyclopedia's Tillemont citation (17th c.) is later. Pseudo-Hippolytus is undated (earliest Greek copy 10th c.), so \"seven hundred years\" refers to dated sources.",
   "hook": "Was Matthias really stoned to death?"
 }

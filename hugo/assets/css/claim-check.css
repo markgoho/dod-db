@@ -160,6 +160,21 @@
   color: var(--tan-900);
 }
 
+.claim-verdict--supported {
+  background: #4f7a4c;
+  color: var(--color-text-inverse);
+}
+
+.claim-verdict--partly {
+  background: var(--amber-300);
+  color: var(--tan-900);
+}
+
+.claim-verdict--later-tradition {
+  background: var(--rust-400);
+  color: var(--color-text-inverse);
+}
+
 .claim-verdict--fallacy {
   background: var(--tan-000);
   color: var(--tan-900);

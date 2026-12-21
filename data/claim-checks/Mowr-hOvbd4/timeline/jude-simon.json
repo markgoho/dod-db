@@ -3,11 +3,11 @@
   "claimId": "c008",
   "shortSays": "Jude, Thaddeus and Simon the Zealot went to Persia together and both gave their lives for Christ.",
   "style": "gap",
-  "verdict": "Jude and Thaddeus are probably one man; the Persia-together martyrdom is a Latin legend collected by c. 600.",
+  "verdict": "Jude and Thaddeus are probably one man; the Persia-together martyrdom comes from a Latin passion collected by c. 600.",
   "kicker": "Claim 8 · Jude & Simon",
   "title": "Three names, two men, one late legend",
   "from": 30,
-  "to": 950,
+  "to": 1100,
   "ticks": [30, 300, 600, 900],
   "death": {
     "year": 33,
@@ -27,11 +27,12 @@
           "year": 70,
           "cue": "Mark",
           "ref": {
-            "kind": "c. 70 · New Testament",
+            "kind": "c. 65–80 · New Testament",
             "name": "Mark 3:18; Matthew 10:3",
             "about": "Mark's list: “James son of Alphaeus, and Thaddaeus, and Simon the Cananaean.” Matthew copies it. No Jude.",
             "read": "biblegateway.com · Mark 3:18"
-          }
+          },
+          "hollow": 1
         },
         {
           "n": 2,
@@ -42,7 +43,8 @@
             "name": "Luke 6:16; Acts 1:13",
             "about": "Luke's list, same slot: “Simon, who was called the Zealot, and Judas son of James.” No Thaddaeus. Hence the usual view: one man, two names.",
             "read": "biblegateway.com · Luke 6:14–16"
-          }
+          },
+          "hollow": 1
         }
       ]
     },
@@ -83,7 +85,7 @@
       "cue": "both",
       "tier": "t4",
       "bar": 600,
-      "note": "Rival lists: natural deaths, a mix-up",
+      "note": "Rival lists: no martyrdom, and a mix-up",
       "marks": [
         {
           "n": 4,
@@ -92,21 +94,33 @@
         },
         {
           "n": 5,
-          "year": 180,
+          "year": 170,
           "tier": "t4",
           "cue": "Symeon",
           "ref": {
-            "kind": "c. 180 · Hegesippus via Eusebius, c. 324",
+            "kind": "c. 165–175 · Hegesippus via Eusebius, c. 324",
             "name": "Hegesippus, in Church History 3.32",
             "about": "A different Simon: Symeon son of Clopas, bishop of Jerusalem, crucified under Trajan “at the age of one hundred and twenty years.” Later lists merge him with the Zealot.",
             "read": "newadvent.org/fathers/250103.htm"
+          }
+        },
+        {
+          "n": 6,
+          "year": 1000,
+          "tier": "t4",
+          "cue": "Hippolytus",
+          "ref": {
+            "kind": "undated · earliest copy 10th c. · not in the Bible",
+            "name": "Pseudo-Hippolytus, On the Twelve Apostles 10–11",
+            "about": "Jude “fell asleep at Berytus”; “Simon the Zealot, the son of Clopas … fell asleep … at the age of 120 years.” No martyrdoms, and the Symeon merger.",
+            "read": "newadvent.org/fathers/0524.htm · date: nasscal.com e-Clavis, Pseudo-Hippolytus of Thebes"
           }
         }
       ]
     }
   ],
-  "voiceover": "Three names, but probably only two men. Thaddeus or Jude? Mark's list has Thaddeus; Luke's list, in the same slot, has Judas son of James. Most scholars think it's one man. After Acts, the Bible says nothing more about either. Persia? Eusebius, around three twenty, sends a Thaddeus to Edessa and calls him one of the seventy, not the twelve. The trip to Persia together first appears in a Latin Passion collected by about six hundred. Did both die for Christ? In that legend, yes: martyrdom at the hands of pagan priests. Rival stories muddy it. A bishop called Symeon, son of Clopas, was crucified at one hundred twenty, and later writers merged him with Simon. An undated list under Hippolytus's name has Jude and Simon both dying peacefully.",
-  "mcdowell": "5/10 for both Thaddeus and Simon the Zealot, “as plausible as not” (Sean McDowell, equip.org/article/apostles-really-die-martyrs-faith)",
+  "voiceover": "Three names, but probably only two men. Thaddeus or Jude? Mark's list has Thaddeus; Luke's list, in the same slot, has Judas son of James. Most scholars think it's one man. After Acts, the Bible says nothing more about either. Persia? Eusebius, around three twenty, sends a Thaddeus to Edessa and calls him one of the seventy, not the twelve. The trip to Persia together first appears in a Latin Passion collected by about six hundred. Did both die for Christ? In that legend, yes: martyrdom at the hands of pagan priests. Rival stories muddy it. A bishop called Symeon, son of Clopas, was crucified, Hegesippus says, at the age of one hundred twenty, and later writers merged him with Simon. An undated list under Hippolytus's name does exactly that, and has Jude and Simon both simply fall asleep.",
+  "mcdowell": "5/10 for both Thaddeus and Simon the Zealot, “as plausible as not” (Sean McDowell, equip.org/articles/apostles-really-die-martyrs-faith)",
   "notes": "Row 3 lists the reused n4 marker first so cues run in VO order. The Short's ‘both’ after naming three people fits Jude = Thaddeus. Catholic Encyclopedia Simon (newadvent.org/cathen/13796b.htm): Greeks say Simon preached ‘on the Black Sea, in Egypt, Northern Africa, and Britain’; Moses of Chorene: died in Iberia; Abyssinians: crucified as bishop of Jerusalem (the Symeon mix-up); Suanir ‘probably to be sought in Colchis’, not Persia. Catholic Encyclopedia Epistle of Jude (cathen/08542b.htm): ‘Most Catholic commentators identify Jude with the Judas Jacobi … also called Thaddeus’. John 14:22 ‘Judas (not Iscariot)’ also exists. Apostolic Histories: e-Clavis ‘compiled into a coherent collection in the late sixth or seventh century’; the Passion is not separately dated, so ‘by c. 600’. Pseudo-Hippolytus, On the Twelve Apostles: no composition date in any source I read (ANF/newadvent gives none; e-Clavis lists it as ‘Pseudo-Hippolytus of Thebes’, no date, MSS 13th/14th c.). Its year 900 is an arbitrary display slot; no row bar depends on it. Move or drop it. No marks are hollow: the NT name-list/tax-collector texts (c. 70–90) are not demonstrably from the apostle's lifetime and are not silences; set hollow on them if the Peter convention (NT = hollow) is preferred.",
   "hook": "Did Jude and Simon really die in Persia?"
 }

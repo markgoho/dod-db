@@ -12,8 +12,8 @@
     {
       "phrase": "Peter went to Rome",
       "tier": "t2",
-      "bar": 180,
-      "note": "Absent in 57 · said outright by c. 180",
+      "bar": 170,
+      "note": "Absent in 57 · said outright c. 170–180",
       "marks": [
         {
           "n": 1,
@@ -36,7 +36,8 @@
             "name": "1 Peter 5:13",
             "about": "“Your sister church in Babylon … sends you greetings.” Babylon was a code name for Rome; most critical scholars think a later writer used Peter's name.",
             "read": "bible.usccb.org · 1 Peter, introduction"
-          }
+          },
+          "hollow": 1
         },
         {
           "n": 3,
@@ -51,25 +52,36 @@
         },
         {
           "n": 4,
+          "year": 170,
+          "cue": "Dionysius",
+          "ref": {
+            "kind": "c. 165–175 · via Eusebius, c. 324",
+            "name": "Dionysius of Corinth, in Church History 2.25",
+            "about": "Writing to Rome: Peter and Paul “taught together in like manner in Italy, and suffered martyrdom at the same time.”",
+            "read": "newadvent.org/fathers/250102.htm · date: earlychristianwritings.com/dionysius.html"
+          }
+        },
+        {
+          "n": 5,
           "year": 180,
           "cue": "Irenaeus",
           "ref": {
             "kind": "c. 180",
             "name": "Irenaeus, Against Heresies 3.1",
-            "about": "“While Peter and Paul were preaching at Rome, and laying the foundations of the Church.” The first plain statement that Peter worked in Rome.",
+            "about": "“While Peter and Paul were preaching at Rome, and laying the foundations of the Church.”",
             "read": "newadvent.org/fathers/0103301.htm"
           }
         },
         {
-          "n": 5,
+          "n": 6,
           "year": 320,
           "tier": "t4",
           "cue": "Eusebius",
           "ref": {
             "kind": "c. 313–325",
             "name": "Eusebius, Church History 2.14",
-            "about": "Has Providence lead Peter to Rome under Claudius (41–54). Jerome later fixes it at 42, with a 25-year tenure. Scholars treat both as legend.",
-            "read": "newadvent.org/fathers/250102.htm"
+            "about": "Has Providence lead Peter to Rome under Claudius (41–54). Jerome later fixes it at “the second year of Claudius”, i.e. 42, with a 25-year tenure.",
+            "read": "newadvent.org/fathers/250102.htm · Jerome: newadvent.org/fathers/2708.htm"
           }
         }
       ]
@@ -77,17 +89,17 @@
     {
       "phrase": "He led the early church",
       "tier": "t2",
-      "note": "One of three “pillars”, not the head",
+      "note": "Acts' spokesman · one of three “pillars”",
       "marks": [
         {
-          "n": 6,
+          "n": 7,
           "year": 54,
           "hollow": 1,
           "cue": "pillars",
           "ref": {
             "kind": "c. 54–55 · New Testament",
             "name": "Galatians 2:9",
-            "about": "Paul, who knew him: “James and Cephas and John, who were acknowledged pillars.” In Acts 15 it is James who gives the ruling.",
+            "about": "Paul: “James and Cephas and John, who were acknowledged pillars.” Acts 1–12 makes Peter the spokesman; by Acts 15, James gives the ruling.",
             "read": "biblegateway.com · Galatians 2:9"
           }
         }
@@ -97,11 +109,11 @@
       "phrase": "and was crucified",
       "tier": "t2",
       "bar": 185,
-      "note": "Hinted c. 95 · stated c. 180–190",
+      "note": "Martyr c. 96 · the cross c. 185–200",
       "marks": [
         {
-          "n": 7,
-          "year": 95,
+          "n": 8,
+          "year": 90,
           "hollow": 1,
           "cue": "hints",
           "ref": {
@@ -112,7 +124,18 @@
           }
         },
         {
-          "n": 8,
+          "n": 9,
+          "year": 101,
+          "cue": "Clement",
+          "ref": {
+            "kind": "c. 96 (Cath. Enc.) · some date it earlier · Rome",
+            "name": "1 Clement 5",
+            "about": "Peter, “when he had at length suffered martyrdom, departed to the place of glory.” A martyr's death, about thirty years on; no cross, no place.",
+            "read": "newadvent.org/fathers/1010.htm · date: newadvent.org/cathen/04012c.htm"
+          }
+        },
+        {
+          "n": 10,
           "year": 185,
           "cue": "outright",
           "ref": {
@@ -120,6 +143,17 @@
             "name": "Acts of Peter",
             "about": "An anonymous story of Peter's adventures in Rome, never part of the New Testament. The first text to put Peter on a cross.",
             "read": "earlychristianwritings.com/text/actspeter.html"
+          }
+        },
+        {
+          "n": 11,
+          "year": 200,
+          "cue": "Tertullian",
+          "ref": {
+            "kind": "c. 200",
+            "name": "Tertullian, Prescription Against Heretics 36",
+            "about": "On Rome: “Where Peter endures a passion like his Lord's!” A cross implied, not described.",
+            "read": "newadvent.org/fathers/0311.htm"
           }
         }
       ]
@@ -131,7 +165,7 @@
       "note": "First in the Acts of Peter, c. 180–190",
       "marks": [
         {
-          "n": 8,
+          "n": 10,
           "year": 185,
           "cue": "upside"
         }
@@ -144,7 +178,7 @@
       "note": "Origen: no reason · Jerome: “unworthy”, 392",
       "marks": [
         {
-          "n": 9,
+          "n": 12,
           "year": 230,
           "tier": "t3",
           "cue": "Origen",
@@ -156,7 +190,7 @@
           }
         },
         {
-          "n": 10,
+          "n": 13,
           "year": 392,
           "cue": "Jerome",
           "ref": {
@@ -174,7 +208,7 @@
   "shortSays": "Peter went to Rome. He led the early church and was crucified upside down because he felt unworthy to die like his Lord.",
   "style": "v3",
   "verdict": "Mostly right on the death; the famous details are 120–330 years later",
-  "voiceover": "Take it one phrase at a time. Peter went to Rome. Paul's letter to the Romans, around fifty-seven, greets more than twenty people there by name, and Peter isn't one of them. First Peter calls Rome Babylon, but it was probably written decades later. Ignatius, around one ten, implies Peter taught the Romans. By one eighty, Irenaeus says Peter founded the church there. And the idea that he arrived in the year forty-two? That's Eusebius, three centuries on. He led the early church? Paul, writing in the fifties, calls him one of three pillars, alongside James and John. Crucified? John's gospel hints at it. The Acts of Peter, around one eighty, says it outright, and that same book turns him upside down. Origen, around two thirty, says Peter asked for it, but gives no reason. The reason this video gives, that he felt unworthy to die like his Lord, first appears in Jerome, in three ninety-two. More than three hundred years after Peter died.",
-  "mcdowell": null,
+  "voiceover": "Take it one phrase at a time. Peter went to Rome. Paul's letter to the Romans, around fifty-seven, greets more than twenty people there by name, and Peter isn't one of them. First Peter calls Rome Babylon, but it was probably written decades later. Ignatius, around one ten, implies Peter taught the Romans. Around one seventy, Dionysius of Corinth says Peter and Paul taught in Italy, and by one eighty Irenaeus has them founding the church in Rome. Arriving early, under Claudius? That's Eusebius, three centuries on. He led the early church? Acts makes him the spokesman, but Paul calls him one of three pillars. Crucified? John's gospel hints at a violent death, and First Clement, around ninety-six, calls him a martyr. The Acts of Peter, around one eighty-five, puts him on a cross outright, Tertullian echoes it, and the Acts turns him upside down. Origen, around two thirty, says Peter asked for it, but gives no reason. Feeling unworthy first appears in Jerome, in three ninety-two, three centuries after Peter died.",
+  "mcdowell": "Highest possible probability (9–10) — equip.org/articles/apostles-really-die-martyrs-faith",
   "hook": "Was Peter really crucified upside down?"
 }
