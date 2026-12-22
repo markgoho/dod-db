@@ -81,7 +81,7 @@ Pipeline orchestrated by `src/pipeline/youtube-processor.ts`:
 - After the push, check the deploy with `gh run list --limit 1` before calling anything live.
 - Check a deployed page at `https://dod-db-a9c10.web.app/<path>`, not the production domain, which counts scripted visits in its analytics. Links written for people still use the production URL.
 - Last, stop any worktree preview server and return the session to the main checkout on `trunk`.
-- Follow-on work gets a GitHub issue in the same session, linked from its parent. Never hand it off as a name or a brief in a comment.
+- Extra work you notice: if it is tiny and in files you are already changing, fix it now. Otherwise search the open issues first and add to a match; file a new issue, linked from its parent, only if the work is worth doing. Never hand it off as a name or a brief in a comment.
 
 **Reports**
 
