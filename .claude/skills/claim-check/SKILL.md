@@ -49,7 +49,7 @@ In YouTube Studio, read the channel name on screen before anything is uploaded: 
 
 - Title: `Fact-Checking <speaker> on <show>: <N> Claims` (name and show first, under 70 characters).
 - Description: the `.description.txt` text. Sources don't fit in YouTube's 5,000 characters; they live on the site page it links to.
-- Thumbnail: `bun run src/scripts/claim-check-art.ts thumbnail <id> --at=<seconds>` (an untouched frame with our text; never an AI-redrawn face). Studio's thumbnail input rejects files set by the browser tool: the user uploads it.
+- Thumbnail: `bun run src/scripts/claim-check-art.ts thumbnail <id> --at=<seconds>` (an untouched frame with our text; never an AI-redrawn face). The browser tool's file_upload sets it in Studio (Details → Thumbnail file input, then Save) when the PNG is under 10 MB and sits in the scratchpad or a worktree; Downloads paths are refused.
 - Not made for kids, no paid promotion, AI use: No (the footage is real and unaltered), Education, English, remixing off, automatic concepts and places off.
 - Visibility: Private, until the site page is live.
 
