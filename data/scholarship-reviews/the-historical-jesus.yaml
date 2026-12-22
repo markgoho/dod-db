@@ -163,6 +163,12 @@ triggers:
       owner: "",
       note: "“this” = Jesus's baptism by John. Speaker was Dan Beecher because the Transcript's labels were swapped; #120 fixed them (audio-checked) and the Speaker is now Dan McClellan. Second pass 2026-11-23: verified.",
     }
+  193@00:19:57:
+    {
+      agent: pass,
+      owner: "",
+      note: "Added by process-next-episode (Ep 193), statement details. Substring of the 00:19:57.000 Dan McClellan turn in data/transcripts/2026-12-13-what-child-is-this-its-john.txt; speaker and text matched by script. Left off before it: the mention of the James McGrath episode. Hedges kept (“probably” twice). Left off after it: the question how a Gospel writer accounts for that. Read 00:17:54 to 00:22:56. Bears on the statement’s tie between Jesus and John the Baptist; does not contradict the baptism claim. Pass.",
+    }
 rules:
   publish-rule:
     {

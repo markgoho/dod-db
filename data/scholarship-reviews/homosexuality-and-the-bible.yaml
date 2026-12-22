@@ -527,6 +527,12 @@ triggers:
       owner: "",
       note: "First pass 2026-11-25: re-matched by script at timestamp and speaker (full turn), verbatim; read the turns about two minutes either side; hedges kept. Second pass 2026-11-25: re-matched by script; read two minutes either side. Flag: the trimmed claim stops before “She was haughty and did abominable things”, which the following turns discuss; not a hedge on the claim, triggers file not edited.",
     }
+  193@00:54:18:
+    {
+      agent: pass,
+      owner: "",
+      note: "Added by process-next-episode (Ep 193), statement leviticus. Substring of the 00:54:18.760 Dan McClellan turn in data/transcripts/2026-12-13-what-child-is-this-its-john.txt; speaker and text matched by script. Left off after it: his own thesis (“I think there’s a case to make”) that the disgust is socially generated. Read 00:52:21 to 00:57:01. Lists what the sexual laws of Leviticus 18 and 20 cover and the land vomiting people out, both in the statement; no hedge bears on the quoted part. Pass.",
+    }
 rules:
   publish-rule:
     {

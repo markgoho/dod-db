@@ -10351,6 +10351,16 @@ export const tagVocabulary: TagDefinition[] = [
     addedInEpisode: 192,
     episodes: [192],
   },
+  {
+    canonical: "Magnificat",
+    variations: ["Song of Mary", "Canticle of Mary"],
+    category: "literature",
+    description:
+      "A biblical canticle in Luke 1:46-55, traditionally attributed to Mary, praising God for lifting up the lowly and bringing down the powerful.",
+    status: "proposed",
+    addedInEpisode: 193,
+    episodes: [193],
+  },
 ];
 
 export function getAllSearchableTerms(

@@ -5968,8 +5968,8 @@
       "original": "taking issue",
       "corrected": "Taking Issue",
       "category": "capitalization",
-      "totalOccurrences": 23,
-      "episodeCount": 9,
+      "totalOccurrences": 26,
+      "episodeCount": 10,
       "episodes": [
         "t40eXH29l-8",
         "Zpp6qUqrins",
@@ -5979,7 +5979,8 @@
         "164229960",
         "166129945",
         "169390253",
-        "174720548"
+        "174720548",
+        "178107628"
       ],
       "examples": [
         "\"our segment taking issue. We're going\"",
@@ -5995,7 +5996,7 @@
       "episodeIds": ["t40eXH29l-8", "t40eXH29l-8", "Zpp6qUqrins"],
       "confidence": 85,
       "firstSeen": "2026-01-18T17:02:51.228Z",
-      "lastSeen": "2026-11-15T13:49:55.514Z",
+      "lastSeen": "2026-12-22T15:52:03.118Z",
       "status": "approved",
       "reviewedAt": "2026-04-03T01:40:37.949Z",
       "reviewedBy": "UI Review"
@@ -10117,5 +10118,5 @@
       "status": "pending"
     }
   },
-  "lastUpdated": "2026-12-12T22:08:46.575Z"
+  "lastUpdated": "2026-12-22T15:52:03.118Z"
 }

@@ -34847,5 +34847,240 @@
         "mentions": 2
       }
     ]
+  },
+  {
+    "videoId": "178107628",
+    "audioUrl": "https://www.patreon.com/api/rss/u/7jEISTZJGt74MZiCm1DWXkobEEQlIAZ7/e/178107628.mp3?sig=x8K8HVpq0zB-2a1VrvFq6XQbJU7rcT5kZ4Nkb5FUm0E%3D",
+    "title": "What Child Is This? (It's John)",
+    "publishedAt": "2026-12-13T09:40:01.000Z",
+    "processedAt": "2026-12-22T15:49:21.072Z",
+    "transcriptPath": "data/transcripts/2026-12-13-what-child-is-this-its-john.txt",
+    "tags": [
+      {
+        "tag": "Dead Sea Scrolls",
+        "mentions": 1
+      },
+      {
+        "tag": "Maccabean Revolt",
+        "mentions": 1
+      },
+      {
+        "tag": "Ritual Purity",
+        "mentions": 4
+      },
+      {
+        "tag": "Deuteronomy",
+        "mentions": 1
+      },
+      {
+        "tag": "Holy Spirit",
+        "mentions": 1
+      },
+      {
+        "tag": "Septuagint",
+        "mentions": 1
+      },
+      {
+        "tag": "Jerusalem",
+        "mentions": 2
+      },
+      {
+        "tag": "Bethlehem",
+        "mentions": 1
+      },
+      {
+        "tag": "Pharisees",
+        "mentions": 1
+      },
+      {
+        "tag": "Sadducees",
+        "mentions": 1
+      },
+      {
+        "tag": "Christmas",
+        "mentions": 1
+      },
+      {
+        "tag": "Jeremiah",
+        "mentions": 1
+      },
+      {
+        "tag": "Nazareth",
+        "mentions": 1
+      },
+      {
+        "tag": "Galilee",
+        "mentions": 1
+      },
+      {
+        "tag": "Judaism",
+        "mentions": 6
+      },
+      {
+        "tag": "Essenes",
+        "mentions": 1
+      },
+      {
+        "tag": "YHWH",
+        "mentions": 4
+      },
+      {
+        "tag": "Qumran",
+        "mentions": 1
+      },
+      {
+        "tag": "Origen",
+        "mentions": 1
+      },
+      {
+        "tag": "Moses",
+        "mentions": 3
+      },
+      {
+        "tag": "John the Baptist",
+        "mentions": 18
+      },
+      {
+        "tag": "Pontius Pilate",
+        "mentions": 1
+      },
+      {
+        "tag": "Second Temple period",
+        "mentions": 2
+      },
+      {
+        "tag": "Virgin Birth",
+        "mentions": 1
+      },
+      {
+        "tag": "Theophilus",
+        "mentions": 2
+      },
+      {
+        "tag": "Elizabeth",
+        "mentions": 18
+      },
+      {
+        "tag": "Salvation",
+        "mentions": 2
+      },
+      {
+        "tag": "Irenaeus",
+        "mentions": 1
+      },
+      {
+        "tag": "Flavius Josephus",
+        "mentions": 1
+      },
+      {
+        "tag": "Homosexuality",
+        "mentions": 2
+      },
+      {
+        "tag": "Gabriel",
+        "mentions": 6
+      },
+      {
+        "tag": "Baptism",
+        "mentions": 1
+      },
+      {
+        "tag": "Samuel",
+        "mentions": 3
+      },
+      {
+        "tag": "Isaiah",
+        "mentions": 1
+      },
+      {
+        "tag": "David",
+        "mentions": 2
+      },
+      {
+        "tag": "Aaron",
+        "mentions": 1
+      },
+      {
+        "tag": "Angel",
+        "mentions": 23
+      },
+      {
+        "tag": "Luke",
+        "mentions": 5
+      },
+      {
+        "tag": "Magi",
+        "mentions": 1
+      }
+    ],
+    "segments": [
+      {
+        "type": "intro",
+        "startTimestamp": "[00:00:00.000]",
+        "endTimestamp": "[00:02:34.470]",
+        "confidence": "verified",
+        "detectionMethod": "audio"
+      },
+      {
+        "type": "chapter-and-verse",
+        "startTimestamp": "[00:02:34.470]",
+        "endTimestamp": "[00:35:48.457]",
+        "confidence": "verified",
+        "detectionMethod": "pattern",
+        "topicLabel": "Luke 1",
+        "summary": "John the Baptist's miraculous birth and its parallels to Jesus"
+      },
+      {
+        "type": "taking-issue",
+        "startTimestamp": "[00:35:48.457]",
+        "endTimestamp": "[01:00:35.300]",
+        "confidence": "verified",
+        "detectionMethod": "manual",
+        "topicLabel": "Ritual Purity",
+        "summary": "Whether Luke 2:22 makes the newborn Jesus ritually impure"
+      },
+      {
+        "type": "outro",
+        "startTimestamp": "[01:00:35.300]",
+        "endTimestamp": "[01:02:02.803]",
+        "confidence": "verified",
+        "detectionMethod": "manual"
+      }
+    ],
+    "speakers": ["Dan Beecher", "Dan McClellan"],
+    "episodeNumber": 193,
+    "scriptures": [
+      {
+        "book": "Leviticus",
+        "references": [
+          "Leviticus",
+          "Leviticus 12",
+          "Leviticus 12:1",
+          "Leviticus 18",
+          "Leviticus 20"
+        ],
+        "mentions": 10
+      },
+      {
+        "book": "Luke",
+        "references": ["Luke", "Luke 1", "Luke 2:22"],
+        "mentions": 9
+      },
+      {
+        "book": "1 Samuel",
+        "references": ["1 Samuel"],
+        "mentions": 1
+      },
+      {
+        "book": "Malachi",
+        "references": ["Malachi 3"],
+        "mentions": 1
+      },
+      {
+        "book": "Mark",
+        "references": ["Mark"],
+        "mentions": 1
+      }
+    ]
   }
 ]

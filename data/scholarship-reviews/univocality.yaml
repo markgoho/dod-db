@@ -466,6 +466,12 @@ triggers:
       owner: "",
       note: "Added by process-next-episode (Ep 192), statement gospels. Substring of the 00:24:35.490 Dan McClellan turn in data/transcripts/2026-12-06-the-12-ish-claims-of-mythmas.txt (the turn opens “Yeah.”, left off); speaker and text matched by script. Read 00:19:21 to 00:26:42: the next McClellan turns spell out the Bethlehem/Nazareth difference and call the accounts “entirely irreconcilable”; no hedge dropped. Bears on the statement's Matthew/Luke birth-story example. Pass.",
     }
+  193@00:50:14:
+    {
+      agent: pass,
+      owner: "",
+      note: "Added by process-next-episode (Ep 193), statement hebrew-bible. Substring of the 00:50:14.460 Dan McClellan turn in data/transcripts/2026-12-13-what-child-is-this-its-john.txt; speaker and text matched by script. Substring from the middle of the turn; around it is his hedged opinion on when these laws were enforced, which the quote does not carry. Read 00:47:57 to 00:52:19. Agrees with the statement’s report that the legal materials contradict one another (Hayes). Pass.",
+    }
 rules:
   publish-rule:
     {

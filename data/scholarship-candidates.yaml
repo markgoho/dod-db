@@ -58,13 +58,18 @@ subjects:
         gospels were written,
         anonymous gospel,
       ]
+    triggers:
+      - episode: 193
+        speaker: "Dan McClellan"
+        timestamp: "00:06:56.920"
+        text: "And that's probably not true since we know that, that Luke is probably, as we discussed in our pregame, that the Luke had Matthew and Matthew had Mark. And so they were relying on each other. And if Mark is your, like, if you, if Matthew is your source and Mark is Matthew's source, you're not going all the way back to the beginning. You're going to 40 years after Jesus died."
 
   - slug: pentateuch-authorship
     subject: "Who wrote the Pentateuch"
     status: candidate
     core: "Moses did not write the Pentateuch; it has more than one author and took shape in the mid-first millennium BCE."
     basis: "Inventory rank 7: 7 Episodes, 15 claims; 5 asserted without a marker, 5 from Guest Speakers."
-    notes: "The show flags the source model itself as contested (Ep 22, Ep 187)."
+    notes: "The show flags the source model itself as contested (Ep 22, Ep 187). Ep 193 is about Leviticus 12 and the Holiness Code (H), not the Pentateuch as a whole."
     watch:
       [
         documentary hypothesis,
@@ -84,6 +89,11 @@ subjects:
         source critic*,
         supplementary model,
       ]
+    triggers:
+      - episode: 193
+        speaker: "Dan McClellan"
+        timestamp: "00:48:30.350"
+        text: "Either Second Temple or just before. So the, maybe the, the Persian period, maybe the exilic period. But this is probably, I believe Leviticus 12 is probably H, which is the Holiness Code, which is kind of a subset of P, the priestly stratum. And, and so the Holiness Code is, is basically taking it's people, members of the priestly class saying wait a minute, we got to figure all this out in a lot more detail."
 
   - slug: israelite-origins-and-the-conquest
     subject: "Israel's origins and the conquest of Canaan"
@@ -259,7 +269,15 @@ subjects:
         speaker: "Dan McClellan"
         timestamp: "00:18:30.600"
         text: "And this is what the majority of scholars agree that you can look in the, the Jewish Study Bible, the JPS Tanakh, you can look in a variety of different critical commentaries. The majority of them are going to say, yeah, this is probably two names, each name being a sentence saying something about God. The last thing they're going to say is this is about Jesus and this is labeling Jesus the mighty God."
-    notes: "Includes Isaiah 7:14. Ep 192 adds Isaiah 9:6 (a symbolic throne name for a king born in Isaiah's day, not Jesus; 00:12:47, 00:18:30), the other Christmas prophecy text."
+      - episode: 193
+        speaker: "Dan McClellan"
+        timestamp: "00:21:00.700"
+        text: "And so I think this is a way to, to account for that, to say, well, here's how it actually happened. This was all ordained from the beginning and John the Baptist was always second fiddle."
+      - episode: 193
+        speaker: "Dan McClellan"
+        timestamp: "00:21:48.920"
+        text: "It's not necessarily a virgin birth. Right. That is, that is preserved for Jesus."
+    notes: "Includes Isaiah 7:14. Ep 192 adds Isaiah 9:6 (a symbolic throne name for a king born in Isaiah's day, not Jesus; 00:12:47, 00:18:30), the other Christmas prophecy text. Ep 193 adds Luke 1: John the Baptist's birth story as a way to rank Jesus above him; whether Luke 1–2 is a later addition is logged under statements (new-testament-later-additions)."
 
   - slug: asherah
     subject: "Asherah and Yahweh's consort"
@@ -528,6 +546,39 @@ subjects:
         speaker: "Dan McClellan"
         timestamp: "00:42:44.480"
         text: "It's not a Christmas tree. It is. It is a divine image."
+
+  - slug: ritual-purity
+    subject: "Ritual purity, and Jesus's place in it"
+    status: candidate
+    core: "Ritual impurity in the Bible is not sin; Jesus worked within the purity system of his day rather than rejecting it."
+    basis: "Ep 193, process-next-episode"
+    notes: "Ep 193 (Taking Issue on Luke 2:22, “their purification”): McClellan follows Matthew Thiessen that the newborn Jesus was likely understood as ritually impure alongside Mary (Leviticus 12). He also holds, as his own opinion, that these laws were not widely enforced until the Hasmonean period (00:50:14; suggested for the Timeline on #108)."
+    watch:
+      [
+        ritual purity,
+        ritual impurity,
+        ritually impure,
+        ritually unclean,
+        ritually clean,
+        purity law*,
+        "Leviticus 12",
+      ]
+    leads:
+      - "Matthew Thiessen, “Luke 2:22, Leviticus 12, and Parturient Impurity”, Novum Testamentum (2012): argues that “their purification” includes the newborn; named by McClellan (Ep 193 00:36:43); not read."
+      - "Matthew Thiessen, Jesus and the Forces of Death: The Gospels' Portrayal of Ritual Impurity within First-Century Judaism: Jesus within, not against, the purity system; named by McClellan (Ep 193 00:52:21); not read."
+    triggers:
+      - episode: 193
+        speaker: "Dan McClellan"
+        timestamp: "00:40:50.550"
+        text: "And so ritual impurity does not mean anyone has done anything wrong. It does not mean anyone has sinned. It does not mean anyone is in need of forgiveness."
+      - episode: 193
+        speaker: "Dan McClellan"
+        timestamp: "00:44:58.970"
+        text: "in light of all these considerations that the newborn child has to wait that same amount of time that the woman does before it can be circumcised, it sure makes sense that they likely would have understood the child to be ritually impure. Doesn't mean immoral, doesn't mean there is sin, but at least ritually impure."
+      - episode: 193
+        speaker: "Dan McClellan"
+        timestamp: "00:52:21.760"
+        text: "In, in that book, Matt goes over a bunch of different features of Jesus's take on ritual impurity that have commonly been been dismissed as Jesus rejecting the system of ritual impurity. And Matt goes, no, no. Jesus was asserting a specific system of ritual impurity that was more in line with the Judaism of that day than we realize."
 
 statements:
   - page: 1-enoch-the-watchers-and-the-nephilim
@@ -884,3 +935,27 @@ statements:
         timestamp: "00:50:25.630"
         text: "I don't think I've seen that argument from anybody. I rarely ever see any scholar suggest that. That Jesus is a part of creation in Colossians 1:15."
     notes: "McClellan's own reading against the majority (Ep 191 Taking Issue); he says he rarely sees a scholar argue it and plans a paper. A statement needs 2+ Scholarly sources on the majority reading and any dissent. Logged by process-next-episode, Ep 191."
+  - page: new-testament-later-additions
+    question: "Were the first two chapters of Luke added later?"
+    triggers:
+      - episode: 193
+        speaker: "Dan McClellan"
+        timestamp: "00:07:48.820"
+        text: "But we're going to have the exact same thing happen at the beginning of chapter three, in the 15th year of the reign of Tiberius Caesar, when Pontius Pilate was governor of Judea, and on and on, which has led some scholars. And I'm interested in this theory. It makes sense to me, suggests that the first two chapters were actually added secondarily to the gospel."
+      - episode: 193
+        speaker: "Dan McClellan"
+        timestamp: "00:35:07.950"
+        text: "if these two chapters were written by someone who was not the author of the rest of the Gospel of Luke, maybe they were a little sloppier"
+    notes: "Hedged: “some scholars”, “I'm interested in this theory”. Logged by process-next-episode, Ep 193."
+  - page: new-testament-later-additions
+    question: "Did Mary or Elizabeth sing the Magnificat (Luke 1:46)?"
+    triggers:
+      - episode: 193
+        speaker: "Dan McClellan"
+        timestamp: "00:26:53.500"
+        text: "There are a handful of manuscripts that have Elizabeth. And. And I don't think anyone takes seriously the notion that this was what was originally in the passage."
+      - episode: 193
+        speaker: "Dan McClellan"
+        timestamp: "00:28:59.000"
+        text: "I, I think most likely Mary is, well, at least Mary is widely agreed to be more original, and that's what the manuscript evidence bears out."
+    notes: "A variant reading rather than an added passage, so it may not fit the page. At 00:28:12 he allows that the earliest text may have named neither. Logged by process-next-episode, Ep 193."

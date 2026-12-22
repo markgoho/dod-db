@@ -794,6 +794,18 @@ triggers:
       owner: "",
       note: "First pass 2026-11-26: matched by script at timestamp and speaker, verbatim; read the turns about two minutes either side; hedges kept. Subject Jesus' exorcisms. Second pass 2026-11-26: re-read at timestamp and speaker with about two minutes either side; verbatim; hedges checked; subject on the page; verified.",
     }
+  193@00:12:39:
+    {
+      agent: pass,
+      owner: "",
+      note: "Added by process-next-episode (Ep 193), statement angel-of-the-lord. Substring of the 00:12:39.650 Dan McClellan turn in data/transcripts/2026-12-13-what-child-is-this-its-john.txt; speaker and text matched by script. Follows “Yes, it is the messenger of Adonai.” Left off after it: the Greek and Hebrew definite-article explanation. Read 00:10:32 to 00:15:26; no hedge follows. The speaker gives the interpolation reading as his own, one of the three readings the statement reports; he claims no consensus, so it takes a side rather than contradicting the statement. Pass.",
+    }
+  193@00:14:29:
+    {
+      agent: pass,
+      owner: "",
+      note: "Added by process-next-episode (Ep 193), statement angel-of-the-lord. Substring of the 00:14:29.290 Dan McClellan turn in data/transcripts/2026-12-13-what-child-is-this-its-john.txt; speaker and text matched by script. “That” is the notion, in the sentence before, that the appearance of an angel of the Lord is terrifying. Left off after it: the New Testament step (any angel terrifies). Read 00:10:32 to 00:16:33; no hedge dropped. Same reading as 193@00:12:39, applied to why the angel frightens people; it takes a side the statement reports. Pass.",
+    }
 rules:
   publish-rule:
     {
