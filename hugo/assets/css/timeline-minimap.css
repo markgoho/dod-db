@@ -172,6 +172,89 @@
   position-area: none;
 }
 
+/* ---------- The popover's head, and on a phone its list ---------- */
+
+.timeline-minimap__head,
+.timeline-minimap__list {
+  display: none;
+}
+
+.timeline-minimap__map:popover-open {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.timeline-minimap__map:popover-open > .timeline-minimap__head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.timeline-minimap__head > p {
+  margin: 0;
+}
+
+.timeline-minimap__list,
+.timeline-minimap__list ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* The strip's dots are too small to touch, and unnamed without hover: names instead. */
+@media (width < 47rem) {
+  .timeline-minimap__map:popover-open {
+    inline-size: calc(100dvw - 2 * var(--space-s));
+  }
+
+  .timeline-minimap__map:popover-open > .timeline-minimap__strip {
+    display: none;
+  }
+
+  .timeline-minimap__map:popover-open > .timeline-minimap__list {
+    align-content: start;
+    display: grid;
+    gap: var(--space-s);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.timeline-minimap__list a {
+  color: var(--color-text-main);
+  display: block;
+  font-size: var(--step--1);
+  padding: var(--space-2xs);
+  text-decoration: none;
+}
+
+.timeline-minimap__list a:hover {
+  text-decoration: underline;
+}
+
+.timeline-minimap__list a:focus-visible {
+  outline: var(--border-width-sm) solid var(--color-action);
+  outline-offset: calc(-1 * var(--border-width-sm));
+}
+
+.timeline-minimap__list .timeline-minimap__list-era {
+  background: var(--tan-100);
+  font-weight: var(--font-weight-bold);
+}
+
+.timeline-minimap__list a[aria-current] {
+  background: var(--color-accent);
+}
+
+.timeline-minimap__list-date {
+  color: var(--color-text-muted);
+  display: block;
+  font-weight: normal;
+}
+
+.timeline-minimap__list a[aria-current] > .timeline-minimap__list-date {
+  color: inherit;
+}
+
 /* ---------- Wide: a fixed rail in the inline-start gutter ---------- */
 
 /*
@@ -255,7 +338,7 @@
     }
 
     .timeline-axis {
-      padding-block-end: 75dvh;
+      --axis-pad: 75dvh;
     }
 
     .timeline-minimap {
@@ -437,8 +520,8 @@
     for 8px dots.
   */
   --era-label-width: min(5 * var(--space-s), 6rem);
-  /* The period gutter (#255), beside the years: its names on one line. */
-  --period-room: 4.5rem;
+  /* The period gutter (#255): in the popover only the temple stripe, as the era labels already name the periods. */
+  --period-room: var(--space-2xs);
 
   anchor-name: --timeline-minimap-strip;
   background: var(--tan-000);
@@ -504,8 +587,12 @@
   display: none;
 }
 
-/* An era too short for its label (timeline-minimap.ts, data-unfit) keeps its link, not its text (#256). */
-.timeline-minimap__band[data-unfit] .timeline-minimap__era > * {
+/* An era too short for its label (timeline-minimap.ts, data-unfit) drops its dates; one too short for its name keeps only its link (#256). */
+.timeline-minimap__band[data-unfit="dates"] .timeline-minimap__suffix {
+  display: none;
+}
+
+.timeline-minimap__band[data-unfit="all"] .timeline-minimap__era > * {
   visibility: hidden;
 }
 
@@ -985,6 +1072,13 @@
     top: 0;
     width: calc(var(--period-room) - 4px);
     writing-mode: vertical-rl;
+  }
+}
+
+/* The popover's era labels already name the periods. */
+@media not ((width >= 114rem) and (height >= 40rem)) {
+  .timeline-minimap__period-label {
+    display: none;
   }
 }
 

@@ -61,6 +61,17 @@
   padding: 0;
 }
 
+/* The marks' explanations and how entries are placed: closed, so the axis starts sooner. */
+.timeline-key__summary {
+  align-items: center;
+}
+
+.timeline-key__body {
+  display: grid;
+  gap: var(--space-xs);
+  padding-block-start: var(--space-xs);
+}
+
 .timeline-legend__item {
   align-items: center;
   display: grid;
@@ -139,8 +150,9 @@
 
 .timeline-axis {
   --axis-at: calc(100% * var(--timeline-axis-share));
+  --axis-pad: var(--space-l);
 
-  padding-block-end: var(--space-l);
+  padding-block-end: var(--axis-pad);
   position: relative;
 }
 
@@ -148,7 +160,8 @@
 .timeline-axis::before {
   border-inline-start: var(--border-width-md) solid var(--tan-900);
   content: "";
-  inset-block: 0;
+  /* Ends with the last entry, not with the pad under it. */
+  inset-block: 0 var(--axis-pad);
   inset-inline-start: var(--axis-at);
   position: absolute;
   translate: -50% 0;
@@ -195,6 +208,8 @@
 
 /* A temple period that starts with the era (#276): after a dot, as quiet as the dates. */
 .timeline-era__opens {
+  /* The dot and the name wrap together. */
+  display: inline-block;
   color: var(--color-text-muted);
   font-weight: normal;
 }
@@ -236,6 +251,8 @@
   gap: var(--space-4xs);
   grid-column: var(--side);
   grid-row: 1;
+  /* An auto column would widen to the longest word in the card, past a phone's edge. */
+  grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
   padding: var(--space-s) var(--space-s) 0;
 }
@@ -389,6 +406,48 @@
   font-size: var(--step--1);
 }
 
+/*
+  A long note shows its first lines; the disclosure after it holds nothing and
+  only says whether the note is open, so its button's name stays short.
+*/
+.timeline-entry__note--long:not(:has(+ .timeline-entry__more[open])) {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+.timeline-entry__more > summary {
+  cursor: pointer;
+  font-size: var(--step--1);
+  font-weight: var(--font-weight-bold);
+  justify-self: start;
+  inline-size: fit-content;
+  list-style: none;
+  padding-block: var(--space-4xs);
+  text-decoration: underline;
+  text-underline-offset: var(--space-4xs);
+}
+
+.timeline-entry__more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.timeline-entry__more > summary:focus-visible {
+  outline: var(--border-width-sm) solid var(--color-action);
+}
+
+.timeline-entry__more[open] .timeline-entry__more-open,
+.timeline-entry__more:not([open]) .timeline-entry__more-close {
+  display: none;
+}
+
+/* The scale closes a group: a link or note after it starts a new one. */
+.timeline-historicity + :is(.timeline-entry__jump, .timeline-entry__note) {
+  margin-block-start: var(--space-2xs);
+}
+
 /* The period the text narrates (#167 §4): under the date, never a date itself. */
 .timeline-entry__setting {
   font-size: var(--step--1);
@@ -402,13 +461,27 @@
 
 /* The sources block runs to the card's edges, as the provenance block does. */
 .timeline-entry__sources {
+  /* No size container: the spacing tokens are cqi-based and would shrink inside it, off the card's inset. */
+  container: none;
   margin-block-start: var(--space-3xs);
   margin-inline: calc(-1 * var(--space-s));
+}
+
+.timeline-entry__sources > summary {
+  align-items: center;
+  padding-block: var(--space-xs);
+}
+
+/* On one line on a phone. */
+.timeline-entry__sources > summary > .type-eyebrow {
+  font-size: var(--step--2);
 }
 
 .timeline-entry__body {
   display: grid;
   gap: var(--space-s);
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: break-word;
 }
 
 /* Trigger Claim cards stack on their own margins (.scholarship-block .tag-quote). */
@@ -553,6 +626,11 @@
 /* ---------- Narrow: the axis moves to the left edge, cards stack ---------- */
 
 @media (width < 47rem) {
+  /* A phone's Contents is a list, with no dots to explain. */
+  .timeline-legend__map {
+    display: none;
+  }
+
   .timeline-axis {
     --axis-at: calc(var(--space-m) / 2);
   }

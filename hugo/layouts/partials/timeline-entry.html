@@ -73,9 +73,11 @@
       </p>
       <p class="timeline-entry__jump">
         <a href="#{{ $e.File.ContentBaseName }}"
-          >{{ cond $gap.earlier "↓" "↑" }} Scholarly and reference sources:
-          {{ $scholars }}, roughly {{ lang.FormatNumber 0 $gap.years }} years
-          {{ cond $gap.earlier "later" "earlier" }}</a
+          >{{ cond $gap.above "↓" "↑" }} Scholarly and reference sources:
+          {{ $scholars }}{{- if not $gap.overlap -}}
+            , roughly {{ lang.FormatNumber 0 $gap.years }} years
+            {{ cond $gap.earlier "later" "earlier" }}
+          {{ end }}</a
         >
       </p>
     </div>
@@ -126,7 +128,25 @@
           <p class="timeline-entry__date">
             <span class="timeline-entry__mark">{{ .display }}</span>
           </p>
-          {{ with .note }}<p class="timeline-entry__note">{{ . }}</p>{{ end }}
+          {{ with .note }}
+            {{- /* Longer than about four lines on a wide card: the first lines show, the rest opens. */ -}}
+            {{ if gt (len .) 330 }}
+              <p class="timeline-entry__note timeline-entry__note--long">
+                {{ . }}
+              </p>
+              {{- /* No content of its own: open, it unclamps the note before it (timeline.css). */ -}}
+              <details class="timeline-entry__more">
+                <summary>
+                  <span class="timeline-entry__more-open"
+                    >Read the full note</span
+                  >
+                  <span class="timeline-entry__more-close">Show less</span>
+                </summary>
+              </details>
+            {{ else }}
+              <p class="timeline-entry__note">{{ . }}</p>
+            {{ end }}
+          {{ end }}
         {{ else }}
           <p class="timeline-entry__date timeline-entry__date--verdict">
             <span class="timeline-entry__mark">{{- $verdict -}}</span>
@@ -144,11 +164,12 @@
       {{ if $movedAway }}
         <p class="timeline-entry__jump">
           <a href="#{{ $e.File.ContentBaseName }}-tradition"
-            >{{ cond $gap.earlier "↑" "↓" }}
+            >{{ cond $gap.above "↑" "↓" }}
             {{ $holds }}
-            {{ partial "timeline-midsentence.html" $t.display }}, roughly
-            {{ lang.FormatNumber 0 $gap.years }} years
-            {{ cond $gap.earlier "earlier" "later" }}</a
+            {{ partial "timeline-midsentence.html" $t.display }}{{- if not $gap.overlap -}}
+              , roughly {{ lang.FormatNumber 0 $gap.years }} years
+              {{ cond $gap.earlier "earlier" "later" }}
+            {{ end }}</a
           >
         </p>
       {{ end }}
@@ -176,7 +197,9 @@
 
       <details class="scholarship-block timeline-entry__sources">
         <summary class="disclosure-summary" data-pagefind-ignore>
-          <span class="type-eyebrow">Sources and what prompted this entry</span>
+          <span class="type-eyebrow"
+            >{{ cond (gt (len .triggers) 0) "Sources and episodes" "Sources" }}</span
+          >
         </summary>
         <div class="scholarship-block__body timeline-entry__body">
           {{ with $p.undated }}<p>{{ .statement }}</p>{{ end }}

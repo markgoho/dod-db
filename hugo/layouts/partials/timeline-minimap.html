@@ -359,7 +359,41 @@
     id="timeline-minimap"
     class="timeline-minimap__map"
     popover
-    aria-label="Timeline minimap">
+    aria-label="Timeline contents">
+    <div class="timeline-minimap__head">
+      <p class="type-eyebrow">Contents</p>
+      <button
+        type="button"
+        class="button-brutalist"
+        popovertarget="timeline-minimap"
+        popovertargetaction="hide">
+        Close
+      </button>
+    </div>
+    {{- /* A phone's Contents: every entry by name, under its era. A moved Tradition Date is reached from its entry. */}}
+    <ol class="timeline-minimap__list" role="list">
+      {{- range $band := $bands }}
+        <li>
+          <a class="timeline-minimap__list-era" href="#{{ .id }}"
+            >{{ .label }}{{ with .dates }}
+              <span class="timeline-minimap__list-date">{{ . }}</span>
+            {{ end }}</a
+          >
+          <ol role="list">
+            {{- range where (where $ticks "era" .id) "moved" false }}
+              <li>
+                <a href="#{{ .id }}" data-contents="{{ .id }}"
+                  >{{ .title }}
+                  <span class="timeline-minimap__list-date"
+                    >{{ .date }}</span
+                  ></a
+                >
+              </li>
+            {{- end }}
+          </ol>
+        </li>
+      {{- end }}
+    </ol>
     <div
       class="timeline-minimap__strip"
       data-overflow="{{ $overflow }}"

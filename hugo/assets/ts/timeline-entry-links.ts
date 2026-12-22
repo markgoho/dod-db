@@ -10,6 +10,7 @@
  * - A renamed entry (#274): a /timeline/#<former id> link, or its
  *   #<former id>-tradition, goes to the entry (or its Tradition Date) and
  *   marks it, as an arrival does; the address stays as typed.
+ * - A long note's "Show less" keeps its entry on screen.
  * - A jump inside the Timeline: a #<id> link has no link preview of its own,
  *   because a crawler never receives the fragment. So when a jump lands on an
  *   entry, the address bar takes the entry's URL in the same step, without the
@@ -133,6 +134,21 @@ function goTo(entry: HTMLElement, jump = false): void {
   );
 }
 
+/** "Show less" at the end of a long note: back to its entry, if the note's lines closed above the screen. */
+function onNoteToggle(event: Event): void {
+  const note = event.target;
+  if (
+    !(note instanceof HTMLDetailsElement) ||
+    note.open ||
+    !note.matches(".timeline-entry__more")
+  )
+    return;
+  const card = note.closest(".timeline-entry");
+  if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView();
+}
+
+// toggle does not bubble.
+document.addEventListener("toggle", onNoteToggle, true);
 initCopy();
 initShare();
 arrive();

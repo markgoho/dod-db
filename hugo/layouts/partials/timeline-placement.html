@@ -10,7 +10,9 @@
   own year, in its own row (#214)
   gaps      entry id → dict {years, earlier, moved} for an entry with both
   dates: years between the two dates' middles (rounded to 10),
-  earlier true when the tradition's is earlier, moved true when
+  earlier true when the tradition's is earlier, above true when its own
+  row comes before the entry's (by placement year), overlap true when
+  the two ranges share a year (then no gap in years is claimed), moved true when
   its Tradition Date has its own row
   unplaced  undated entries with no Tradition Date, by title
   ordered   every entry page once: placed (moved rows skipped), then
@@ -59,6 +61,8 @@
       {{- $gaps = merge $gaps (dict $entry.File.ContentBaseName (dict
         "years" (mul (math.Round (div (math.Abs $gap) 10)) 10 | int)
         "earlier" (gt $gap 0)
+        "above" (lt (float .from) (float $place.year))
+        "overlap" (and (ge $cTo $tFrom) (ge $tTo $cFrom))
         "moved" $moved))
       -}}
       {{- if $moved -}}

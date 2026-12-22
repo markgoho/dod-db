@@ -75,7 +75,6 @@
     <h1 class="page-hero__title">{{ .Title }}</h1>
     <div class="page-hero__description panel panel--muted">
       <p>{{ .Params.dek }}</p>
-      {{ with .Params.intro }}<p>{{ . }}</p>{{ end }}
     </div>
   </header>
 
@@ -106,41 +105,54 @@
               aria-hidden="true"></span>
             {{ $labels.tradition }}
           </li>
-          <li class="timeline-legend__item">
-            <span
-              class="timeline-legend__swatch timeline-legend__swatch--placed"
-              aria-hidden="true"></span>
-            <span
-              ><strong>{{ $labels.placed }}:</strong> scholars give no date for
-              this; it sits where the named tradition puts it.</span
-            >
-          </li>
-          <li class="timeline-legend__item">
-            <span
-              class="timeline-legend__swatch timeline-legend__swatch--moved"
-              aria-hidden="true"></span>
-            <span
-              ><strong>{{ $labels.moved }}:</strong> it sits at the tradition’s
-              own year, and links to the entry.</span
-            >
-          </li>
-          <li class="timeline-legend__item timeline-legend__item--historicity">
-            <span
-              class="timeline-legend__swatch timeline-legend__swatch--historicity"
-              aria-hidden="true"></span>
-            <span
-              ><strong>{{ $labels.historicityHeading }}</strong> Where an event
-              sits on the scale, from
-              {{ lower (index $labels.historicity "historical") }} (first step)
-              to
-              {{ lower (index $labels.historicity "not-historical") }}
-              (last), as the sources report the state of scholarship. On the
-              map, a ringed dot marks a debated subject; a thick ring, one not
-              treated as historical. An empty scale means no sourced answer
-              yet.</span
-            >
-          </li>
         </ul>
+        <details class="timeline-measure timeline-key" data-pagefind-ignore>
+          <summary class="disclosure-summary timeline-key__summary">
+            <span class="type-eyebrow">How to read this Timeline</span>
+          </summary>
+          <div class="timeline-key__body">
+            {{ with $.Params.intro }}<p>{{ . }}</p>{{ end }}
+            <ul class="timeline-legend" role="list">
+              <li class="timeline-legend__item">
+                <span
+                  class="timeline-legend__swatch timeline-legend__swatch--placed"
+                  aria-hidden="true"></span>
+                <span
+                  ><strong>{{ $labels.placed }}:</strong> scholars give no date
+                  for this; it sits where the named tradition puts it.</span
+                >
+              </li>
+              <li class="timeline-legend__item">
+                <span
+                  class="timeline-legend__swatch timeline-legend__swatch--moved"
+                  aria-hidden="true"></span>
+                <span
+                  ><strong>{{ $labels.moved }}:</strong> it sits at the
+                  tradition’s own year, and links to the entry.</span
+                >
+              </li>
+              <li
+                class="timeline-legend__item timeline-legend__item--historicity">
+                <span
+                  class="timeline-legend__swatch timeline-legend__swatch--historicity"
+                  aria-hidden="true"></span>
+                <span
+                  ><strong>{{ $labels.historicityHeading }}</strong> Where an
+                  event sits on the scale, from
+                  {{ lower (index $labels.historicity "historical") }} (first
+                  step) to
+                  {{ lower (index $labels.historicity "not-historical") }}
+                  (last), as the sources report the state of scholarship.
+                  <span class="timeline-legend__map"
+                    >On the map, a ringed dot marks a debated subject; a thick
+                    ring, one not treated as historical.</span
+                  >
+                  An empty scale means no sourced answer yet.</span
+                >
+              </li>
+            </ul>
+          </div>
+        </details>
         {{/* Site search finds each entry in a record of its own (src/hugo/build-search-index.ts), not on this page. */}}
         <ol
           class="timeline-axis"

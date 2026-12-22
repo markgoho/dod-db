@@ -49,9 +49,57 @@ function flagged(
   };
 }
 
-function trackCurrent(root: Element): void {
+/**
+ * The entry a link just landed on. The browser's scrollspy picks a row by its
+ * height on screen, which with two lanes is often the one beside the target,
+ * so the target stays current until the reader scrolls for themselves.
+ */
+let landed: HTMLElement | undefined;
+
+/** Keeps `landed` to the last link's target; `sync` runs each time it changes. */
+function trackLanding(sync: () => void): void {
+  const land = () => {
+    landed =
+      document.querySelector<HTMLElement>(
+        ".timeline-axis .timeline-entry[data-arrived]",
+      ) ??
+      document.querySelector<HTMLElement>(
+        ".timeline-axis .timeline-entry:target",
+      ) ??
+      undefined;
+    sync();
+  };
+  let moved = false;
+  const release = () => {
+    moved = true;
+    landed = undefined;
+  };
+  for (const type of ["wheel", "touchmove", "keydown", "pointerdown"])
+    addEventListener(type, release, { passive: true });
+  // After timeline-entry-links.ts, a later script, has marked the arrival.
+  addEventListener("hashchange", () => setTimeout(land));
+  // A reload or back/forward keeps the place the browser restores.
+  const [navigation] = performance.getEntriesByType("navigation");
+  if (
+    navigation instanceof PerformanceNavigationTiming &&
+    ["reload", "back_forward"].includes(navigation.type)
+  )
+    return;
+  // At load: the browser may set :target only then. Not if the reader has moved on.
+  if (document.readyState === "complete") land();
+  else
+    addEventListener(
+      "load",
+      () => {
+        if (!moved) land();
+      },
+      { once: true },
+    );
+}
+
+function trackCurrent(root: Element): () => void {
   const spy = root.querySelector(".timeline-minimap__spy");
-  if (!spy) return;
+  if (!spy) return () => {};
   const axis = document.querySelector(".timeline-axis");
   let entry: string | undefined;
   let previous: { current: Element[]; partner: Element[] } = {
@@ -59,7 +107,9 @@ function trackCurrent(root: Element): void {
     partner: [],
   };
   const sync = () => {
-    const link = spy.querySelector<HTMLAnchorElement>("a:target-current");
+    const link = spy.querySelector<HTMLAnchorElement>(
+      landed ? `a[href="#${CSS.escape(landed.id)}"]` : "a:target-current",
+    );
     const id = link?.hash.slice(1);
     if (id === entry) return;
     entry = id;
@@ -82,6 +132,12 @@ function trackCurrent(root: Element): void {
     root
       .querySelector(`[data-tick="${CSS.escape(id ?? "")}"]`)
       ?.setAttribute("aria-current", "location");
+    // A Tradition Date's own row has no line in the phone's list: its entry's.
+    const listed = id?.replace(/-tradition$/, "");
+    for (const item of root.querySelectorAll<HTMLElement>("[data-contents]"))
+      if (item.dataset.contents === listed)
+        item.setAttribute("aria-current", "location");
+      else item.removeAttribute("aria-current");
     for (const eraLink of root.querySelectorAll<HTMLAnchorElement>(
       ".timeline-minimap__era",
     )) {
@@ -104,6 +160,7 @@ function trackCurrent(root: Element): void {
   const settle = () => requestAnimationFrame(() => requestAnimationFrame(sync));
   settle();
   document.addEventListener("scrollend", settle);
+  return sync;
 }
 
 /**
@@ -114,7 +171,7 @@ function trackCurrent(root: Element): void {
  * frame the page scrolls or resizes (an era heading's box each, a handful);
  * written only when it changes.
  */
-function trackEra(root: Element): void {
+function trackEra(root: Element): () => void {
   const heads = [
     ...document.querySelectorAll<HTMLElement>(
       ".timeline-axis > .timeline-era > .timeline-era__label",
@@ -126,7 +183,7 @@ function trackEra(root: Element): void {
       ".timeline-minimap__era-pill > .timeline-minimap__slot, .timeline-minimap__bar",
     ),
   ];
-  if (heads.length === 0) return;
+  if (heads.length === 0) return () => {};
   let shown: string | undefined;
   const sync = () => {
     // The line: the bottom of whichever of the pill and the bar shows.
@@ -139,6 +196,8 @@ function trackEra(root: Element): void {
     let era = heads[0]?.parentElement?.id;
     for (const head of heads)
       if (head.getBoundingClientRect().top < line) era = head.parentElement?.id;
+    // A link lands with its era's heading still under the bar.
+    if (landed) era = landed.closest(".timeline-era")?.id ?? era;
     if (era === shown) return;
     shown = era;
     for (const label of labels)
@@ -156,6 +215,7 @@ function trackEra(root: Element): void {
   addEventListener("scroll", schedule, { passive: true });
   addEventListener("resize", schedule, { passive: true });
   schedule();
+  return schedule;
 }
 
 const minimap = document.querySelector(".timeline-minimap");
@@ -170,6 +230,13 @@ map?.addEventListener("click", event => {
     map.matches(":popover-open")
   )
     map.hidePopover();
+});
+// The phone's list opens at the entry being read.
+map?.addEventListener("toggle", () => {
+  if (map.matches(":popover-open"))
+    map
+      .querySelector("[data-contents][aria-current]")
+      ?.scrollIntoView({ block: "center" });
 });
 
 /**
@@ -197,16 +264,16 @@ function measureStrip(root: Element): void {
           label.scrollHeight > period.clientHeight + 0.5,
         );
     }
-    // Likewise an era's label longer than its band (#256): the link stays.
+    // Likewise an era's label longer than its band (#256): its dates go first, then its name; the link stays.
     for (const band of strip.querySelectorAll<HTMLElement>(
       ".timeline-minimap__band",
     )) {
       const link = band.querySelector<HTMLElement>(".timeline-minimap__era");
-      if (link)
-        band.toggleAttribute(
-          "data-unfit",
-          link.scrollHeight > band.clientHeight + 0.5,
-        );
+      if (!link) continue;
+      const over = () => link.scrollHeight > band.clientHeight + 0.5;
+      delete band.dataset.unfit;
+      if (over()) band.dataset.unfit = "dates";
+      if (over()) band.dataset.unfit = "all";
     }
   }).observe(ticks);
 }
@@ -214,8 +281,12 @@ function measureStrip(root: Element): void {
 if (minimap) measureStrip(minimap);
 
 if (minimap && CSS.supports("scroll-target-group", "auto")) {
-  trackCurrent(minimap);
-  trackEra(minimap);
+  const syncEntry = trackCurrent(minimap);
+  const syncEra = trackEra(minimap);
+  trackLanding(() => {
+    syncEntry();
+    syncEra();
+  });
 }
 
 /**

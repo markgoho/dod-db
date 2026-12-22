@@ -66,7 +66,7 @@ critical:
       quote: "A great deal rides on decisions about the date of Acts, which unfortunately cannot be de-termined with certainty."
       read: 2026-11-26
 setting:
-  display: "from Christianity's beginnings in Jerusalem, after Jesus's resurrection, to Paul in Rome"
+  display: "the period from Christianity's beginnings in Jerusalem, after Jesus's resurrection, to Paul in Rome"
   cites:
     - source: ehrman-brief-5e-ch10-summary
       locator: "section “Luke’s Second Volume: The Book of Acts”, ¶ 1, second sentence"

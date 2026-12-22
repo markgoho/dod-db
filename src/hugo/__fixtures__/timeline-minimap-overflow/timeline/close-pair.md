@@ -24,8 +24,9 @@ critical:
       quote: "the latter was the ancient Canaanite name of the city"
       read: 2026-11-22
 tradition:
-  display: "About 1135 BCE"
+  display: "About 1135–1000 BCE"
   from: -1135
+  to: -1000
   holder: "Associates for Biblical Research, an evangelical apologetics ministry"
   cites:
     - source: abr-wood-1990-jericho

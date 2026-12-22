@@ -430,6 +430,8 @@
 .scholarship-cites {
   display: grid;
   gap: var(--space-s);
+  /* An auto column would widen to a quote's longest word, past a phone's edge. */
+  grid-template-columns: minmax(0, 1fr);
   margin: 0;
   padding: 0;
 }
@@ -439,11 +441,13 @@
   border-inline-start: var(--border-width-sm) solid var(--color-action);
   display: grid;
   gap: var(--space-4xs);
+  grid-template-columns: minmax(0, 1fr);
   padding-inline-start: var(--space-xs);
 }
 
 .scholarship-cite__quote {
   font-size: var(--step--1);
+  overflow-wrap: break-word;
 }
 
 .scholarship-meta {

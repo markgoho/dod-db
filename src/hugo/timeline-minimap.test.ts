@@ -621,6 +621,20 @@ describe.skipIf(!hasHugo)("Timeline minimap", () => {
     );
   });
 
+  test("where the two dates' ranges overlap, the links claim no gap in years", () => {
+    // 1100 BCE lies inside 1135–1000 BCE, though the middles are 33 years apart.
+    const link = (id: string) =>
+      select(crowded, `[id="${id}"] .timeline-entry__jump a`).map(a =>
+        squash(a.text),
+      );
+    expect(link("close-pair")).toEqual([
+      "↑ Associates for Biblical Research, an evangelical apologetics ministry, holds about 1135–1000 BCE",
+    ]);
+    expect(link("close-pair-tradition")).toEqual([
+      "↓ Scholarly and reference sources: 1100 BCE",
+    ]);
+  });
+
   test("a moved Tradition Date is not an entry of its own in the structured data", () => {
     const jsonLd = select(page, 'script[type="application/ld+json"]')
       .map(s => s.text)
@@ -661,6 +675,18 @@ describe.skipIf(!hasHugo)("Timeline minimap", () => {
     expect(card(".timeline-entry__verdict")).toEqual([
       "Scholarly and reference sources: No firm date in the sources",
     ]);
+  });
+
+  test("the popover's list names every entry once, under its era, and leaves moved Tradition Dates to their entries", () => {
+    const listed = select(page, ".timeline-minimap__list [data-contents]");
+    expect(hrefs(listed)).toEqual(
+      ids(select(page, ".timeline-axis .timeline-entry")).filter(
+        id => !id.endsWith("-tradition"),
+      ),
+    );
+    expect(hrefs(select(page, ".timeline-minimap__list-era"))).toEqual(
+      ids(select(page, ".timeline-axis > .timeline-era")),
+    );
   });
 
   test("the scrollspy targets entries only, each tagged with its era", () => {
