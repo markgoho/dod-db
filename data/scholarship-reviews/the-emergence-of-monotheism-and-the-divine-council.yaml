@@ -22,6 +22,9 @@
 # Partial re-review for #265 (2026-11-28; owner delegated, #93; no owner check), on #264's second-pass flag (a). First pass (lead agent): BZAW 548 whole-volume PDF re-fetched from the id_ form of Internet Archive snapshot 20250519175720 (604 pp., created 2024-10-03), saved with pdftotext; Kottsieper p. 248 = PDF p. 262 (folio checked). #265's gate (cite only if Kottsieper says the revision concerns the rebuilding, not just the layout): met, narrowly. The view von Pilgrim revised is that the temple “was then broken up and rebuilt in a reduced size” (p. 248, note 11: “Elephantine” 262–4, “Tempel des Jahu” 315–7); the revised view is that temple and Chnum boundary wall “were designed from the beginning” with the main street between them, so the reduced footprint is no longer a rebuilding. Kottsieper never says in so many words that von Pilgrim now denies any rebuilding. Added to elephantine-temple's text, attributed to Kottsieper reporting von Pilgrim, after Stökl's and Moore's reports (elephantine-temple/12, /13, appended; no renumbering). The text does not say which von Pilgrim publication carries which view or that this explains Stökl vs Moore: no source says so. Left uncited: the pp. 248–249 sentence that the later action “probably did not lead to the destruction of the buildings but only to some damages” (what von Pilgrim “maintains” is the juridical background; whether the no-destruction clause is his or Kottsieper's gloss is unclear; it concerns the destruction, not the rebuilding; Kottsieper in his own voice speaks of the temple's “destruction”, PDF p. 259, so no split with the short). Short unchanged (it never mentions the traces), so no question card; the infographic's Elephantine panel draws only on the short and is unaffected. Review date and sourcesRead unchanged (partial re-review, #93).
 # Second agent pass on the #265 re-review, 2026-11-28 (#93 delegation, independent): re-fetched BZAW 548 whole volume by curl into my own scratch folder, not the first pass’s files (id_ form of snapshot 20250519175720; 604 pp., created 2024-10-03); pdftotext; Kottsieper p. 248 = PDF p. 262 (printed folio checked); pp. 247–251 read. Match: 2/2 (elephantine-temple/12, /13) verbatim at p. 248 after whitespace/quote normalisation; /12 drops note markers 11 and 12; 0 misses. Added sentence judged faithful: it reports von Pilgrim’s first view (broken up and rebuilt in a reduced size) and his revised one (temple and Chnum wall designed that way from the beginning) as Kottsieper gives them, and claims no more; the passage does bear on the rebuilding (the reduced footprint is no longer a rebuild), not just layout. No changes. Short (“it was destroyed in 410 BCE … help to rebuild it”) and question unchanged and still accurate: the documents’ destruction and petition are uncontested, Kottsieper in his own voice speaks of the temple’s “destruction” (p. 245) and its “damages” stopping the cult in 410 (pp. 250–251), and the “probably did not lead to the destruction” clause (pp. 248–249) is of unclear attribution and stays uncited. Uncited entry “#264, narrowed by #265” checked against the text: (i)–(iii) quoted and placed correctly. Flags: none blocking; (a) the no-destruction clause, if ever firmly von Pilgrim’s, would be a view against the short’s “destroyed”, worth a look at “On the Archaeological Background” itself (not read; not a Lead in the file).
 # #265 resolutions (lead agent, 2026-11-28, on the second pass): no changes by the second pass; both cites kept. Its flag (whose the “only to some damages” clause is) stays open: settling it needs von Pilgrim’s “On the Archaeological Background” itself, recorded under leads; the clause stays uncited and the short unchanged.
+# Partial re-review 2026-12-27 (#93 partial: changed statements only; owner delegated; sourcesRead unchanged). Reason: conflicts logged for explicit (59@00:14:06, 59@00:49:48) and shema (126@00:16:02). explicit: short now adds that some scholars read Second Isaiah as claiming supremacy rather than denying other gods (two independent authors, Fredriksen and Heiser); text adds Heiser, attributed. shema: text adds the “YHWH is one” reading from MacDonald, attributed; short unchanged. The three conflicts stay in the candidate file. Heiser appears in an evangelical-society journal, classed Scholarly by the JETS and Tyndale Bulletin precedents (#262 open).
+# Second pass 2026-12-27 (independent; partial: shema/11–15, explicit/18–20, two registry entries): sources re-fetched by curl, quotes matched, MacDonald's five pages read as images, Fredriksen n. 11 re-opened. Changed: shema text (what MacDonald rejects narrowed to readings about YHWH's nature); explicit text and explicit/19's quote (the dominant view Heiser describes is the evolution view as a whole). Explicit short unchanged: two independent authors carry “some scholars”. Nothing cut. Flags: (a) MacDonald's own conclusion (p. 96: YHWH is unique for Israel) is not on the page; (b) the infographic's “first stated outright in Second Isaiah, scholars say” matches the short's lead but not its new second sentence; (c) Heiser is read in an author's PDF not compared with the journal; #262 stays open.
+# #93 partial re-review resolutions 2026-12-27 (lead agent): all second-pass edits kept. The infographic keeps its wording: it matches the lead of the short, which is unchanged.
 review: 2026-11-27
 delegation:
   by: owner
@@ -209,6 +212,36 @@ citations:
       owner: "",
       note: "First pass 2026-11-27: matched against fetched text; surrounding passage read. Second pass 2026-11-27: re-fetched; quote matched verbatim at its locator; surrounding passage, statement, question and short answer re-read against it; verified.",
     }
+  shema/11:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against fetched text; surrounding passage read. Second pass 2026-12-27: re-fetched by curl (HTTP 200); quote matched verbatim at its locator, printed page number and wording checked on the page image; pages 86–89 and 92–97 read around it. Stands.",
+    }
+  shema/12:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against fetched text; surrounding passage read. Second pass 2026-12-27: re-fetched by curl (HTTP 200); quote matched verbatim at its locator, printed page number and wording checked on the page image; pages 86–89 and 92–97 read around it. Stands; one of the “different ways” is YHWH's uniqueness (Moberly).",
+    }
+  shema/13:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against fetched text; surrounding passage read. Second pass 2026-12-27: re-fetched by curl (HTTP 200); quote matched verbatim at its locator, printed page number and wording checked on the page image; pages 86–89 and 92–97 read around it. He reports this explanation of others; he rejects it on pp. 92–93. Stands.",
+    }
+  shema/14:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against fetched text; surrounding passage read. Second pass 2026-12-27: re-fetched by curl (HTTP 200); quote matched verbatim at its locator, printed page number and wording checked on the page image; pages 86–89 and 92–97 read around it. “Each of these” covers his list on p. 92 (mono-Yahwism, monotheism, integrity, no family, unchangeable), not YHWH's uniqueness, which he adopts in another form on p. 96; the text's “none of these explanations” narrowed to match.",
+    }
+  shema/15:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against fetched text; surrounding passage read. Second pass 2026-12-27: re-fetched by curl (HTTP 200); quote matched verbatim at its locator, printed page number and wording checked on the page image; pages 86–89 and 92–97 read around it. His own view. Stands.",
+    }
   elohim/1:
     {
       agent: pass,
@@ -376,6 +409,24 @@ citations:
       agent: pass,
       owner: "",
       note: "First pass 2026-11-27: matched against fetched text; surrounding passage read. Second pass 2026-11-27: re-fetched; quote matched verbatim in n. 11; locator changed from “p. 27 n. 11” to “PDF p. 5 n. 11” (see category/6); verified.",
+    }
+  explicit/18:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against fetched text; surrounding passage read. Second pass 2026-12-27: re-fetched by curl (HTTP 200); quote matched verbatim at its locator (the PDF's printed page number); pp. 1–2 and 13–16 read. Stands.",
+    }
+  explicit/19:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against fetched text; surrounding passage read. Second pass 2026-12-27: re-fetched by curl (HTTP 200); quote matched verbatim at its locator. “This viewpoint” is the whole evolution-to-monotheism view, not only the claim about Second Isaiah: quote extended back one sentence and the text reworded.",
+    }
+  explicit/20:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against fetched text; surrounding passage read. Second pass 2026-12-27: re-fetched by curl (HTTP 200); quote matched verbatim at its locator (the PDF's printed page number); pp. 13–15 argue that the Isaiah phrases say only that Yahweh is unique. Supports the short with Fredriksen, whose PDF p. 5 n. 11 was re-opened: “unique divinity” declaims a god's power, “not his/her solitary existence”; that note cites neither Heiser nor MacDonald. Stands.",
     }
   development/1:
     {
@@ -1831,6 +1882,18 @@ sources:
       agent: pass,
       owner: "",
       note: "First pass 2026-11-27: Tradition: Reform Judaism (Union for Reform Judaism). Second pass 2026-11-27: re-fetched; Tradition; used only for what Reform Judaism holds; verified.",
+    }
+  heiser-2008-bbr-monotheism:
+    {
+      agent: pass,
+      owner: "",
+      note: "New entry 2026-12-27: Scholarly, 2008. Read in the author-posted PDF, whose page numbers (used in the locators) are not those of the journal. Second pass 2026-12-27: PDF re-fetched; title and author on p. 1; journal, volume, issue, pages and year confirmed in OpenAlex (which lists Eisenbrauns as the host publisher; Institute for Biblical Research kept, as for the registry's other articles from this journal). The PDF has 25 pages and was not compared with the journal text.",
+    }
+  macdonald-2001-one-god-thesis:
+    {
+      agent: pass,
+      owner: "",
+      note: "New entry 2026-12-27: Scholarly, 2001; doctoral thesis, classed by the McDonald and Lee precedent. The book version (2003, 2012) stays a lead. Noisy OCR; quotes taken from clean spans. Second pass 2026-12-27: PDF and repository record re-fetched; author, title, degree, university and year confirmed on the title page and record. Class by the precedent stated; the record marks it not peer-reviewed. Pass.",
     }
 leads:
   - "#243: whether the Elephantine Judeans were soldiers: Moore 2024 p. 305 argues they were “not mercenaries, but rather an imperial colony of Persian loyalists” (read; cut from elephantine-origins as about status, not origin); EJ and Mondriaan call them mercenaries. A statement needs a second in-window author on the question."

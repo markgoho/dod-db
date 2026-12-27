@@ -12,6 +12,9 @@
 # #238 first pass 2026-11-27 (agent, partial re-review per #93: the changed statements' own new citations get the full procedure; review and sourcesRead stay 2026-11-26, the new cites carry read 2026-11-27): the NABRE notes the first pass could not open were read in Internet Archive snapshots of the same URLs and every quote script-matched (whitespace, quotes and dashes normalised) on the saved pages. Added: satan/11 (Zec 3:1 note; text only), chronicles/9 (1 Chr 21:1 note, “A satan”) and chronicles/10–14 (Paul Evans, Biblica 2004, open on bsw.org; text only, attributed), lucifer/6–8 (Isa 14 notes), demons/8 (Isa 34:14 note; text only). Short changed: lucifer regains the church-fathers clause, now on Bowker and the NABRE, worded as Bowker's weaker “some”. Other shorts unchanged. Closed as uncited: Rev 12:9–10 notes (1986 NT revision, outside the window), Deut 32 (no note on v. 17), Lev 16:8, 17:7 and Isa 13:21 notes (unhedged on Azazel, as HarperCollins), cherubim and seraphim (no source states the field; re-read and new passages recorded). Closed leads: Stokes, Reed, Papaioannou (no open copy; tries recorded in leads). Counts after: 14 statements, 112 citations, 17 Trigger Claims. Flags for the second pass: (1) Evans's page text is double-encoded; quotes avoid the garbled characters, so chronicles/11–12 begin or end mid-sentence. (2) lucifer short: check “some church fathers” is no stronger than either source. (3) chronicles text reports NABRE's “no longer attributed directly to God” beside Evans's contrary summary; check both are attributed and the short's “Scholars disagree” still holds.
 # #238 second pass 2026-11-27 (independent agent): re-fetched NABRE Zec 3, 1 Chr 21, Isa 14 and Isa 34 (Internet Archive snapshots of the same URLs, id_ raw) and all 14 Evans pages on bsw.org into a fresh scratch folder; all 11 changed quotes matched verbatim at their locators (whitespace, quotes and dashes normalised) and surrounding passages read, including Evans pp. 546 and 557. Nothing cut. Changed: review notes of chronicles/12 and /13 were swapped against the page’s cite order (12 is p. 554, 13 is p. 555), bodies swapped; the first-pass flag (1) should read chronicles/11 and /13 begin mid-sentence. Text narrowed: chronicles (Evans’s “changes to the census story”, not “the verse”; “need not be read into the verse” for his permissive “need not read in”; NABRE “translates the verse’s opening”), lucifer (NABRE “according to its prose introduction and conclusion”; “the poem’s picture of an attempt to usurp God’s place”). lucifer short reordered so “a name” attaches to Lucifer; strength unchanged. chronicles short holds (Evans pp. 545–546 report both readings). Flags for the lead: (a) NABRE 21:1 backs the common-noun reading only by its rendering “A satan”, not by argument; (b) all four NABRE notes read only in Internet Archive snapshots (live site bot-checks); (c) Japhet’s and the DDD majority claim remain leads.
 # #238 resolution 2026-11-27 (lead agent, on the second pass's flags): (1) chronicles/9 stays cited for the NABRE's rendering “A satan” and its note's reason; the text says only that. (2) The NABRE notes were read in Internet Archive snapshots; registry URLs stay the live pages, as for the other NABRE notes. (3) The first-pass flag on mid-sentence quotes concerns chronicles/11 and /13; noted. (4) Japhet and DDD stay leads. Second pass wording narrowings and the lucifer short reorder accepted. Publish rule unchanged: met. The infographic's Isaiah 14 caption (“not in Isaiah: a taunt against a king of Babylon; “Lucifer” in the Latin”) is still in step with the lucifer short, which only adds a clause; no other short behind a mark changed.
+# Partial re-review 2026-12-27 (#93 partial: changed statements only; owner delegated; sourcesRead unchanged). Reason: conflict logged for serpent (18@00:50:40). Text adds Day and says that sources differ on the date; short unchanged (only Dolansky holds the later date among sources read). The show's turn moved from the candidate file to Trigger Claims.
+# Second pass 2026-12-27 (independent; partial: serpent/8–9, trigger 18@00:50:40, one registry entry): source re-fetched by curl, quotes and trigger matched. No changes, nothing cut. Flag: 18@00:50:40 takes the later date, which only Dolansky supports here; the NABRE, Day and Hayes date the identification earlier. Kept because the statement reports the split.
+# #93 partial re-review resolutions 2026-12-27 (lead agent): trigger 18@00:50:40 kept: the statement now reports both dates, and the turn takes the later one.
 review: 2026-11-26
 delegation:
   by: owner
@@ -318,6 +321,18 @@ citations:
       agent: "pass",
       owner: "",
       note: "First pass 2026-11-26: matched against fetched text; surrounding passage read. Second pass 2026-11-26: re-fetched; quote matched verbatim at its locator; surrounding passage, statement, question and short answer re-read against it; verified.",
+    }
+  serpent/8:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against fetched text; surrounding passage read. Second pass 2026-12-27: re-fetched by curl (HTTP 200); quote matched verbatim at its locator; abstract and opening paragraph read. “Agree” is Day's own word, and covers the original meaning, not the date. Stands.",
+    }
+  serpent/9:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against fetched text; surrounding passage read. Second pass 2026-12-27: re-fetched by curl (HTTP 200); quote matched verbatim at its locator; paragraph read. “Him” is Satan; Day compares Revelation 12:9 and 20:2. Stands.",
     }
   lucifer/1:
     {
@@ -806,6 +821,12 @@ triggers:
       owner: "",
       note: "Added by process-next-episode (Ep 193), statement angel-of-the-lord. Substring of the 00:14:29.290 Dan McClellan turn in data/transcripts/2026-12-13-what-child-is-this-its-john.txt; speaker and text matched by script. “That” is the notion, in the sentence before, that the appearance of an angel of the Lord is terrifying. Left off after it: the New Testament step (any angel terrifies). Read 00:10:32 to 00:16:33; no hedge dropped. Same reading as 193@00:12:39, applied to why the angel frightens people; it takes a side the statement reports. Pass.",
     }
+  18@00:50:40:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: moved from the candidate file; verbatim in the final Transcript at timestamp and speaker (Dan McClellan); the conflict it was logged for is met: the statement now says that sources date the identification differently. Second pass 2026-12-27: matched verbatim in the final Transcript at timestamp and speaker; about two minutes either side read, where Wisdom 2:24 is called a loose connection at most. It sides with Dolansky's later date, which the statement reports beside the earlier one; her talk does not give the second and third centuries. Lucifer clause fits the lucifer statement's church fathers. Kept, flagged.",
+    }
 rules:
   publish-rule:
     {
@@ -1138,6 +1159,12 @@ sources:
       owner: "",
       note: "First pass 2026-11-26: Tradition; unsigned, page last updated 5 Dec 2025; named as Got Questions Ministries, an evangelical ministry. Second pass 2026-11-26: re-fetched; class, year and author re-checked against the fetched page; pass.",
     }
+  day-2015-serpent-eden:
+    {
+      agent: pass,
+      owner: "",
+      note: "New entry 2026-12-27: Reference, 2015; same venue and class as Silverman 2011. Second pass 2026-12-27: page re-fetched; author, title, venue and April 2015 confirmed; adapted from Day's From Creation to Babel (2013). Class follows the Silverman entry. Pass.",
+    }
 leads:
   - "Peggy L. Day, An Adversary in Heaven: śāṭān in the Hebrew Bible (1988): standard monograph; not public."
   - "Ryan E. Stokes, “The Devil Made David Do It … or Did He?”, JBL 128 (2009): satan in 1 Chr 21:1 as a heavenly emissary of God, not a name; known only through Chukwuka's 2020 thesis. Closed (#238, 2026-11-27): DOI 10.2307/25610168 (Crossref); JSTOR only, OpenAlex reports it closed with no repository copy; the Internet Archive holds only the JSTOR landing page; no author or repository copy found by search. JSTOR's free reading needs an account, so not tried. Evans, Biblica 2004 (cited at chronicles/10–14) is open but reads satan as a proper name, so it does not stand in for Stokes."
@@ -1155,6 +1182,7 @@ leads:
   - "Britannica “Satan”, “Lucifer”, “angel”, “demon”, “Ahriman”: 403 to curl."
   - "Graham Twelftree, Jesus the Exorcist (1993); J. P. Meier, A Marginal Jew vol. 2: not public. Marcus Borg's “virtually indisputable that Jesus was a healer and exorcist”: snippet only."
   - "Paul Hanson, Dawn of Apocalyptic (1979), and James Barr, JAAR 53 (1985), against Persian influence: read only as quoted in Jonker and Silverman."
+  - "Shawna Dolansky, “How the Serpent in the Garden Became Satan”, Biblical Archaeology Society (2016): read 2026-12-27; same author as the cited talk, on a magazine site; not cited."
 uncited:
   - 'Christine Hayes, RLST 145 l20: “The phrase, "the satan," occurs four times in the Hebrew Bible, here and in Numbers 22 and in Zechariah3.”: read; not cited, conflicts with EJ''s reading of Num 22:32 as “a satan” without the article.'
   - "Brennan Breed, “Authorship of Job” (Bible Odyssey) and Hayes l20 on Job's date (“we really don't know”; dialogues sixth or fifth century BCE): read; not cited, the page states no date for Job. H. L. Ginsberg (EJ “Job, Book of”, 1971 text) dates the satan layer to the Persian period: one older author."

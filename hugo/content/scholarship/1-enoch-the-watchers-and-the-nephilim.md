@@ -261,7 +261,7 @@ statements:
     group: "The book of 1 Enoch"
     question: "How did 1 Enoch reach modern Europe?"
     short: "In 1773 James Bruce brought three Ethiopic manuscripts of it to Europe, sources say; Richard Laurence's English translation of the whole followed in 1821."
-    text: "Annette Yoshiko Reed says rumours that Enochic literature was still preserved in Ethiopia led, after several failures and false starts, to the Western rediscovery of the Book of the Watchers and other early Enochic writings in 1773, when three manuscripts were brought to Europe by James Bruce. Archie Wright says modern research on 1 Enoch began in 1773 with Bruce's discovery of the whole book, when he brought three Ethiopic manuscripts back to Europe. Stuckenbruck and Boccaccini say the book was reintroduced to the broader Western world in the century before R. H. Charles wrote, beginning with translations of a few passages into Latin by A. I. Silvestre de Sacy (1800), of the whole into English by Richard Laurence (1821), and into German by Andreas Gottlieb Hoffmann (1838). Christopher Rowland's chapter in an SBL Press volume also gives Laurence's English translation of the Ethiopic Apocalypse of Enoch, published at Oxford in 1821."
+    text: "Annette Yoshiko Reed says rumours that Enochic literature was still preserved in Ethiopia led, after several failures and false starts, to the Western rediscovery of the Book of the Watchers and other early Enochic writings in 1773, when three manuscripts were brought to Europe by James Bruce. Archie Wright says modern research on 1 Enoch began in 1773 with Bruce's discovery of the whole book, when he brought three Ethiopic manuscripts back to Europe. Stuckenbruck and Boccaccini say the book was reintroduced to the broader Western world in the century before R. H. Charles wrote, beginning with translations of a few passages into Latin by A. I. Silvestre de Sacy (1800), of the whole into English by Richard Laurence (1821), and into German by Andreas Gottlieb Hoffmann (1838). George Schodde's 1882 edition adds that Rink made a German translation from Sacy's extracts in 1801. Christopher Rowland's chapter in an SBL Press volume also gives Laurence's English translation of the Ethiopic Apocalypse of Enoch, published at Oxford in 1821."
     cites:
       - source: reed-2005-fallen-angels
         locator: "Introduction, p. 3"
@@ -287,6 +287,10 @@ statements:
         locator: "p. 67 n. 18"
         quote: "Richard Laurence, The Book of Enoch (Oxford: Parker, 1821)."
         read: 2026-11-27
+      - source: schodde-1882-book-of-enoch
+        locator: "General Introduction, p. 5"
+        quote: "from which then, in 1801, a German translation was made by Rink."
+        read: 2026-12-27
   - id: jude
     group: "The book of 1 Enoch"
     question: "Does the New Testament quote 1 Enoch?"

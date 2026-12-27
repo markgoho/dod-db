@@ -577,7 +577,7 @@ statements:
     group: "The New Testament"
     question: "Does Paul speak of hell?"
     short: "Not by name, sources say: Paul's letters warn of judgment, wrath and destruction, but never use the word Gehenna or describe a place of eternal punishment."
-    text: "Meghan Henning's Bible Odyssey article says Paul's letters make no explicit mention of eternal punishment or hell: Paul speaks of the coming day of judgment and wrath, but warns of the consequences of sin rather than describing a place of eternal punishment. Carol Bakhos's introduction in the Posen Library says Paul describes the wicked as simply being destroyed, with no mention of any kind of hell. Hanré Janse van Rensburg and Ernest van Eck's article in HTS Teologiese Studies, following Alan Bernstein, says Paul never used the word Gehenna, and that the one place he refers to Hades, 1 Corinthians 15:54–55, celebrates the defeat of death, and that Paul in effect adopted annihilation."
+    text: "Meghan Henning's Bible Odyssey article says Paul's letters make no explicit mention of eternal punishment or hell: Paul speaks of the coming day of judgment and wrath, but warns of the consequences of sin rather than describing a place of eternal punishment. Carol Bakhos's introduction in the Posen Library says Paul describes the wicked as simply being destroyed, with no mention of any kind of hell. Hanré Janse van Rensburg and Ernest van Eck's article in HTS Teologiese Studies, following Alan Bernstein, says Paul never used the word Gehenna, and that the one place he refers to Hades, 1 Corinthians 15:54–55, celebrates the defeat of death, and that Paul in effect adopted annihilation. The wording of 1 Corinthians 15:55 differs between Greek texts: the SBL Greek New Testament addresses “death” in both questions and records “Hades” in the second as the reading of Robinson and Pierpont's edition of the Byzantine text."
     cites:
       - source: henning-bo-hell
         locator: "section on Revelation and the letters of Paul"
@@ -595,6 +595,10 @@ statements:
         locator: "§9.2.3"
         quote: "Paul's letters reveal that, although he was extremely attracted to the third option, he actually adopted the first - annihilation."
         read: 2026-11-26
+      - source: sblgnt-1-corinthians-15
+        locator: "text and apparatus at 1 Corinthians 15:55"
+        quote: "νῖκος ποῦ σου θάνατε τὸ κέντρον WH Treg NIV ] κέντρον Ποῦ σου ᾍδη τὸ νῖκος RP"
+        read: 2026-12-27
   - id: later-doctrine
     group: "After the New Testament"
     question: "When did church councils affirm eternal punishment?"

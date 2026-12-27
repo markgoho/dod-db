@@ -589,14 +589,6 @@ statements:
         timestamp: "00:39:02.580"
         text: "But there were like 12 to 14 copies of Enoch found among the Dead Sea Scrolls."
     notes: "Conflict with languages: the statement's text gives the eleven manuscripts of Aramaic Enoch that Milik identified (VanderKam, DSD 2026, abstract), as Episode 62 at 00:37:56 also says. Logged at the #159 first pass, 2026-11-27."
-  - page: 1-enoch-the-watchers-and-the-nephilim
-    question: "How did 1 Enoch reach modern Europe?"
-    triggers:
-      - episode: 62
-        speaker: "Dan McClellan"
-        timestamp: "00:45:56.090"
-        text: "We get a German translation in 1801, and then the first English translation comes out in 1821, and then we get revisions in later years."
-    notes: "Conflict with rediscovery: the quote dates a German translation to 1801; the statement's text, with Stuckenbruck and Boccaccini, gives Silvestre de Sacy's Latin translation of a few passages (1800), Laurence's English translation of the whole (1821) and Hoffmann's German translation (1838). Found at the #250 re-review, 2026-11-27; logged 2026-11-28."
   - page: satan-demons-and-angels
     question: "Where do demons come from in 1 Enoch?"
     triggers:
@@ -638,14 +630,6 @@ statements:
         text: "and here's the thing, there was never a single united kingdom. Scholars are pretty sure that Judah in the south and Israel in the north were originally separate kingdoms."
     notes: "Conflict with united-monarchy: “there was never a single united kingdom. Scholars are pretty sure …” states near-unanimity; the statement reports a debate, with Faust and Sapir and Garfinkel et al. arguing for an early state. The same turn goes on “maybe … Israel might have subjugated the southern kingdom”. Logged at the #150 publish, 2026-11-25."
   - page: satan-demons-and-angels
-    question: "Is the serpent in Genesis 3 Satan?"
-    triggers:
-      - episode: 18
-        speaker: "Dan McClellan"
-        timestamp: "00:50:40.250"
-        text: "But we don't really see an explicit identification of Satan either with the serpent in the Garden of Eden or with Lucifer until we get into the 2nd and 3rd centuries CE within early Christianity."
-    notes: "Conflict with serpent: the quote puts the first explicit identification of the serpent with Satan in the second and third centuries CE; the statement reports the NABRE's note that Wisdom 2:24 is the first biblical text to equate the serpent with the devil, and Christian tradition's reading of Revelation 12:9 and 20:2, alongside Dolansky's view that the two are not brought together until early Christian writings. Logged at the #147 first pass, 2026-11-26."
-  - page: satan-demons-and-angels
     question: "Did Persian religion shape the idea of Satan?"
     triggers:
       - episode: 18
@@ -669,14 +653,6 @@ statements:
         timestamp: "00:10:40.640"
         text: "So in the Hebrew Bible, you have no concept of hell as, as we understand it, you have Sheol, and in the King James Version, that is translated as hell every single time."
     notes: "Conflict with translations: “translated as hell every single time” states one rendering throughout; the statement reports that the King James rendered Sheol as “hell” in some places and as “grave” or “pit” in others (ISBE, with the NCE, HarperCollins and Zaleski). The same turn's next sentence (“But Sheol is a reference to the grave and the abode of all the dead.”) is attached to the page as 98@00:10:40. Logged at the #148 first pass, 2026-11-26."
-  - page: the-origins-of-hell
-    question: "Does Paul speak of hell?"
-    triggers:
-      - episode: 89
-        speaker: "Dan McClellan"
-        timestamp: "00:41:01.240"
-        text: "Paul never uses any of the three words for hell anywhere. And so whether it's Gehenna, Tartarus or Hades, they never occur in any of Paul's writings."
-    notes: "Conflict with paul: the quote says Hades never occurs in Paul's writings; the statement reports Janse van Rensburg and Van Eck's reading that Paul refers to Hades once, at 1 Corinthians 15:54–55. Gehenna's absence agrees. Logged at the #148 first pass, 2026-11-26."
   - page: the-origins-of-hell
     question: "Does Paul speak of hell?"
     triggers:
@@ -720,7 +696,7 @@ statements:
         speaker: "Dan McClellan"
         timestamp: "00:50:52.840"
         text: "Well, one, the question of where the threshold is is the wrong question to begin with. But two, it's definitely not anywhere in the Bible."
-    notes: "Conflict with explicit: both turns deny that monotheism appears anywhere in the Bible, Second Isaiah included; the statement reports, from Coogan and Chapman, the NABRE notes, Hayes, Sperling, Markl and Machinist, that Second Isaiah is the first explicit denial that other gods exist, with Fredriksen's reading of such declarations as loyalty language attributed in the text. Logged at the #151 first pass, 2026-11-27."
+    notes: "Conflict with explicit: both turns deny that monotheism appears anywhere in the Bible, Second Isaiah included; the statement reports, from Coogan and Chapman, the NABRE notes, Hayes, Sperling, Markl and Machinist, that Second Isaiah is the first explicit denial that other gods exist, with Fredriksen's reading of such declarations as loyalty language attributed in the text. Logged at the #151 first pass, 2026-11-27. Partial re-review 2026-12-27: the short and text now report, with Fredriksen and Heiser, that some scholars do not read Second Isaiah as denying that other gods exist; still a conflict with the statement's lead."
   - page: the-emergence-of-monotheism-and-the-divine-council
     question: "Is the Shema a statement of monotheism?"
     triggers:
@@ -728,7 +704,7 @@ statements:
         speaker: "Dan McClellan"
         timestamp: "00:16:02.934"
         text: 'So I think most scholars would say, "The Lord our God, namely, the Lord is one," or "Adonai is one. "'
-    notes: "Conflict with shema: “most scholars would say … Adonai is one” states a majority for one rendering; the statement reports that the meaning is uncertain, with Dolansky, Tigay (“most likely”, “not certain”) and Kimelman reading it as exclusive worship of Yahweh and the NABRE note listing several renderings. Raised by the #151 second pass, logged at publish, 2026-11-27."
+    notes: "Conflict with shema: “most scholars would say … Adonai is one” states a majority for one rendering; the statement reports that the meaning is uncertain, with Dolansky, Tigay (“most likely”, “not certain”) and Kimelman reading it as exclusive worship of Yahweh and the NABRE note listing several renderings. Raised by the #151 second pass, logged at publish, 2026-11-27. Partial re-review 2026-12-27: the text now says that MacDonald's thesis lists scholars who favour “YHWH is one”, but no source found says most scholars do; still a conflict."
   - page: the-emergence-of-monotheism-and-the-divine-council
     question: "When does the Bible first deny that other gods exist?"
     triggers:
@@ -736,7 +712,7 @@ statements:
         speaker: "Dan McClellan"
         timestamp: "00:14:06.690"
         text: "And I argue that that is harmful to the academic endeavor and that we need to acknowledge that there's not monotheism in the Bible."
-    notes: "Conflict with explicit: denies monotheism anywhere in the Bible; the statement reports Second Isaiah as the first explicit denial that other gods exist (Coogan and Chapman, NABRE, Hayes, Markl), with Fredriksen's dissent attributed. Raised by the #151 second pass, logged at publish, 2026-11-27."
+    notes: "Conflict with explicit: denies monotheism anywhere in the Bible; the statement reports Second Isaiah as the first explicit denial that other gods exist (Coogan and Chapman, NABRE, Hayes, Markl), with Fredriksen's dissent attributed. Raised by the #151 second pass, logged at publish, 2026-11-27. Partial re-review 2026-12-27: the short and text now report, with Fredriksen and Heiser, that some scholars do not read Second Isaiah as denying that other gods exist; still a conflict with the statement's lead."
   - page: marriage-polygamy-and-adultery-in-the-bible
     question: "Was the bride price a payment to buy a wife?"
     triggers:

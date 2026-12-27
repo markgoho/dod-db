@@ -15,6 +15,8 @@
 # #250 first pass 2026-11-27 (agent, partial re-review per #93: the four new statements' own citations get the full procedure; review and sourcesRead stay 2026-11-27). Every cited PDF re-fetched by curl into the #250 scratch folder and split per page with pdftotext; all 19 new quotes script-matched on the page their locator names (whitespace, NFKC, soft hyphens and line-end hyphens normalised): 19/19. Added four statements, none behind an infographic plate (the plates draw on composite, oldest, parables, languages, canon, calendar and strands, all unchanged): animal-apocalypse (Nickelsburg–VanderKam 2012 p. 9; DiTommaso p. 100 and n. 44; Himmelfarb 2023 p. 438 on the Book of Dreams: three authors for the Maccabean era / second century; the years are Nickelsburg's, attributed, since DiTommaso, Wright 2015 and Pierce only report him); epistle (Nickelsburg–VanderKam p. 12; Pierce p. 67 reporting Stuckenbruck; Himmelfarb 2019 p. 266 n. 7, “possible but by no means certain”: the short gives the date and her hedge); rediscovery (Bruce 1773: Reed 2005 p. 3, Wright 2015 p. 12; Laurence 1821: Stuckenbruck–Boccaccini p. 2, Rowland p. 67 and n. 18); spirits-in-prison (Pierce p. 18 on Dalton's reading and its place in scholarship; Coblentz Bautch 2016 p. 123 n. 65, “likely rebellious angels of Enochic lore”; no source read says “majority” of the reading, so the short says “Likely”). New registry entries: coblentz-bautch-2016-heavenly-beings, himmelfarb-2019-pseudepigrapha-greek, rowland-2023-open-heaven, himmelfarb-2023-heavenly-ascent (SBL ICI PDFs already in the registry for other chapters). 1-peter added to related books. Hanneken venue settled (sources/hanneken-2014-jubilees). Not added: Jubilees 4:30 (Ron, Jewish Bible Quarterly, read but not a shown Scholarly venue; see uncited and leads). Trigger Claims file not edited: a Trigger Claim gates the page, not a statement, and the issue's named Episodes (62@00:44:55, 27@00:40:56, 137@00:13:52) are left for a refresh; 27@00:40:56 does not say which Petrine epistle, and 62's turns give a 1801 German translation where Stuckenbruck–Boccaccini give Hoffmann's 1838. Publish rule unchanged (core composite untouched): 23 statements.
 # #250 second pass 2026-11-27 (#93 delegation, independent; did not build the changes; first pass's scratch folders not read): re-fetched by curl into i250-pass2 (HTTP 200 each): Nickelsburg–VanderKam 2012 Fortress excerpt, EJL 44, 50 and 57 SBL ICI PDFs, Reed 2005 Cambridge excerpt, Wright 2015 Fortress ch. 2 excerpt, Pierce 2009 Durham thesis, Hanneken PDF, Ron JBQ PDF; Orion record 72500 blocked to curl (HUJI error page), read via WebFetch summary. Split per page with pdftotext; 18/18 quotes script-matched verbatim at their locators (NFKC, quotes, dashes, soft and line-end hyphens normalised; animal-apocalypse/2 needed the raw-mode check for “Maccabean-” at line end); running heads/page feet and footnote numbers confirmed for every locator (the first pass's header says 19 new quotes; the page has 18). Changes: animal-apocalypse short narrowed to “In its present form” (Nickelsburg–VanderKam's hedge); epistle text “chapters 91/92–105” to “91–105” (their heading) and “in another SBL Press volume” to “in an SBL Press volume on the Pseudepigrapha” (no antecedent); spirits-in-prison short reworded from “Likely, in the sources read, which take them as the rebellious angels …” to attributed views (Dalton, whose study dominated scholarship, and Spitta, Selwyn, Reicke, per Pierce; Coblentz Bautch's “likely”), since Pierce reports rather than holds the Watchers reading (his own is broader: watchers, giants and spirits conflated) and “likely” is one author's footnote aside; registry hanneken-2014-jubilees series line: “working title” (an inference) replaced by what the PDF header says. No cuts, no locator changes, ids unchanged; four new registry entries' TOC pages, editors and years confirmed. Uncited/leads classes checked; added an uncited entry for Pierce pp. 1, 22, 228, 238 and a Lead for Nickelsburg 2001 pp. 360–61 and 427–28. Flags for the lead: (a) spirits-in-prison now rests on two authors' attributed views (Pierce's report of Dalton's dominance; Coblentz Bautch); if that is judged not to carry a #133 answer, cut it. (b) epistle/2's quote does not name the Epistle (the preceding sentence's unit list does): kept as immediate context. (c) Himmelfarb 2023 n. 34 grounds the Book of Dreams date in Nickelsburg and allows a late third-century date; Himmelfarb 2019 n. 7 grounds her Epistle hedge in Nickelsburg 2001: the animal-apocalypse and epistle shorts lean heavily on Nickelsburg. (d) Ron/JBQ “no peer review” not re-verified; uncited either way. Statement count unchanged (23); publish rule unchanged.
 # #250 lead resolution 2026-11-28 (on the second pass's flags): (a) spirits-in-prison kept as the second pass worded it: its short reports the field in Pierce's words (Dalton's study “has dominated scholarship”) beside a second, independent author's view (Coblentz Bautch), each attributed (#133). (b) epistle/2 (Pierce p. 67) cut to uncited, conservatively: the quote does not name the Epistle; old epistle/3–4 renumbered 2–3; the epistle short reworded to “Not settled”, the two authors' views attributed, not a field date; text's Stuckenbruck sentence dropped. (c) Kept: Himmelfarb and DiTommaso cite Nickelsburg in support but state the dates or setting as their own; the animal-apocalypse short gives only the era and the epistle short is attributed. (d) JBQ stays uncited either way. Quote count after: 17. Statements 23; publish rule unchanged.
+# Partial re-review 2026-12-27 (#93 partial: changed statements only; owner delegated; sourcesRead unchanged). Reason: conflict logged for rediscovery (62@00:45:56). Text adds Rink's 1801 German translation of Sacy's extracts; short unchanged. The show's turn moved from the candidate file to Trigger Claims.
+# Second pass 2026-12-27 (independent; partial: rediscovery/7, trigger 62@00:45:56, one registry entry): source re-fetched by curl, quote read on the page image, trigger matched. No changes, nothing cut, no flags.
 review: 2026-11-27
 delegation:
   by: owner
@@ -345,6 +347,12 @@ citations:
       agent: pass,
       owner: "",
       note: "#250 first pass 2026-11-27 (agent, partial re-review per #93): same page, n. 18; matched verbatim. With rediscovery/5, a second author for Laurence's English translation and its year. #250 second pass 2026-11-27: same page, n. 18 matched verbatim. Stands.",
+    }
+  rediscovery/7:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against fetched text; surrounding passage read. Second pass 2026-12-27: scan text and PDF re-fetched by curl (HTTP 200); quote matched (line breaks normalised) and read on the page image, printed p. 5; paragraph read. “From which” refers to Sacy's extracts and Latin translation of 1800. One source, for an uncontested date. Stands.",
     }
   jude/1:
     {
@@ -1343,6 +1351,12 @@ triggers:
       owner: "",
       note: "First pass 2026-11-27: matched by script at timestamp and speaker against the final Transcript, verbatim; read the turns about two minutes either side, unfiltered. Hedges kept. Second pass 2026-11-27: re-matched by script at timestamp and speaker (full turn, final Transcript), verbatim; read about two minutes either side; hedges kept.",
     }
+  62@00:45:56:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: moved from the candidate file; verbatim in the final Transcript at timestamp and speaker (Dan McClellan); the conflict it was logged for is met: the statement now gives the 1801 German translation. Second pass 2026-12-27: matched verbatim in the final Transcript at timestamp and speaker; about two minutes either side read. Its 1801 and 1821 dates agree with the statement. Stands.",
+    }
 rules:
   publish-rule:
     {
@@ -1710,6 +1724,12 @@ sources:
       agent: pass,
       owner: "",
       note: "First pass 2026-11-27: Tradition; the Church's Bible Dictionary on churchofjesuschrist.org. Second pass 2026-11-27: re-fetched by curl (HTTP 200) at the registry URL into the second pass's own folder; class and venue stand.",
+    }
+  schodde-1882-book-of-enoch:
+    {
+      agent: pass,
+      owner: "",
+      note: "New entry 2026-12-27: Scholarly, 1882; used for a publication date only. Read in the Internet Archive text of the scan. Second pass 2026-12-27: author, title, publisher and year confirmed in the scan's title page text and the Internet Archive metadata. Pass.",
     }
 leads:
   - "Nickelsburg, 1 Enoch 1 (Hermeneia 2001), and Nickelsburg and VanderKam, 1 Enoch 2 (Hermeneia 2012): no open excerpt beyond the translation's introduction; known through DiTommaso, Doedens and Orlov."
