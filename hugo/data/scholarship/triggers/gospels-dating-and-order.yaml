@@ -1,0 +1,132 @@
+# Trigger Claims for /scholarship/gospels-dating-and-order/ (#92 shape).
+# Adding one never edits the page's statements. Agent first pass 2026-12-27.
+- episode: 32
+  speaker: "Dan McClellan"
+  timestamp: "00:03:15.640"
+  text: "And scholars are in pretty widespread agreement that Mark is the earliest Gospel."
+  statement: mark-first
+- episode: 50
+  speaker: "Dan McClellan"
+  timestamp: "00:07:49.280"
+  text: "Mark is, is almost universally agreed to be the earliest gospel."
+  statement: mark-first
+- episode: 69
+  speaker: "Michael Kok"
+  timestamp: "00:33:59.720"
+  text: "So I think Mark's the earliest Gospel; for one, it's shorter. The Gospel of Matthew improves its grammar and style."
+  statement: why-mark-first
+- episode: 50
+  speaker: "Dan McClellan"
+  timestamp: "00:09:12.560"
+  text: "They also share things that are not in Mark. And so this is where the idea of Q comes from."
+  statement: q-source
+- episode: 172
+  speaker: "Dan McClellan"
+  timestamp: "00:36:00.759"
+  text: "what some scholars reconstruct as Q, which would be a written source that was used by Matthew and Luke that was probably not known to Mark"
+  statement: q-source
+- episode: 43
+  speaker: "Dan McClellan"
+  timestamp: "00:23:25.500"
+  text: "I think most scholars would probably say Luke is after Matthew. Yes."
+  statement: matthew-or-luke
+- episode: 172
+  speaker: "Dan McClellan"
+  timestamp: "00:37:02.667"
+  text: "So it probably went Mark, Matthew, Luke, and then John. Okay. That's where I think most scholars stand right now."
+  statement: matthew-or-luke
+- episode: 193
+  speaker: "Dan McClellan"
+  timestamp: "00:06:56.920"
+  text: "Luke is probably, as we discussed in our pregame, that the Luke had Matthew and Matthew had Mark. And so they were relying on each other."
+  statement: matthew-or-luke
+- episode: 43
+  speaker: "Dan McClellan"
+  timestamp: "00:07:50.390"
+  text: "But when Mark is written somewhere around 70 CE, either immediately before or shortly after the destruction of the Temple, they have no understanding that."
+  statement: mark-date
+- episode: 49
+  speaker: "Candida Moss"
+  timestamp: "00:15:45.120"
+  text: "And most scholars will tell you that the Gospel of Mark is written around 70, just sort of the destruction of the temple, the first Jewish war"
+  statement: mark-date
+- episode: 143
+  speaker: "Dan McClellan"
+  timestamp: "00:23:32.628"
+  text: "I think most scholars would say this is either months before or months to a year or two after the destruction of the temple in summer of 70 CE."
+  statement: mark-date
+- episode: 189
+  speaker: "Shaily Patel"
+  timestamp: "00:33:49.480"
+  text: "And so scholars will say, okay, Mark 13 is very clearly referring to the war that happened between, what is it, 66 and 70."
+  statement: why-70
+- episode: 146
+  speaker: "Dan McClellan"
+  timestamp: "00:25:33.483"
+  text: "Matthew is coming around 80 to 90 CE, somewhere around there."
+  statement: matthew-luke-date
+- episode: 180
+  speaker: "Dan McClellan"
+  timestamp: "00:18:02.910"
+  text: "the Gospel of Matthew is probably written between 80 and 90 CE somewhere around there."
+  statement: matthew-luke-date
+- episode: 189
+  speaker: "Shaily Patel"
+  timestamp: "00:34:56.430"
+  text: "And then because we know that Luke used Mark's Gospel, we tend to date Luke somewhere between 75 and 90. Scholars will usually give a date around 80, 85."
+  statement: matthew-luke-date
+- episode: 50
+  speaker: "Dan McClellan"
+  timestamp: "00:07:59.550"
+  text: "But most people put John somewhere in the mid-90s CE, so almost at the very end of the first century CE."
+  statement: john-date
+- episode: 112
+  speaker: "Dan McClellan"
+  timestamp: "00:43:43.340"
+  text: "There are a handful of different theories about how everything came together, but usually John's dated to the 90s CE."
+  statement: john-date
+- episode: 128
+  speaker: "Hugo Méndez"
+  timestamp: "00:53:11.379"
+  text: "I think it's somewhere between 90 to 110. I think if you lined up 10 John scholars, they would probably tell you just about 90 to 110."
+  statement: john-date
+- episode: 43
+  speaker: "Dan McClellan"
+  timestamp: "00:23:29.900"
+  text: "In fact, more and more scholars are arguing that Luke may be early second century."
+  statement: luke-second-century
+- episode: 69
+  speaker: "Michael Kok"
+  timestamp: "00:47:23.390"
+  text: "So I have dated Luke to the early second century."
+  statement: luke-second-century
+- episode: 112
+  speaker: "Dan McClellan"
+  timestamp: "00:43:15.660"
+  text: "Where he makes a case that basically every Gospel author used everything that came before. So Matthew used Mark, Luke used Matthew and Mark, and then John used all of the Synoptics."
+  statement: john-synoptics
+- episode: 128
+  speaker: "Hugo Méndez"
+  timestamp: "00:49:20.941"
+  text: "it starts by saying John knew the Synoptics. This is something that a lot of previous generations of scholars were skeptical of."
+  statement: john-synoptics
+- episode: 35
+  speaker: "Dan McClellan"
+  timestamp: "00:29:27.909"
+  text: "So I think the, a critical careful consideration of the data would suggest that they were written anonymously. No authorship was assigned to them in the earliest decades of their transmission."
+  statement: authors
+- episode: 49
+  speaker: "Candida Moss"
+  timestamp: "00:21:25.800"
+  text: "They are anonymous texts that get titles."
+  statement: authors
+- episode: 69
+  speaker: "Michael Kok"
+  timestamp: "00:30:52.390"
+  text: "when you read the Gospel of Matthew, you know, no author is introduced."
+  statement: authors
+- episode: 128
+  speaker: "Hugo Méndez"
+  timestamp: "00:06:11.520"
+  text: "I think the majority of scholars think it's very likely that, you know, the biblical texts as we have them simply didn't have titles at the beginning."
+  statement: authors
