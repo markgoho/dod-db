@@ -78,6 +78,8 @@ Pipeline orchestrated by `src/pipeline/youtube-processor.ts`:
 
 - Work in a worktree (`.claude/worktrees/<name>`), created before the first edit. Never edit the main checkout on `trunk`, and leave its `git status` clean: prototypes and research live on their own branch.
 - Finished work lands straight on `trunk` and is pushed. There is no PR by default.
+- Trunk never carries a failing check, and an old failure is fixed, not worked around. The pre-push hook runs `bun run check:all` before a push to trunk, and the Checks workflow runs it again on trunk and on every PR. Never push with `--no-verify`. Merge a PR only once Checks passes. The hooks install with `bun install`.
+- The Checks workflow pins its Bun version, because `bun fmt` ships inside Bun. When local Bun changes, change the pin and run `bun run format` in the same commit.
 - After the push, check the deploy with `gh run list --limit 1` before calling anything live.
 - Check a deployed page at `https://dod-db-a9c10.web.app/<path>`, not the production domain, which counts scripted visits in its analytics. Links written for people still use the production URL.
 - Last, stop any worktree preview server and return the session to the main checkout on `trunk`.
