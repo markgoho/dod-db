@@ -146,7 +146,7 @@ statements:
     group: "Gods in the Hebrew Bible"
     question: "Is the Shema a statement of monotheism?"
     short: "Its original meaning is uncertain. The Hebrew can be translated several ways, and some scholars read it as a call to worship Yahweh alone rather than a claim that only one god exists; in later Jewish thought it is the supreme affirmation of God's unity."
-    text: "Shawna Dolansky's Bible Odyssey article says that although Jewish tradition translates Deuteronomy 6:4 as “YHWH our God, YHWH is One”, the Hebrew is fairly ambiguous and could equally be rendered “YHWH is our god, YHWH alone”, which would reflect a monolatrous belief; she adds that in the preexilic world in which much of Deuteronomy was composed, the idea of monotheism had not fully emerged. Jeffrey Tigay's commentary on Deuteronomy lists three possible renderings and judges “YHVH is our God, YHVH alone” the most likely, though not certain, noting that the chapter is concerned with Israel's relationship to God, not with his nature. Reuven Kimelman writes that the ancient Israelites likely saw the verse originally as a declaration of monolatry. The New American Bible's note gives other possible translations, and reads the passage as saying that the Lord alone is God. Dolansky writes that some Jews in the Second Temple period began to develop the idea that YHWH was the only God and reinterpreted their earlier texts in this light, as the Septuagint's “YHWH is one” shows. Louis Jacobs's Encyclopaedia Judaica entry calls the Shema the supreme affirmation in Jewish thought of the unity of God."
+    text: "Shawna Dolansky's Bible Odyssey article says that although Jewish tradition translates Deuteronomy 6:4 as “YHWH our God, YHWH is One”, the Hebrew is fairly ambiguous and could equally be rendered “YHWH is our god, YHWH alone”, which would reflect a monolatrous belief; she adds that in the preexilic world in which much of Deuteronomy was composed, the idea of monotheism had not fully emerged. Jeffrey Tigay's commentary on Deuteronomy lists three possible renderings and judges “YHVH is our God, YHVH alone” the most likely, though not certain, noting that the chapter is concerned with Israel's relationship to God, not with his nature. Reuven Kimelman writes that the ancient Israelites likely saw the verse originally as a declaration of monolatry. The New American Bible's note gives other possible translations, and reads the passage as saying that the Lord alone is God. Nathan MacDonald's Durham thesis lists scholars who favour “YHWH, our God, YHWH is one”, and says that reading is usually taken as a statement about the nature of YHWH, understood in several ways; another rendering, “is one YHWH”, has been explained as proclaiming a single YHWH worshipped at a single sanctuary. He himself finds readings of the verse as a statement about YHWH's nature, among them a single YHWH and monotheism, unsatisfactory, and says that whatever the verse says about YHWH, it does not deny that other gods exist. Dolansky writes that some Jews in the Second Temple period began to develop the idea that YHWH was the only God and reinterpreted their earlier texts in this light, as the Septuagint's “YHWH is one” shows. Louis Jacobs's Encyclopaedia Judaica entry calls the Shema the supreme affirmation in Jewish thought of the unity of God."
     cites:
       - source: dolansky-bo-shema
         locator: "section “What did this statement mean in its biblical context?”"
@@ -188,6 +188,26 @@ statements:
         locator: "section “The Shema in Jewish Thought”"
         quote: "The Shema is in Jewish thought the supreme affirmation of the unity of God"
         read: 2026-11-27
+      - source: macdonald-2001-one-god-thesis
+        locator: "p. 86 n. 36"
+        quote: "Scholars who favour such a parsing include Albertz"
+        read: 2026-12-27
+      - source: macdonald-2001-one-god-thesis
+        locator: "p. 87"
+        quote: "The affirmation, in its simplest terms, that 'YHWH is one' is usually taken to be a statement about the nature of YHWH."
+        read: 2026-12-27
+      - source: macdonald-2001-one-god-thesis
+        locator: "p. 88"
+        quote: "the Deuteronomic movement proclaimed a single YHWH to be worshipped at a single sanctuary."
+        read: 2026-12-27
+      - source: macdonald-2001-one-god-thesis
+        locator: "p. 92"
+        quote: "Each of these proves to be unsatisfactory in different ways."
+        read: 2026-12-27
+      - source: macdonald-2001-one-god-thesis
+        locator: "p. 93"
+        quote: "Whatever is being said about YHWH, it is not a denial of the existence of other gods."
+        read: 2026-12-27
   - id: elohim
     group: "Gods in the Hebrew Bible"
     question: "Is Elohim, the Hebrew word for God, plural?"
@@ -241,8 +261,8 @@ statements:
   - id: explicit
     group: "When monotheism emerged"
     question: "When does the Bible first deny that other gods exist?"
-    short: "In Second Isaiah (Isaiah 40–55), scholars say. Earlier texts call for the worship of Yahweh alone without denying that other gods exist."
-    text: "Coogan and Chapman's textbook summary says Second Isaiah emphasises strict monotheism, and that it is the first passage in the Bible to state explicitly that there is no God other than Yahweh; the summary dates Second Isaiah to the sixth century, in Babylon. The New American Bible's note on Isaiah 44:6 says that with Second Isaiah, Israel's faith is declared to be explicitly monotheistic, while earlier formulas, not even the first commandment, did not exclude the existence of other gods. Hayes's lectures say the monotheism implicit in Isaiah becomes quite explicit in Second Isaiah, and Sperling calls Second Isaiah the most consistent monotheist among the prophets, insisting that Yahveh was the sole god in existence. Sperling writes that scholars are in agreement that Judaism was a monotheistic religion by the end of the Babylonian exile, about 539 BCE, and that the present state of the evidence suggests that monolatry arose early in Israel but monotheism was a late development. Dominik Markl finds the earliest evidence of the explicit claim in Deuteronomy 4 and Second Isaiah, both likely composed around or some time after 539 BCE, and notes that whether Deuteronomy 4 comes first is a matter of debate. Peter Machinist reports that, depending on the scholar, monotheism in the strict sense could be as late as the exile, and that for those who date it late, Second Isaiah has been the favoured option. Other scholars date it differently. Baruch Levine places the transition to what he calls global monotheism, the concept that Yahweh is the only God and rules over all nations, in the late eighth to early seventh century BCE. Markl reports that Sven Petry concluded monotheism was introduced in Second Isaiah no earlier than the fifth century BCE. Paula Fredriksen writes that in biblical narrative other divine forces are often simply there, and reads declarations of God's unique supremacy, such as Deuteronomy 4:35, 39 and Isaiah 43:10–11; 44:6; 45:14, as an index of a people's cultic and affective loyalty, like similar statements about pagan gods."
+    short: "In Second Isaiah (Isaiah 40–55), scholars say; earlier texts call for the worship of Yahweh alone without denying that other gods exist. Some scholars read Second Isaiah's words as claims of Yahweh's supremacy rather than denials that other gods exist."
+    text: "Coogan and Chapman's textbook summary says Second Isaiah emphasises strict monotheism, and that it is the first passage in the Bible to state explicitly that there is no God other than Yahweh; the summary dates Second Isaiah to the sixth century, in Babylon. The New American Bible's note on Isaiah 44:6 says that with Second Isaiah, Israel's faith is declared to be explicitly monotheistic, while earlier formulas, not even the first commandment, did not exclude the existence of other gods. Hayes's lectures say the monotheism implicit in Isaiah becomes quite explicit in Second Isaiah, and Sperling calls Second Isaiah the most consistent monotheist among the prophets, insisting that Yahveh was the sole god in existence. Sperling writes that scholars are in agreement that Judaism was a monotheistic religion by the end of the Babylonian exile, about 539 BCE, and that the present state of the evidence suggests that monolatry arose early in Israel but monotheism was a late development. Dominik Markl finds the earliest evidence of the explicit claim in Deuteronomy 4 and Second Isaiah, both likely composed around or some time after 539 BCE, and notes that whether Deuteronomy 4 comes first is a matter of debate. Peter Machinist reports that, depending on the scholar, monotheism in the strict sense could be as late as the exile, and that for those who date it late, Second Isaiah has been the favoured option. Other scholars date it differently. Baruch Levine places the transition to what he calls global monotheism, the concept that Yahweh is the only God and rules over all nations, in the late eighth to early seventh century BCE. Markl reports that Sven Petry concluded monotheism was introduced in Second Isaiah no earlier than the fifth century BCE. Paula Fredriksen writes that in biblical narrative other divine forces are often simply there, and reads declarations of God's unique supremacy, such as Deuteronomy 4:35, 39 and Isaiah 43:10–11; 44:6; 45:14, as an index of a people's cultic and affective loyalty, like similar statements about pagan gods. Michael Heiser, in the Bulletin for Biblical Research, says the view that Israelite religion evolved into monotheism, with no explicit denial of other gods before Second Isaiah, dominates scholarly discussion, but argues that Second Isaiah's phrases compare Yahweh with other gods rather than deny that they exist."
     cites:
       - source: coogan-brief-4e-summary-ch21
         locator: "section “Second Isaiah”"
@@ -312,6 +332,18 @@ statements:
         locator: "PDF p. 5 n. 11"
         quote: "biblical declarations of God’s unique supremacy (e.g., Deut 4:35, 39; Isa 43:10–11; 44:6; 45:14), like corresponding pagan statements to similar effect (such as exclamations of εἷς θεὸς), should be understood as an index of his or her people’s cultic and affective loyalty."
         read: 2026-11-27
+      - source: heiser-2008-bbr-monotheism
+        locator: "author's PDF p. 1"
+        quote: "scholars also frequently assert that no explicit denial of the existence of other gods occurs until the time of Deutero-Isaiah and thereafter"
+        read: 2026-12-27
+      - source: heiser-2008-bbr-monotheism
+        locator: "author's PDF p. 1"
+        quote: "The data apparently informs us that Israelite religion evolved from polytheism to henotheistic monolatry to monotheism. While this viewpoint dominates scholarly discussion of Israelite religion, the question ought to be asked whether it is lucid."
+        read: 2026-12-27
+      - source: heiser-2008-bbr-monotheism
+        locator: "author's PDF p. 15"
+        quote: "All these passages are transparently concerned with comparing Yahweh to other gods—not comparing Yahweh to beings that do not exist."
+        read: 2026-12-27
   - id: development
     group: "When monotheism emerged"
     question: "Did Israel's religion develop from many gods to one?"

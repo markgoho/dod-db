@@ -233,7 +233,7 @@ statements:
     group: "How Satan became the devil"
     question: "Is the serpent in Genesis 3 Satan?"
     short: "Not in Genesis itself, scholars say. Later Jewish and Christian readers identified the serpent with the devil."
-    text: "Christine Hayes's Yale lectures say that although many later Hellenistic Jewish texts and the New Testament identify the snake as a Satan, in Genesis 3 it is simply a talking animal. Brad Anderson's Bible Odyssey article says the text does not reveal the serpent's nature or identity, that the serpent's association with evil became common in Judaism in the Second Temple period (1 Enoch, the Life of Adam and Eve), and that it was not a long stretch for readers to equate it with Satan. The New American Bible calls Wisdom 2:24 the first biblical text to equate the serpent of Genesis 3 with the devil, and says Christian tradition identified the snake with the devil, citing also John 8:44 and Revelation 12:9 and 20:2. Shawna Dolansky's Bible Odyssey talk says biblical scholars think the “ancient serpent” of Revelation is the serpent of the ancient Near Eastern combat myth, and that the associations of Satan are not brought together with the serpent in the garden until early Christian writings."
+    text: "Christine Hayes's Yale lectures say that although many later Hellenistic Jewish texts and the New Testament identify the snake as a Satan, in Genesis 3 it is simply a talking animal. Brad Anderson's Bible Odyssey article says the text does not reveal the serpent's nature or identity, that the serpent's association with evil became common in Judaism in the Second Temple period (1 Enoch, the Life of Adam and Eve), and that it was not a long stretch for readers to equate it with Satan. The New American Bible calls Wisdom 2:24 the first biblical text to equate the serpent of Genesis 3 with the devil, and says Christian tradition identified the snake with the devil, citing also John 8:44 and Revelation 12:9 and 20:2. John Day, in The Bible and Interpretation, says modern scholars agree that the identification with the devil was later than Genesis, and likewise finds it first in Wisdom 2:24. Not all sources date it so early: Shawna Dolansky's Bible Odyssey talk says biblical scholars think the “ancient serpent” of Revelation is the serpent of the ancient Near Eastern combat myth, and that the associations of Satan are not brought together with the serpent in the garden until early Christian writings."
     cites:
       - source: hayes-rlst145-l4
         locator: "ch. 2 [00:05:44]"
@@ -263,6 +263,14 @@ statements:
         locator: "transcript, closing"
         quote: "So all of those associations–you know, Satan as the devil, as the anti-Christ–all those associations are there in the New Testament, but they’re not brought together with serpent in the garden of Eden until early Christian writings."
         read: 2026-11-26
+      - source: day-2015-serpent-eden
+        locator: "abstract"
+        quote: "modern scholars agree that this was a later identification and not the original meaning"
+        read: 2026-12-27
+      - source: day-2015-serpent-eden
+        locator: "first paragraph"
+        quote: "we find him first equated with the Eden serpent in the apocryphal book of Wisdom"
+        read: 2026-12-27
   - id: lucifer
     group: "How Satan became the devil"
     question: "Is Lucifer in Isaiah 14 Satan?"

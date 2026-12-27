@@ -14,6 +14,8 @@
 # Re-review first pass (lead agent), 2026-11-27. Read and cited: Johnston, Shades of Sheol (2002) p. 83 and Levenson, Resurrection and the Restoration of Israel (2006) pp. 72–73, in Google Books previews opened in Chrome (signed-in Chrome profile; previews are public but the pages shown can vary by viewer), added to sheol's text as the attributed dissent on whether Sheol held all the dead (sheol/12–14); Bauckham's “Early Jewish Visions of Hell” (JTS 1990) read in its 1998 Brill reprint (The Fate of the Dead, Google Books preview), p. 53, added to gehenna-punishment's text (1 Enoch's place of punishment located literally in the valley of Hinnom; gehenna-punishment/10); Buitendag (HTS 2009) re-fetched, his Hades reading and his account of Calvin and the Heidelberg Catechism added to descent's text (descent/8–10). descent stays a “when” statement: the meaning would rest on Buitendag and the NCE entry, whose year is unknown (registry year null; 1967 text possible), so it stays in the text, Calvin attributed; no new statement id. Read, not cited: Kimhi on Psalm 27:13 at Sefaria (primary text; see uncited). Closed with reasons (leads): Bailey 1986 and Reich and Shukron 2003 (JSTOR read online needs a registered account; no other copy), Davies and Allison 1988 and Johnston's NIDB “Gehenna” (Google Books preview unavailable or none; Internet Archive lending only or absent), Bernstein 1993, Himmelfarb 1983 and Kelly (Internet Archive lending only, no Google Books preview, all pre-1996), Räisänen 2007 (an unpublished SBL paper). Flags for the second pass: (1) Johnston classed Scholarly by venue (InterVarsity Press, evangelical academic); (2) whether the sheol short's “without judgment” still stands beside Johnston and Levenson; (3) Google Books pages read from images, not scripted.
 # Independent second agent pass on the #239 re-review, 2026-11-27 (#93 delegation): re-fetched Buitendag (HTS 65.1) with curl and re-opened the three Google Books previews (Johnston p. 83, chapter 3 opening p. 69; Levenson pp. 67, 72, 73; Bauckham pp. 52–54) in my own Chrome tab, plus each book’s About this edition panel; 7/7 changed quotes matched verbatim at their locators (3 by script, descent/8 after normalising space before punctuation; 4 on the page images). No citation cut. Changed: the sheol short, “… a shadowy underworld of the dead, without judgment or torment.” narrowed to “… without torment.”, because Johnston (Sheol reserved for those under divine judgment) and Levenson (Sheol very often has to do with punishment) are two cited authors against an unqualified “without judgment”; the question and the other shorts (gehenna-punishment, descent) stand. Flags for the lead: (1) regenerate the sheol Question Page card (stale after the short change); (2) Levenson p. 72 quotes Johnston, so the two dissenters are not fully independent; (3) bauckham-1998-fate-of-the-dead has series null (believed Supplements to Novum Testamentum 93, unverified on the pages read).
 # Publish resolutions, 2026-11-27 (lead agent, #239 re-review, delegated): (1) sheol short narrowed by the second pass to “… without torment.” accepted: Dolansky, Henning (“no torment”), Bakhos, Hayes and Reyburn and Fry still carry it; Johnston and Levenson put Sheol under divine judgment or punishment, so “without judgment” could not stand as the field's answer. Sheol Question Page card regenerated. (2) Levenson quotes Johnston on p. 72: the two are treated as one strand of dissent, attributed by name in the text; neither is behind a short. (3) bauckham-1998-fate-of-the-dead series left null (unverified). (4) Infographic: the sheol plate's sub-line “all the dead, without judgment or torment” now read stronger than the statement (all is disputed in the text; judgment dropped from the short); reworded to “the dead, without torment”, following the short; art unchanged (one crowd of the dead, nobody separated, still matches the statement); poster and card re-rendered from the worktree's hugo server. Publish rule recomputed: 18 statements, 132 citations, 18 Trigger Claims; core sheol still cites Dolansky, Henning, Bakhos, Hayes, Shaked, Reyburn and Fry, the NABRE and Suriano, plus Johnston and Levenson as attributed dissent; none Host-authored: met.
+# Partial re-review 2026-12-27 (#93 partial: changed statements only; owner delegated; sourcesRead unchanged). Reason: conflict logged for paul (89@00:41:01). Text adds that Greek editions differ at 1 Corinthians 15:55; short unchanged. The show's turn moved from the candidate file to Trigger Claims.
+# Second pass 2026-12-27 (independent; partial: paul/5, trigger 89@00:41:01, one registry entry): source re-fetched by curl, quote and trigger matched. Changed: paul text (“Robinson and Pierpont's edition of the Byzantine text”), paul/5's locator, the registry entry's editor. Nothing cut. Flag: the quote covers the second question only; “death” in the first is in the edition's main text.
 review: 2026-11-26
 delegation:
   by: owner
@@ -705,6 +707,12 @@ citations:
       owner: "",
       note: "First pass 2026-11-26: matched against fetched text; surrounding passage read. Second pass 2026-11-26: re-fetched; quote matched verbatim; attributed as for paul/3. Verified.",
     }
+  paul/5:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against fetched text; surrounding passage read. Second pass 2026-12-27: page re-fetched by curl (HTTP 200); quote matched verbatim in the verse's footnote, and the main text prints θάνατε in both questions; the same variant found in the SBLGNT apparatus file published by Logos on GitHub. Locator widened to “text and apparatus”, since the first “death” is only in the text; “the Byzantine text” narrowed to Robinson and Pierpont's edition of it, which RP stands for. The sentence reports editions only and does not say which text Janse van Rensburg and Van Eck used. Stands.",
+    }
   later-doctrine/1:
     {
       agent: "pass",
@@ -927,6 +935,12 @@ triggers:
       agent: "pass",
       owner: "",
       note: "Ep 190 process-next-episode 2026-11-28: matched at timestamp and speaker in the final Transcript, verbatim; read about two minutes either side. Subject the-dead: Samuel's ghost raised at Endor. No hedge dropped; Heyes replies that heaven and hell as closed systems need Samuel explained away as a demon.",
+    }
+  89@00:41:01:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: moved from the candidate file; verbatim in the final Transcript at timestamp and speaker (Dan McClellan); the conflict it was logged for is met: the statement now reports both readings of 1 Corinthians 15:55. Second pass 2026-12-27: matched verbatim in the final Transcript at timestamp and speaker; about two minutes either side read. It takes the reading the statement reports from the SBL edition, beside Janse van Rensburg and Van Eck's one reference to Hades. Stands.",
     }
 rules:
   publish-rule:
@@ -1247,6 +1261,12 @@ sources:
       agent: "pass",
       owner: "",
       note: "First pass 2026-11-26: Tradition (Got Questions Ministries, an evangelical ministry). Second pass 2026-11-26: re-fetched with curl; the About page confirms “evangelical” in the ministry's own words; pass.",
+    }
+  sblgnt-1-corinthians-15:
+    {
+      agent: pass,
+      owner: "",
+      note: "New entry 2026-12-27: Reference, 2010. Read with its apparatus on Bible Gateway; what the editions print is an uncontested fact. Second pass 2026-12-27: page re-fetched; title, year and publishers confirmed in its copyright line; editor Michael W. Holmes added from the publisher's product page. Pass.",
     }
 leads:
   - "Lloyd R. Bailey, “Gehenna: The Topography of Hell”, Biblical Archaeologist 49 (1986): 187–91, on Kimhi's c. 1200 commentary on Psalm 27 as the source of the dump explanation and on the lack of literary or archaeological support: read only in a scan posted on a private website (godawa.com), neither a publisher nor an author copy; not cited. Also quoted via Papaioannou and Segovia. #239 re-review 2026-11-27: JSTOR (stable/3210000) offers “Read online” only after registering a free account (Chrome, register dialog), so it is not free reading without login; Internet Archive has no copy of the volume; no author or repository copy found. Closed: no qualifying copy. Also pre-1996 (state-of-the-field use would fall outside the window)."
