@@ -43,7 +43,6 @@ books:
   - Deuteronomy
   - Letter of Jeremiah
   - Song of Solomon
-  - Isaiah
   - Baruch
   - 2 Kings
   - 1 Corinthians

@@ -13,7 +13,6 @@ topics:
   - Book of Enoch
   - Daniel
   - divine council
-  - Mary Magdalene
   - Saul
   - Hagar
   - Abortion

@@ -8,7 +8,6 @@ aliases:
 topics:
   - Junia
   - Paul
-  - Mary Magdalene
   - Gnosticism
   - King James Bible
   - YHWH

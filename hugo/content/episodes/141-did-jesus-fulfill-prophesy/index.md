@@ -6,7 +6,6 @@ videoId: VEfI1TgWVHY
 aliases:
   - /episodes/141/
 topics:
-  - Mary Magdalene
   - Paul
   - Septuagint
   - David

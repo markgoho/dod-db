@@ -35,7 +35,6 @@ books:
   - Philemon
   - Revelation
   - Acts
-  - Isaiah
 segments:
   - Chapter and Verse
   - What is That?

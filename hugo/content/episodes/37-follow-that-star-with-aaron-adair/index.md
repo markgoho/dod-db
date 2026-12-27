@@ -17,7 +17,6 @@ topics:
   - Dead Sea Scrolls
   - Jacob
   - King James Bible
-  - Mary Magdalene
   - Nephilim
   - Satan
   - Second Coming

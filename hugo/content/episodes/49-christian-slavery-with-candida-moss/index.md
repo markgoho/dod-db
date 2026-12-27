@@ -8,7 +8,6 @@ aliases:
 topics:
   - Paul
   - Crucifixion
-  - Mary Magdalene
   - Salvation
 tags:
   - Papias of Hierapolis

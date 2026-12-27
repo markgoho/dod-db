@@ -46,8 +46,8 @@ tags:
 books:
   - 2 Maccabees
   - 1 Maccabees
-  - Isaiah
   - Daniel
+  - Isaiah
   - Amos
   - Hosea
   - Matthew

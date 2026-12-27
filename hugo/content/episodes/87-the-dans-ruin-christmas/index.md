@@ -6,7 +6,6 @@ videoId: UNTBSfnu4Rs
 aliases:
   - /episodes/87/
 topics:
-  - Mary Magdalene
   - Christmas
   - Angel
   - David

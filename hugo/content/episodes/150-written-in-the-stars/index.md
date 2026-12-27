@@ -51,11 +51,11 @@ books:
   - Genesis
   - Acts
   - Exodus
-  - Isaiah
   - Deuteronomy
   - Judges
   - Amos
   - Job
+  - Isaiah
   - Joshua
   - 1 Peter
   - 2 Peter

@@ -7,9 +7,9 @@ aliases:
   - /episodes/48/
 topics:
   - Paul
-  - Mary Magdalene
   - John the Baptist
   - Flavius Josephus
+  - Mary Magdalene
   - Holy Spirit
   - Second Coming
   - David

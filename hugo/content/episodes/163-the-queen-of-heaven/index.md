@@ -9,7 +9,6 @@ audioUrl: https://www.patreon.com/api/rss/u/7jEISTZJGt74MZiCm1DWXkobEEQlIAZ7/e/1
 topics:
   - Asherah
   - YHWH
-  - Mary Magdalene
   - Hell
   - Salvation
   - Josiah
@@ -28,7 +27,6 @@ tags:
 books:
   - Jeremiah
   - 2 Kings
-  - Isaiah
 segments:
   - What is That?
   - Taking Issue

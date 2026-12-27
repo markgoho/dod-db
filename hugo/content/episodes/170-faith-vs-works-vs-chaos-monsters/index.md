@@ -10,7 +10,6 @@ topics:
   - King James Bible
   - Adultery
   - Satan
-  - Mary Magdalene
   - Shepherd of Hermas
   - Salvation
   - Decalogue

@@ -46,7 +46,6 @@ tags:
   - Samuel
 books:
   - Genesis
-  - Isaiah
   - Exodus
   - Matthew
   - Psalms

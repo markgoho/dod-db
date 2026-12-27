@@ -60,7 +60,6 @@ books:
   - Wisdom of Solomon
   - 2 Maccabees
   - Sirach
-  - Isaiah
   - Daniel
   - Revelation
   - 2 Timothy

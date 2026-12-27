@@ -33,7 +33,6 @@ books:
   - Deuteronomy
   - Matthew
   - Song of Solomon
-  - Isaiah
   - Exodus
 segments:
   - Taking Issue

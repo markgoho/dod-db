@@ -10,7 +10,6 @@ topics:
   - Council of Nicaea
   - Trinity
   - Crucifixion
-  - Mary Magdalene
   - Angel
   - Baptism
   - Creatio ex nihilo
@@ -29,8 +28,6 @@ tags:
   - Justin Martyr
   - Romans
   - Virgin Birth
-books:
-  - Isaiah
 segments:
   - "All Right, Let's See It"
   - Urban Legends

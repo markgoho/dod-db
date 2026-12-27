@@ -298,6 +298,50 @@ describe("extractScripture", () => {
     });
   });
 
+  describe("abbreviations that are English words", () => {
+    test.each([
+      "Mary's purification is 40 days for a son.",
+      "For a daughter it is 66 days.",
+      "This one is three of the four letters.",
+      "Again, man, I am 6 for 6 on this.",
+      "You know, you're 12 year old.",
+      "We're 11 years old.",
+      "HB 71, House Bill 71, passed.",
+    ])("finds no reference in %p", async transcript => {
+      expect(await extractScripture(transcript)).toEqual([]);
+    });
+
+    test("finds spoken Isaiah references beside the verb 'is'", async () => {
+      const results = await extractScripture(
+        "There is 1 passage, isaiah 40, and Isaiah chapter 66, verse 1. Isa. 7:14 is 1 more.",
+      );
+
+      expect(results).toEqual([
+        {
+          book: "Isaiah",
+          references: ["Isaiah 7:14", "Isaiah 40", "Isaiah 66:1"],
+          mentions: 3,
+        },
+      ]);
+    });
+
+    test("keeps capitalized short abbreviations", async () => {
+      const results = await extractScripture("See Is 1:1, Am 5:24 and Re 4:1.");
+
+      expect(results.map(result => result.book).toSorted()).toEqual([
+        "Amos",
+        "Isaiah",
+        "Revelation",
+      ]);
+    });
+
+    test("still finds a full name the transcript left in lowercase", async () => {
+      const results = await extractScripture("We're in second kings 18.");
+
+      expect(results[0]?.references).toEqual(["2 Kings 18"]);
+    });
+  });
+
   describe("edge cases", () => {
     test("handles empty transcript", async () => {
       const results = await extractScripture("");

@@ -37,7 +37,6 @@ books:
   - Genesis
   - Romans
   - Ezekiel
-  - Amos
   - Isaiah
   - Revelation
   - 1 Chronicles

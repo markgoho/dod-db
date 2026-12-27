@@ -16,7 +16,6 @@ topics:
   - Dead Sea Scrolls
   - Euphrates
   - Josiah
-  - Mary Magdalene
   - YHWH
 tags:
   - Jerusalem

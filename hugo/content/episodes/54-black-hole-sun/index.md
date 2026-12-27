@@ -19,7 +19,6 @@ topics:
   - Salvation
   - Mark of the Beast
   - Marriage
-  - Mary Magdalene
   - Ritual Purity
   - Satan
   - YHWH
@@ -53,7 +52,6 @@ books:
   - Amos
   - Matthew
   - Revelation
-  - Isaiah
 segments:
   - Chapter and Verse
   - Conspiracy Watch

@@ -34,7 +34,6 @@ tags:
   - Justin Martyr
 books:
   - John
-  - Isaiah
   - Exodus
   - Psalms
   - Mark

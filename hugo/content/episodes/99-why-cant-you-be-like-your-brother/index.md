@@ -10,7 +10,6 @@ topics:
   - Masoretic Text
   - Flavius Josephus
   - Paul
-  - Mary Magdalene
   - Masoretes
   - Marriage
   - King James Bible

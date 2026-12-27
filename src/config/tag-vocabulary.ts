@@ -257,13 +257,11 @@ export const tagVocabulary: TagDefinition[] = [
   },
   {
     canonical: "Mary Magdalene",
-    variations: ["Mary"],
+    // Not a bare "Mary": most of those are Jesus's mother.
+    variations: ["Magdalene"],
     category: "character",
     status: "accepted",
-    episodes: [
-      5, 12, 14, 16, 23, 28, 37, 38, 48, 49, 50, 52, 54, 55, 66, 72, 84, 87, 91,
-      94, 99, 123, 127, 128, 133, 136,
-    ],
+    episodes: [12, 48, 50, 84, 94, 123, 127, 133, 136, 148, 185, 189],
   },
   {
     canonical: "Lydia",

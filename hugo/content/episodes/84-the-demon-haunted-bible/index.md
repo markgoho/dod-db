@@ -13,12 +13,12 @@ topics:
   - Jubilees
   - King James Bible
   - Abortion
-  - Mary Magdalene
   - Nephilim
   - Saul
   - Septuagint
   - David
   - Lilith
+  - Mary Magdalene
   - Pharisees
   - Rapture
 tags:

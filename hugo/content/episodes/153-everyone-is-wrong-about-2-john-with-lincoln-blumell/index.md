@@ -9,7 +9,6 @@ audioUrl: https://www.patreon.com/api/rss/u/7jEISTZJGt74MZiCm1DWXkobEEQlIAZ7/e/1
 topics:
   - Eclecte
   - Junia
-  - Mary Magdalene
   - Paul
   - Septuagint
 tags:
@@ -28,8 +27,6 @@ tags:
 books:
   - 2 John
   - 3 John
-  - Isaiah
-  - Galatians
 guests:
   - Lincoln Blumell
 episodeTopic: Lady Eclecte
@@ -109,7 +106,7 @@ draft: false
 {{< line >}}[00:28:58.710] Lincoln Blumell: So to have like the shorter reading? Or you mean—{{< /line >}}
 {{< line >}}[00:29:01.855] Dan McClellan: Well, if we're going to— because it doesn't— either reading requires we fiddle with the text a little bit. And we've figured out a way to account for how the "Eklekte as a name" reading could be what was in the autograph. What kind of process, what kind of problems would have to have happened to get from an autograph that was using "elect lady" as a metaphor to what we have in the manuscripts today?{{< /line >}}
 {{< line >}}[00:29:31.919] Lincoln Blumell: To what we have in the manuscripts today. You know, in the manuscripts, you know, this is interesting. You know, of course, our earliest manuscripts of, you know, {{< scripture ref="2 John" >}} are in, you know, Codex Vaticanus and Sinaiticus, right? These two major, you know, Bibles from the 4th century. And both of them have the shorter reading, right? This have eklekte kuria. In both those. And what's interesting is you start looking, you know, you have also Alexandrinus. But what's interesting there, and I point this out, that in fact there, you know, the letter starts the outside part of a page and that the corner's torn off. So you actually don't know what the reading is there. So actually you have the two, but you don't have Alexandrinus. Then you have— there's a sheet of papyrus, well, actually parchment. It's 0232 in the numbering scheme they have for this. It's P. Antinoopolis 12. And what's interesting with this, you have the beginning of {{< scripture ref="2 John" >}}, but actually begins with "Kuria." You're missing the first line before it got lost, which is kind of like, oh my goodness, it'd be nice to have a little bit more.{{< /line >}}
-{{< line >}}[00:30:34.565] Lincoln Blumell: Yeah. And then you have another manuscript, {{< scripture ref="Galatians 048" >}}, where it's a palimpsested text from the 5th century.{{< /line >}}
+{{< line >}}[00:30:34.565] Lincoln Blumell: Yeah. And then you have another manuscript, GA 048, where it's a palimpsested text from the 5th century.{{< /line >}}
 {{< line >}}[00:30:41.218] Dan McClellan: But the first palimpsest is where the text has been overwritten by another, where they scrape the ink off, they usually rotate the text, and then they write the new text on top. So we restore the text that was underneath.{{< /line >}}
 {{< line >}}[00:30:56.776] Lincoln Blumell: So you can't tell— the first verse of {{< scripture ref="2 John" >}} doesn't become legible till halfway through. So you can't say what the reading was. And then you have a papyrus, P. Bodmer 17, where you have like a fragment about this big from {{< scripture ref="2 John 1" >}} with like 6 letters. And so you can't make any definitive argument. And so, you know, what's interesting is when you look at the manuscript evidence, you know, for the first, you know, 8, 9 centuries, you only have Vaticanus and Sinaiticus for this. And so they have shorter, but all the other ones are not diagnostic in solving this, this problem. And then you're now into, you know, minuscules, which are, you know, a different Greek script. This is where you have a more cursive script and you get lots and lots of minuscules. And what's interesting is once you invite the minuscule evidence, this longer reading 'Eklekte te kuria' is attested in a couple of pretty important minuscules. It first appears in one, it's called GA, which stands for Gregory-Aland. It's this numbering system they use. It's 1243. It's from St. Catherine's, dates to the 11th century, but a very important text.{{< /line >}}
 {{< line >}}[00:32:03.211] Lincoln Blumell: They say it preserved a lot of earlier readings. So you have this longer reading and then you have it in a series of manuscripts that are all related to that text, which is actually quite significant. Up. And you mentioned textual criticism because, as you know, you know, often you have these families of manuscripts and they might, you know, copy things because it is possible, right, that somebody, maybe somebody could say, hey, you know, this is actually an error where somebody has copied an extra T, right? They Eklekte, threw an extra T and it was a one-off. But when you actually see a family repeating this again and again and again over 5, 6 manuscripts, you're like, no, that is being deliberately copied. So, it's strength, and we're actually dealing with the real variant reading here, which is interesting. All the manuscripts have it, are actually related to this. And so, the manuscript evidence, it appears later, but we only have, right, really early, we just have the two earlier manuscripts where they have the shorter reading, not the longer one.{{< /line >}}

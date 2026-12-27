@@ -7,9 +7,9 @@ aliases:
   - /episodes/189/
 audioUrl: https://www.patreon.com/api/rss/u/7jEISTZJGt74MZiCm1DWXkobEEQlIAZ7/e/175375604.mp3?sig=vyufUBgWZuKr0s4bnMZQcbl5_Gxeb7tgwdyMaqZP_V4%3D
 topics:
-  - Mary Magdalene
   - Monotheism
   - Holy Spirit
+  - Mary Magdalene
   - Satan
   - Hell
   - Witch of Endor

@@ -6,7 +6,6 @@ videoId: XC0oJyopPgo
 aliases:
   - /episodes/140/
 topics:
-  - Mary Magdalene
   - Flavius Josephus
   - Crucifixion
   - Immaculate Conception

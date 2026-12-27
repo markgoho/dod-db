@@ -15,12 +15,12 @@ topics:
   - Acts of Paul and Thecla
   - Pharisees
   - Demon
-  - Mary Magdalene
   - Atheism
   - David
   - Hell
   - Junia
   - Marriage
+  - Mary Magdalene
   - Trinity
 tags:
   - Beelzebul

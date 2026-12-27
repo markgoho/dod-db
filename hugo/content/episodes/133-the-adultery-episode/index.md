@@ -56,7 +56,6 @@ books:
   - Hosea
   - Matthew
   - 1 Corinthians
-  - Isaiah
   - Revelation
   - 2 Chronicles
 segments:

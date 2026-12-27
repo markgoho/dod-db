@@ -8,10 +8,10 @@ aliases:
 audioUrl: https://www.patreon.com/api/rss/u/7jEISTZJGt74MZiCm1DWXkobEEQlIAZ7/e/172683056.mp3?sig=9R0W-tu5f4q40L6m6nkun--w76AfI0kSn1G6hdm7l_s%3D
 topics:
   - Dead Sea Scrolls
-  - Mary Magdalene
   - Holy Spirit
   - Septuagint
   - Monotheism
+  - Mary Magdalene
   - Omni Attributes
   - Christmas
   - YHWH

@@ -11,7 +11,6 @@ topics:
   - King James Bible
   - Decalogue
   - John the Baptist
-  - Mary Magdalene
   - Didache
   - Holy Spirit
   - Univocality

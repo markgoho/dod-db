@@ -49,10 +49,9 @@ books:
   - Job
   - Psalms
   - Exodus
-  - Isaiah
   - Deuteronomy
+  - Isaiah
   - Numbers
-  - Revelation
 segments:
   - Taking Issue
   - What is That?

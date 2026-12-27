@@ -9,7 +9,6 @@ topics:
   - Magi
   - Star of Bethlehem
   - Christmas
-  - Mary Magdalene
   - Crucifixion
   - Septuagint
 tags:

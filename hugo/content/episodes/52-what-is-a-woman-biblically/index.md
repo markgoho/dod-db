@@ -13,7 +13,6 @@ topics:
   - Junia
   - Univocality
   - Hell
-  - Mary Magdalene
   - Paul
 tags:
   - Adam
@@ -29,10 +28,9 @@ books:
   - 1 Chronicles
   - 1 Samuel
   - Romans
-  - Isaiah
+  - 1 Timothy
   - Galatians
   - 1 Peter
-  - 1 Timothy
   - Proverbs
   - Ephesians
   - 1 Corinthians

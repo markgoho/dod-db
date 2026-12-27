@@ -40,8 +40,6 @@ books:
   - 2 Kings
   - Judges
   - Acts
-  - Revelation
-  - Isaiah
   - 1 Chronicles
   - Exodus
   - Genesis

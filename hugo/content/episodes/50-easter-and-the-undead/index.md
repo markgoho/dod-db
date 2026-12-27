@@ -6,11 +6,11 @@ videoId: vHKXU5rmwyo
 aliases:
   - /episodes/50/
 topics:
-  - Mary Magdalene
   - Triumphal Entry
   - Crucifixion
   - Demon
   - Easter
+  - Mary Magdalene
   - Hell
   - King James Bible
   - Paul
@@ -46,7 +46,6 @@ books:
   - John
   - Luke
   - Matthew
-  - Isaiah
   - 2 Maccabees
 segments:
   - Chapter and Verse

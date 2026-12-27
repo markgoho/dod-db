@@ -196,8 +196,8 @@
       },
       {
         "book": "Isaiah",
-        "references": ["Isaiah 2", "Isaiah 27:1"],
-        "mentions": 3
+        "references": ["Isaiah 27:1"],
+        "mentions": 2
       },
       {
         "book": "Numbers",
@@ -592,11 +592,6 @@
         "mentions": 2
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah 50"],
-        "mentions": 1
-      },
-      {
         "book": "Judges",
         "references": ["Judges 19"],
         "mentions": 1
@@ -834,10 +829,6 @@
         "mentions": 2
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 2
-      },
-      {
         "tag": "Angel",
         "mentions": 1
       },
@@ -917,13 +908,7 @@
       }
     ],
     "speakers": ["Dan McClellan", "Dan Beecher"],
-    "scriptures": [
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 100"],
-        "mentions": 2
-      }
-    ],
+    "scriptures": [],
     "episodeNumber": 5
   },
   {
@@ -1653,17 +1638,6 @@
         "mentions": 6
       },
       {
-        "book": "Isaiah",
-        "references": [
-          "Isaiah 1",
-          "Isaiah 2",
-          "Isaiah 3",
-          "Isaiah 18",
-          "Isaiah 100"
-        ],
-        "mentions": 6
-      },
-      {
         "book": "Mark",
         "references": ["Mark 2"],
         "mentions": 3
@@ -2122,7 +2096,7 @@
     "tags": [
       {
         "tag": "Mary Magdalene",
-        "mentions": 168
+        "mentions": 80
       },
       {
         "tag": "Peter",
@@ -2550,10 +2524,6 @@
         "mentions": 1
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 1
-      },
-      {
         "tag": "Asherah Pole",
         "mentions": 5
       },
@@ -2893,10 +2863,6 @@
       },
       {
         "tag": "Judas Iscariot",
-        "mentions": 3
-      },
-      {
-        "tag": "Mary Magdalene",
         "mentions": 3
       },
       {
@@ -3951,11 +3917,6 @@
         "mentions": 3
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah 100", "Isaiah 130"],
-        "mentions": 2
-      },
-      {
         "book": "Daniel",
         "references": ["Daniel"],
         "mentions": 2
@@ -4397,10 +4358,6 @@
       },
       {
         "tag": "John the Baptist",
-        "mentions": 2
-      },
-      {
-        "tag": "Mary Magdalene",
         "mentions": 2
       },
       {
@@ -5097,11 +5054,6 @@
         "book": "Psalms",
         "references": ["Psalms 29:1"],
         "mentions": 1
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 120"],
-        "mentions": 1
       }
     ],
     "episodeNumber": 27
@@ -5167,10 +5119,6 @@
       },
       {
         "tag": "divine council",
-        "mentions": 3
-      },
-      {
-        "tag": "Mary Magdalene",
         "mentions": 3
       },
       {
@@ -5544,11 +5492,6 @@
         "mentions": 2
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah 40"],
-        "mentions": 1
-      },
-      {
         "book": "Numbers",
         "references": ["Numbers"],
         "mentions": 1
@@ -5865,14 +5808,14 @@
         "mentions": 8
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah 1", "Isaiah 10", "Isaiah 613"],
-        "mentions": 3
-      },
-      {
         "book": "Acts",
         "references": ["Acts", "Acts 15"],
         "mentions": 2
+      },
+      {
+        "book": "Isaiah",
+        "references": ["Isaiah 1"],
+        "mentions": 1
       }
     ],
     "episodeNumber": 31
@@ -6169,8 +6112,8 @@
       },
       {
         "book": "Revelation",
-        "references": ["Revelation", "Revelation 12"],
-        "mentions": 3
+        "references": ["Revelation"],
+        "mentions": 2
       },
       {
         "book": "Galatians",
@@ -6365,11 +6308,6 @@
         "book": "Daniel",
         "references": ["Daniel", "Daniel 1:1", "Daniel 2", "Daniel 7"],
         "mentions": 9
-      },
-      {
-        "book": "Revelation",
-        "references": ["Revelation 11"],
-        "mentions": 1
       },
       {
         "book": "Isaiah",
@@ -6887,10 +6825,6 @@
         "mentions": 1
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 1
-      },
-      {
         "tag": "Nephilim",
         "mentions": 1
       },
@@ -6994,10 +6928,6 @@
       {
         "tag": "Persia",
         "mentions": 6
-      },
-      {
-        "tag": "Mary Magdalene",
-        "mentions": 5
       },
       {
         "tag": "Apocrypha",
@@ -7309,8 +7239,8 @@
       },
       {
         "book": "Isaiah",
-        "references": ["Isaiah 27:1", "Isaiah 100"],
-        "mentions": 4
+        "references": ["Isaiah 27:1"],
+        "mentions": 3
       },
       {
         "book": "John",
@@ -7856,11 +7786,6 @@
           "John 17"
         ],
         "mentions": 20
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 100"],
-        "mentions": 4
       },
       {
         "book": "Exodus",
@@ -8437,11 +8362,6 @@
         "mentions": 4
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah", "Isaiah 13"],
-        "mentions": 2
-      },
-      {
         "book": "1 Samuel",
         "references": ["1 Samuel"],
         "mentions": 2
@@ -8450,6 +8370,11 @@
         "book": "Psalms",
         "references": ["Psalms 97"],
         "mentions": 2
+      },
+      {
+        "book": "Isaiah",
+        "references": ["Isaiah"],
+        "mentions": 1
       },
       {
         "book": "Exodus",
@@ -8738,13 +8663,7 @@
       }
     ],
     "speakers": ["Dan McClellan", "Dan Beecher", "Lindsay Graham"],
-    "scriptures": [
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 40"],
-        "mentions": 1
-      }
-    ],
+    "scriptures": [],
     "episodeNumber": 47
   },
   {
@@ -8763,10 +8682,6 @@
         "mentions": 9
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 8
-      },
-      {
         "tag": "John the Baptist",
         "mentions": 7
       },
@@ -8776,6 +8691,10 @@
       },
       {
         "tag": "Flavius Josephus",
+        "mentions": 4
+      },
+      {
+        "tag": "Mary Magdalene",
         "mentions": 4
       },
       {
@@ -8982,10 +8901,6 @@
         "mentions": 1
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 1
-      },
-      {
         "tag": "Protestantism",
         "mentions": 1
       },
@@ -9048,10 +8963,6 @@
         "mentions": 15
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 14
-      },
-      {
         "tag": "Bethany",
         "mentions": 10
       },
@@ -9089,6 +9000,10 @@
       },
       {
         "tag": "Garden of Gethsemane",
+        "mentions": 4
+      },
+      {
+        "tag": "Mary Magdalene",
         "mentions": 4
       },
       {
@@ -9221,11 +9136,6 @@
         "book": "Matthew",
         "references": ["Matthew 27:34", "Matthew 27:48"],
         "mentions": 3
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 3"],
-        "mentions": 1
       },
       {
         "book": "2 Maccabees",
@@ -9365,10 +9275,6 @@
         "mentions": 1
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 1
-      },
-      {
         "tag": "Paul",
         "mentions": 1
       }
@@ -9441,9 +9347,9 @@
         "mentions": 3
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah 1", "Isaiah 80"],
-        "mentions": 2
+        "book": "1 Timothy",
+        "references": ["1 Timothy"],
+        "mentions": 3
       },
       {
         "book": "Galatians",
@@ -9453,11 +9359,6 @@
       {
         "book": "1 Peter",
         "references": ["1 Peter", "1 Peter 3:1"],
-        "mentions": 2
-      },
-      {
-        "book": "1 Timothy",
-        "references": ["1 Timothy"],
         "mentions": 2
       },
       {
@@ -9763,10 +9664,6 @@
         "mentions": 1
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 1
-      },
-      {
         "tag": "Nero",
         "mentions": 1
       },
@@ -9868,11 +9765,6 @@
       {
         "book": "Revelation",
         "references": ["Revelation"],
-        "mentions": 1
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 666"],
         "mentions": 1
       }
     ],
@@ -10019,10 +9911,6 @@
       },
       {
         "tag": "Maccabees",
-        "mentions": 1
-      },
-      {
-        "tag": "Mary Magdalene",
         "mentions": 1
       },
       {
@@ -10735,11 +10623,6 @@
         "mentions": 3
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah 1"],
-        "mentions": 1
-      },
-      {
         "book": "Daniel",
         "references": ["Daniel"],
         "mentions": 1
@@ -10922,11 +10805,6 @@
       {
         "book": "Romans",
         "references": ["Romans 4"],
-        "mentions": 1
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 20"],
         "mentions": 1
       }
     ],
@@ -11999,11 +11877,6 @@
         "book": "Ezekiel",
         "references": ["Ezekiel 13"],
         "mentions": 2
-      },
-      {
-        "book": "Revelation",
-        "references": ["Revelation 40"],
-        "mentions": 1
       }
     ],
     "episodeNumber": 65
@@ -12092,10 +11965,6 @@
         "mentions": 1
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 1
-      },
-      {
         "tag": "Masoretic Text",
         "mentions": 1
       },
@@ -12149,11 +12018,6 @@
         "book": "Exodus",
         "references": ["Exodus 3", "Exodus 20", "Exodus 34"],
         "mentions": 4
-      },
-      {
-        "book": "Habakkuk",
-        "references": ["Habakkuk 71"],
-        "mentions": 1
       },
       {
         "book": "Judges",
@@ -12478,11 +12342,6 @@
       {
         "book": "Genesis",
         "references": ["Genesis 38"],
-        "mentions": 1
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 22"],
         "mentions": 1
       },
       {
@@ -13312,10 +13171,6 @@
       },
       {
         "tag": "Leah",
-        "mentions": 1
-      },
-      {
-        "tag": "Mary Magdalene",
         "mentions": 1
       },
       {
@@ -14929,10 +14784,6 @@
         "mentions": 2
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 2
-      },
-      {
         "tag": "Nephilim",
         "mentions": 2
       },
@@ -14982,6 +14833,10 @@
       },
       {
         "tag": "Lilith",
+        "mentions": 1
+      },
+      {
+        "tag": "Mary Magdalene",
         "mentions": 1
       },
       {
@@ -15437,10 +15292,6 @@
       {
         "tag": "Bethlehem",
         "mentions": 21
-      },
-      {
-        "tag": "Mary Magdalene",
-        "mentions": 17
       },
       {
         "tag": "Jerusalem",
@@ -16249,10 +16100,6 @@
         "mentions": 1
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 1
-      },
-      {
         "tag": "Omni Attributes",
         "mentions": 1
       },
@@ -16785,10 +16632,6 @@
         "mentions": 7
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 5
-      },
-      {
         "tag": "Satan",
         "mentions": 5
       },
@@ -16838,6 +16681,10 @@
       },
       {
         "tag": "Marcion",
+        "mentions": 2
+      },
+      {
+        "tag": "Mary Magdalene",
         "mentions": 2
       },
       {
@@ -17641,10 +17488,6 @@
         "mentions": 6
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 6
-      },
-      {
         "tag": "Masoretes",
         "mentions": 6
       },
@@ -18018,11 +17861,6 @@
         "book": "Acts",
         "references": ["Acts"],
         "mentions": 2
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 72"],
-        "mentions": 1
       }
     ],
     "episodeNumber": 100
@@ -18633,7 +18471,7 @@
       },
       {
         "book": "Isaiah",
-        "references": ["Isaiah 43:10", "Isaiah 45:21", "Isaiah 100"],
+        "references": ["Isaiah 43:10", "Isaiah 45:21", "Isaiah 47:8"],
         "mentions": 3
       },
       {
@@ -19210,11 +19048,6 @@
         "mentions": 1
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah 50"],
-        "mentions": 1
-      },
-      {
         "book": "Exodus",
         "references": ["Exodus 22"],
         "mentions": 1
@@ -19315,11 +19148,6 @@
         "book": "Exodus",
         "references": ["Exodus 1:8", "Exodus 4", "Exodus 7", "Exodus 7:13"],
         "mentions": 5
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 13"],
-        "mentions": 1
       }
     ],
     "episodeNumber": 109
@@ -21804,15 +21632,15 @@
         "mentions": 8
       },
       {
+        "tag": "Mary Magdalene",
+        "mentions": 7
+      },
+      {
         "tag": "Judah",
         "mentions": 6
       },
       {
         "tag": "Judaism",
-        "mentions": 6
-      },
-      {
-        "tag": "Mary Magdalene",
         "mentions": 6
       },
       {
@@ -22222,23 +22050,18 @@
         "mentions": 3
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah 6", "Isaiah 100"],
-        "mentions": 2
-      },
-      {
         "book": "Deuteronomy",
         "references": ["Deuteronomy 32:8-9"],
         "mentions": 2
       },
       {
-        "book": "Numbers",
-        "references": ["Numbers 13"],
+        "book": "Isaiah",
+        "references": ["Isaiah 6"],
         "mentions": 1
       },
       {
-        "book": "Revelation",
-        "references": ["Revelation 300"],
+        "book": "Numbers",
+        "references": ["Numbers 13"],
         "mentions": 1
       }
     ]
@@ -22656,11 +22479,6 @@
         "mentions": 6
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah 4", "Isaiah 126"],
-        "mentions": 2
-      },
-      {
         "book": "Baruch",
         "references": ["Baruch"],
         "mentions": 2
@@ -22912,10 +22730,6 @@
         "mentions": 1
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 1
-      },
-      {
         "tag": "Polybius",
         "mentions": 1
       },
@@ -23001,11 +22815,6 @@
       {
         "book": "Revelation",
         "references": ["Revelation"],
-        "mentions": 1
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 1:14"],
         "mentions": 1
       }
     ]
@@ -23335,8 +23144,8 @@
       },
       {
         "book": "Isaiah",
-        "references": ["Isaiah 3:29", "Isaiah 45", "Isaiah 45:1"],
-        "mentions": 3
+        "references": ["Isaiah 45", "Isaiah 45:1"],
+        "mentions": 2
       },
       {
         "book": "Exodus",
@@ -23919,11 +23728,6 @@
         "mentions": 3
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah 15", "Isaiah 20"],
-        "mentions": 2
-      },
-      {
         "book": "Revelation",
         "references": ["Revelation"],
         "mentions": 1
@@ -24316,10 +24120,6 @@
         "mentions": 48
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 11
-      },
-      {
         "tag": "Protestantism",
         "mentions": 11
       },
@@ -24385,6 +24185,10 @@
       },
       {
         "tag": "Martin Luther",
+        "mentions": 1
+      },
+      {
+        "tag": "Mary Magdalene",
         "mentions": 1
       },
       {
@@ -24753,11 +24557,6 @@
         "mentions": 19
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah 5", "Isaiah 49", "Isaiah 50"],
-        "mentions": 3
-      },
-      {
         "book": "Exodus",
         "references": ["Exodus 23", "Exodus 24"],
         "mentions": 2
@@ -24889,18 +24688,17 @@
     "scriptures": [
       {
         "book": "2 Thessalonians",
-        "references": ["2 Thessalonians", "2 Thessalonians 3:10"],
-        "mentions": 5
+        "references": [
+          "2 Thessalonians",
+          "2 Thessalonians 3",
+          "2 Thessalonians 3:10"
+        ],
+        "mentions": 6
       },
       {
         "book": "Genesis",
         "references": ["Genesis"],
         "mentions": 2
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 2"],
-        "mentions": 1
       },
       {
         "book": "2 Timothy",
@@ -25111,13 +24909,8 @@
       },
       {
         "book": "2 Samuel",
-        "references": ["2 Samuel"],
-        "mentions": 1
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 2"],
-        "mentions": 1
+        "references": ["2 Samuel", "2 Samuel 12"],
+        "mentions": 2
       },
       {
         "book": "2 Chronicles",
@@ -25153,10 +24946,6 @@
     "processedAt": "2026-04-05T14:35:35.126Z",
     "transcriptPath": "data/transcripts/2025-12-08-immaculate-apologetics.txt",
     "tags": [
-      {
-        "tag": "Mary Magdalene",
-        "mentions": 23
-      },
       {
         "tag": "Flavius Josephus",
         "mentions": 17
@@ -25340,10 +25129,6 @@
       {
         "tag": "Nazareth",
         "mentions": 39
-      },
-      {
-        "tag": "Mary Magdalene",
-        "mentions": 12
       },
       {
         "tag": "Galilee",
@@ -25778,11 +25563,6 @@
         "mentions": 2
       },
       {
-        "book": "Amos",
-        "references": ["Amos 6"],
-        "mentions": 1
-      },
-      {
         "book": "Isaiah",
         "references": ["Isaiah 7"],
         "mentions": 1
@@ -25920,10 +25700,6 @@
       },
       {
         "tag": "Marriage",
-        "mentions": 1
-      },
-      {
-        "tag": "Mary Magdalene",
         "mentions": 1
       },
       {
@@ -26193,14 +25969,8 @@
     "scriptures": [
       {
         "book": "Isaiah",
-        "references": [
-          "Isaiah 11",
-          "Isaiah 11:1",
-          "Isaiah 42",
-          "Isaiah 53",
-          "Isaiah 100"
-        ],
-        "mentions": 8
+        "references": ["Isaiah 11", "Isaiah 11:1", "Isaiah 42", "Isaiah 53"],
+        "mentions": 7
       },
       {
         "book": "Deuteronomy",
@@ -26667,10 +26437,6 @@
         "mentions": 2
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 2
-      },
-      {
         "tag": "Apocrypha",
         "mentions": 1
       },
@@ -26712,6 +26478,10 @@
       },
       {
         "tag": "Marriage",
+        "mentions": 1
+      },
+      {
+        "tag": "Mary Magdalene",
         "mentions": 1
       },
       {
@@ -27150,11 +26920,6 @@
         "mentions": 5
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah 14:12", "Isaiah 70", "Isaiah 145"],
-        "mentions": 4
-      },
-      {
         "book": "Deuteronomy",
         "references": ["Deuteronomy 4", "Deuteronomy 32:8"],
         "mentions": 4
@@ -27173,6 +26938,11 @@
         "book": "Job",
         "references": ["Job"],
         "mentions": 2
+      },
+      {
+        "book": "Isaiah",
+        "references": ["Isaiah 14:12"],
+        "mentions": 1
       },
       {
         "book": "Joshua",
@@ -27559,10 +27329,6 @@
         "mentions": 1
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 1
-      },
-      {
         "tag": "Onesimus",
         "mentions": 1
       },
@@ -27617,17 +27383,7 @@
       {
         "book": "3 John",
         "references": ["3 John", "3 John 1"],
-        "mentions": 14
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 3"],
-        "mentions": 1
-      },
-      {
-        "book": "Galatians",
-        "references": ["Galatians 048"],
-        "mentions": 1
+        "mentions": 15
       }
     ],
     "episodeTopic": "Lady Eclecte"
@@ -28924,14 +28680,14 @@
         "mentions": 5
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah", "Isaiah 167"],
-        "mentions": 2
-      },
-      {
         "book": "Daniel",
         "references": ["Daniel"],
         "mentions": 2
+      },
+      {
+        "book": "Isaiah",
+        "references": ["Isaiah"],
+        "mentions": 1
       },
       {
         "book": "Amos",
@@ -29059,10 +28815,6 @@
         "mentions": 1
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 1
-      },
-      {
         "tag": "Median Kingdom",
         "mentions": 1
       },
@@ -29121,8 +28873,8 @@
       },
       {
         "book": "Isaiah",
-        "references": ["Isaiah", "Isaiah 1", "Isaiah 45", "Isaiah 45:1"],
-        "mentions": 4
+        "references": ["Isaiah", "Isaiah 45", "Isaiah 45:1"],
+        "mentions": 3
       },
       {
         "book": "Ezra",
@@ -29336,8 +29088,8 @@
     "scriptures": [
       {
         "book": "John",
-        "references": ["John", "John 1:1", "John 5:7-8", "John 10"],
-        "mentions": 16
+        "references": ["John", "John 1:1", "John 10"],
+        "mentions": 15
       },
       {
         "book": "Revelation",
@@ -29358,11 +29110,6 @@
         "book": "Genesis",
         "references": ["Genesis 18", "Genesis 31:13"],
         "mentions": 2
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 1"],
-        "mentions": 1
       },
       {
         "book": "Exodus",
@@ -29628,10 +29375,6 @@
         "mentions": 5
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 3
-      },
-      {
         "tag": "Hell",
         "mentions": 1
       },
@@ -29699,11 +29442,6 @@
         "book": "2 Kings",
         "references": ["2 Kings 22", "2 Kings"],
         "mentions": 2
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 2"],
-        "mentions": 1
       }
     ]
   },
@@ -30810,10 +30548,6 @@
         "mentions": 4
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 4
-      },
-      {
         "tag": "Baal",
         "mentions": 11
       },
@@ -30942,8 +30676,8 @@
     "scriptures": [
       {
         "book": "Isaiah",
-        "references": ["Isaiah 2", "Isaiah 27", "Isaiah 27:1", "Isaiah 51:9"],
-        "mentions": 9
+        "references": ["Isaiah 27", "Isaiah 27:1", "Isaiah 51:9"],
+        "mentions": 7
       },
       {
         "book": "Psalms",
@@ -31245,11 +30979,6 @@
         "book": "Genesis",
         "references": ["Genesis 2:17", "Genesis 6"],
         "mentions": 2
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 100"],
-        "mentions": 1
       },
       {
         "book": "1 Samuel",
@@ -31788,11 +31517,6 @@
     "speakers": ["Dan McClellan", "Dan Beecher"],
     "episodeNumber": 175,
     "scriptures": [
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 15", "Isaiah 40", "Isaiah 66"],
-        "mentions": 3
-      },
       {
         "book": "John",
         "references": ["John"],
@@ -32702,11 +32426,6 @@
         "mentions": 1
       },
       {
-        "book": "Isaiah",
-        "references": ["Isaiah 3"],
-        "mentions": 1
-      },
-      {
         "book": "1 Peter",
         "references": ["1 Peter 4"],
         "mentions": 1
@@ -32871,8 +32590,13 @@
     "scriptures": [
       {
         "book": "2 Kings",
-        "references": ["2 Kings", "2 Kings 9", "2 Kings 12:17-18"],
-        "mentions": 5
+        "references": [
+          "2 Kings",
+          "2 Kings 9",
+          "2 Kings 12:17-18",
+          "2 Kings 9:20"
+        ],
+        "mentions": 7
       },
       {
         "book": "Judges",
@@ -32883,16 +32607,6 @@
         "book": "Acts",
         "references": ["Acts 23", "Acts 23:1", "Acts 25:10", "Acts 26"],
         "mentions": 4
-      },
-      {
-        "book": "Revelation",
-        "references": ["Revelation 2"],
-        "mentions": 2
-      },
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 2"],
-        "mentions": 2
       },
       {
         "book": "1 Chronicles",
@@ -33250,8 +32964,8 @@
     "scriptures": [
       {
         "book": "Isaiah",
-        "references": ["Isaiah 45:1", "Isaiah 53", "Isaiah 100"],
-        "mentions": 4
+        "references": ["Isaiah 45:1", "Isaiah 53"],
+        "mentions": 3
       },
       {
         "book": "Psalms",
@@ -33499,10 +33213,6 @@
         "mentions": 3
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 7
-      },
-      {
         "tag": "Deuteronomy",
         "mentions": 1
       },
@@ -33517,6 +33227,10 @@
       {
         "tag": "Monotheism",
         "mentions": 3
+      },
+      {
+        "tag": "Mary Magdalene",
+        "mentions": 1
       },
       {
         "tag": "Omni Attributes",
@@ -34263,10 +33977,6 @@
     "transcriptPath": "data/transcripts/2026-11-15-magic-or-miracle-shaily-patel-on-policing-divine-power.txt",
     "tags": [
       {
-        "tag": "Mary Magdalene",
-        "mentions": 2
-      },
-      {
         "tag": "Monotheism",
         "mentions": 2
       },
@@ -34285,6 +33995,10 @@
       {
         "tag": "Romans",
         "mentions": 2
+      },
+      {
+        "tag": "Mary Magdalene",
+        "mentions": 1
       },
       {
         "tag": "Origen",
@@ -34447,10 +34161,6 @@
         "mentions": 10
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 1
-      },
-      {
         "tag": "Hell",
         "mentions": 4
       },
@@ -34487,11 +34197,6 @@
     "speakers": ["Michael Heyes", "Dan McClellan", "Dan Beecher"],
     "episodeNumber": 190,
     "scriptures": [
-      {
-        "book": "Isaiah",
-        "references": ["Isaiah 2", "Isaiah 7"],
-        "mentions": 2
-      },
       {
         "book": "Revelation",
         "references": ["Revelation"],
@@ -34732,10 +34437,6 @@
         "mentions": 4
       },
       {
-        "tag": "Mary Magdalene",
-        "mentions": 9
-      },
-      {
         "tag": "Eve",
         "mentions": 1
       },
@@ -34821,17 +34522,6 @@
     "episodeNumber": 192,
     "scriptures": [
       {
-        "book": "Isaiah",
-        "references": [
-          "Isaiah 1",
-          "Isaiah 4",
-          "Isaiah 9",
-          "Isaiah 9:6",
-          "Isaiah 16"
-        ],
-        "mentions": 5
-      },
-      {
         "book": "Luke",
         "references": ["Luke", "Luke 3"],
         "mentions": 5
@@ -34840,6 +34530,11 @@
         "book": "Matthew",
         "references": ["Matthew", "Matthew 1"],
         "mentions": 3
+      },
+      {
+        "book": "Isaiah",
+        "references": ["Isaiah 9", "Isaiah 9:6"],
+        "mentions": 2
       },
       {
         "book": "Jeremiah",

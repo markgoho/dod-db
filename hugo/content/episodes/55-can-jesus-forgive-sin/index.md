@@ -18,7 +18,6 @@ topics:
   - Dead Sea Scrolls
   - Demon
   - Hagar
-  - Mary Magdalene
   - Saul
   - YHWH
 tags:

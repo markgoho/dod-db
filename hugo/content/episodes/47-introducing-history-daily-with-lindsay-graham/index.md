@@ -7,8 +7,6 @@ aliases:
   - /episodes/47/
 topics:
   - Marriage
-books:
-  - Isaiah
 guests:
   - Lindsay Graham
 draft: false
