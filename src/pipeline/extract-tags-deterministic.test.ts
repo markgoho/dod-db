@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { tagVocabulary } from "../config/tag-vocabulary.js";
 import { extractTagsDeterministic } from "./extract-tags-deterministic.js";
 
 async function countMagdalene(transcript: string): Promise<number> {
@@ -23,5 +24,18 @@ describe("Mary Magdalene tag", () => {
         "Mary Magdalene came first. The blessing of the Magdalene. Mary called Magdalene, from whom seven demons had gone out.",
       ),
     ).toBe(3);
+  });
+});
+
+describe("Mary, mother of Jesus tag", () => {
+  test("never counts a bare Mary without LLM verification", async () => {
+    const tag = tagVocabulary.find(
+      entry => entry.canonical === "Mary, mother of Jesus",
+    );
+    expect(tag?.llmVerify).toBe(true);
+    expect(tag?.variations).toContain("Mary");
+
+    const tags = await extractTagsDeterministic("Mary greets Elizabeth.");
+    expect(tags.map(entry => entry.tag)).not.toContain("Mary, mother of Jesus");
   });
 });
