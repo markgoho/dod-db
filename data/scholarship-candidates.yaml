@@ -277,7 +277,23 @@ subjects:
         speaker: "Dan McClellan"
         timestamp: "00:21:48.920"
         text: "It's not necessarily a virgin birth. Right. That is, that is preserved for Jesus."
-    notes: "Includes Isaiah 7:14. Ep 192 adds Isaiah 9:6 (a symbolic throne name for a king born in Isaiah's day, not Jesus; 00:12:47, 00:18:30), the other Christmas prophecy text. Ep 193 adds Luke 1: John the Baptist's birth story as a way to rank Jesus above him; whether Luke 1–2 is a later addition is logged under statements (new-testament-later-additions)."
+      - episode: 194
+        speaker: "Dan McClellan"
+        timestamp: "00:29:21.390"
+        text: "And the reality is that the word there, katalyma, that is usually rendered inn. The majority of scholars agree. Now this is a reference to a living quarter and so more like a room, a bedroom rather than a hotel."
+      - episode: 194
+        speaker: "Dan McClellan"
+        timestamp: "00:36:26.740"
+        text: "And so it usually indicates that it was within two years. So."
+      - episode: 194
+        speaker: "Dan McClellan"
+        timestamp: "00:39:17.520"
+        text: "It's not anywhere in the Bible. It's in a text called the Protoevangelium of James or the Proto Gospel of James, a second century CE apocryphal text."
+      - episode: 194
+        speaker: "Dan McClellan"
+        timestamp: "00:51:20.350"
+        text: "You basically have to ignore what's going on in these passages because they don't fit together. You can't have Jesus being born in Bethlehem, hanging out for 40 days, returning to Nazareth, and then magi coming and saying, hey, Herod, where, where was Jesus born?"
+    notes: "Includes Isaiah 7:14. Ep 192 adds Isaiah 9:6 (a symbolic throne name for a king born in Isaiah's day, not Jesus; 00:12:47, 00:18:30), the other Christmas prophecy text. Ep 193 adds Luke 1: John the Baptist's birth story as a way to rank Jesus above him; whether Luke 1–2 is a later addition is logged under statements (new-testament-later-additions). Ep 194 adds the katalyma (a living room, not an inn; majority wording), the wise men up to two years later, the donkey, the cave and the old Joseph from the Protoevangelium of James (00:39:17 to 00:41:54), “Nazarene” as a prophecy found nowhere in the Hebrew Bible (00:18:25), and why the two stories cannot be joined."
 
   - slug: asherah
     subject: "Asherah and Yahweh's consort"
@@ -959,3 +975,11 @@ statements:
         timestamp: "00:28:59.000"
         text: "I, I think most likely Mary is, well, at least Mary is widely agreed to be more original, and that's what the manuscript evidence bears out."
     notes: "A variant reading rather than an added passage, so it may not fit the page. At 00:28:12 he allows that the earliest text may have named neither. Logged by process-next-episode, Ep 193."
+  - page: marriage-polygamy-and-adultery-in-the-bible
+    question: "How old were brides when they married?"
+    triggers:
+      - episode: 194
+        speaker: "Dan McClellan"
+        timestamp: "00:41:08.800"
+        text: "So I, I think back then the range is probably wider. I would say it's probably more like 14 to 20 somewhere in there."
+    notes: "The page has no statement on age at marriage. He is asked where the idea of a teenage Mary comes from; at 00:40:29 he says 14 or 15 would not have been unusual, but it could have gone up to 18, 20 or older. Period meant: first-century Judea and Galilee. Ep 194, process-next-episode."

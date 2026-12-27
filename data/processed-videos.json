@@ -35082,5 +35082,189 @@
         "mentions": 1
       }
     ]
+  },
+  {
+    "videoId": "178757575",
+    "audioUrl": "https://www.patreon.com/api/rss/u/7jEISTZJGt74MZiCm1DWXkobEEQlIAZ7/e/178757575.mp3?sig=FyquBlcB08WEzuE6RRrdANF4tfDrEM22Z0-_Rdcrnes%3D",
+    "title": "How a Bible Scholar Tells His Kids the Christmas Stories",
+    "publishedAt": "2026-12-20T07:40:00.000Z",
+    "processedAt": "2026-12-27T21:38:29.016Z",
+    "transcriptPath": "data/transcripts/2026-12-20-how-a-bible-scholar-tells-his-kids-the-christmas-stories.txt",
+    "tags": [
+      {
+        "tag": "King James Bible",
+        "mentions": 3
+      },
+      {
+        "tag": "Dead Sea Scrolls",
+        "mentions": 1
+      },
+      {
+        "tag": "Circumcision",
+        "mentions": 2
+      },
+      {
+        "tag": "Holy Spirit",
+        "mentions": 2
+      },
+      {
+        "tag": "Jerusalem",
+        "mentions": 6
+      },
+      {
+        "tag": "Bethlehem",
+        "mentions": 16
+      },
+      {
+        "tag": "Christmas",
+        "mentions": 26
+      },
+      {
+        "tag": "Nazareth",
+        "mentions": 10
+      },
+      {
+        "tag": "Marriage",
+        "mentions": 1
+      },
+      {
+        "tag": "Asherah",
+        "mentions": 1
+      },
+      {
+        "tag": "Galilee",
+        "mentions": 4
+      },
+      {
+        "tag": "Easter",
+        "mentions": 1
+      },
+      {
+        "tag": "Judah",
+        "mentions": 2
+      },
+      {
+        "tag": "Syria",
+        "mentions": 1
+      },
+      {
+        "tag": "John the Baptist",
+        "mentions": 1
+      },
+      {
+        "tag": "Decalogue",
+        "mentions": 1
+      },
+      {
+        "tag": "Gospel of James",
+        "mentions": 5
+      },
+      {
+        "tag": "Textus Receptus",
+        "mentions": 2
+      },
+      {
+        "tag": "Ketef Hinnom",
+        "mentions": 2
+      },
+      {
+        "tag": "Elizabeth",
+        "mentions": 2
+      },
+      {
+        "tag": "Passover",
+        "mentions": 2
+      },
+      {
+        "tag": "Gabriel",
+        "mentions": 2
+      },
+      {
+        "tag": "David",
+        "mentions": 4
+      },
+      {
+        "tag": "Jonah",
+        "mentions": 1
+      },
+      {
+        "tag": "Judas Iscariot",
+        "mentions": 1
+      },
+      {
+        "tag": "Angel",
+        "mentions": 12
+      },
+      {
+        "tag": "Star of Bethlehem",
+        "mentions": 4
+      },
+      {
+        "tag": "Magi",
+        "mentions": 4
+      }
+    ],
+    "segments": [
+      {
+        "type": "intro",
+        "startTimestamp": "[00:00:00.000]",
+        "endTimestamp": "[00:03:27.960]",
+        "confidence": "verified",
+        "detectionMethod": "audio"
+      },
+      {
+        "type": "main-content",
+        "startTimestamp": "[00:03:27.960]",
+        "endTimestamp": "[01:00:00.970]",
+        "confidence": "verified",
+        "detectionMethod": "manual"
+      },
+      {
+        "type": "outro",
+        "startTimestamp": "[01:00:00.970]",
+        "endTimestamp": "[01:01:14.854]",
+        "confidence": "verified",
+        "detectionMethod": "manual"
+      }
+    ],
+    "speakers": ["Dan McClellan", "Dan Beecher"],
+    "episodeNumber": 194,
+    "scriptures": [
+      {
+        "book": "Luke",
+        "references": [
+          "Luke",
+          "Luke 1:5-25",
+          "Luke 2:1-20",
+          "Luke 2:1-7",
+          "Luke 2:8-20",
+          "Luke 2:21-40",
+          "Luke 2:39",
+          "Luke 3"
+        ],
+        "mentions": 8
+      },
+      {
+        "book": "Matthew",
+        "references": ["Matthew 1", "Matthew 1:18-25", "Matthew 2:1-12"],
+        "mentions": 3
+      },
+      {
+        "book": "Isaiah",
+        "references": ["Isaiah 7:14"],
+        "mentions": 1
+      },
+      {
+        "book": "Ezekiel",
+        "references": ["Ezekiel 1"],
+        "mentions": 1
+      },
+      {
+        "book": "Mark",
+        "references": ["Mark"],
+        "mentions": 1
+      }
+    ],
+    "episodeTopic": "Nativity Stories"
   }
 ]

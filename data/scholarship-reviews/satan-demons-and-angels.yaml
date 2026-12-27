@@ -806,6 +806,12 @@ triggers:
       owner: "",
       note: "Added by process-next-episode (Ep 193), statement angel-of-the-lord. Substring of the 00:14:29.290 Dan McClellan turn in data/transcripts/2026-12-13-what-child-is-this-its-john.txt; speaker and text matched by script. “That” is the notion, in the sentence before, that the appearance of an angel of the Lord is terrifying. Left off after it: the New Testament step (any angel terrifies). Read 00:10:32 to 00:16:33; no hedge dropped. Same reading as 193@00:12:39, applied to why the angel frightens people; it takes a side the statement reports. Pass.",
     }
+  194@00:32:14:
+    {
+      agent: pass,
+      owner: "",
+      note: "Added by process-next-episode (Ep 194), statement angels. Substring of the 00:32:14.890 Dan McClellan turn in data/transcripts/2026-12-20-how-a-bible-scholar-tells-his-kids-the-christmas-stories.txt; speaker and text matched by script. Subject: how an angel was pictured in the time of the birth stories, against the winged figure on a nativity set. The next turns (00:32:32) add that angels shone. Read 00:31:40 to 00:34:19. Hedge “I believe” is on the Ezekiel 10 reference and is kept. Agrees with the statement's report that angels sent by God appeared for the most part in human form (Fallon). Pass.",
+    }
 rules:
   publish-rule:
     {
