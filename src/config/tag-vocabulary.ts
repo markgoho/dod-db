@@ -271,6 +271,10 @@ export const tagVocabulary: TagDefinition[] = [
     description:
       "Mary, the mother of Jesus and wife of Joseph, including the Virgin Mary of later Christian tradition and Catholic veneration. Not Mary Magdalene, Mary of Bethany (sister of Martha and Lazarus), Mary of Clopas, Mary the mother of James, the Mary greeted in Romans 16, the Gospel of Mary, or any modern person, film or band named Mary",
     status: "accepted",
+    episodes: [
+      5, 12, 16, 23, 28, 37, 38, 48, 49, 55, 66, 87, 99, 136, 140, 141, 163,
+      170, 185, 192, 193,
+    ],
   },
   {
     canonical: "Lydia",

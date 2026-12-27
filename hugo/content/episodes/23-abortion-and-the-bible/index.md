@@ -25,6 +25,7 @@ tags:
   - Flood
   - Isaac
   - Southern Baptist Convention
+  - "Mary, mother of Jesus"
 books:
   - Exodus
   - Jeremiah

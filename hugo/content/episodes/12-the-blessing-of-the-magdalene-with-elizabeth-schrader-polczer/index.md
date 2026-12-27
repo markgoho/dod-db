@@ -28,6 +28,7 @@ tags:
   - Lydia
   - Samaritans
   - Textus Receptus
+  - "Mary, mother of Jesus"
 books:
   - John
   - Luke

@@ -40,6 +40,7 @@ tags:
   - Joshua
   - Peter
   - J.R.R. Tolkien
+  - "Mary, mother of Jesus"
 books:
   - Matthew
   - Numbers

@@ -50,6 +50,7 @@ tags:
   - Sanhedrin
   - Sea of Galilee
   - Torah
+  - "Mary, mother of Jesus"
 books:
   - James
   - Matthew

@@ -53,6 +53,7 @@ tags:
   - Sea of Galilee
   - Seth
   - Ugaritic literature
+  - "Mary, mother of Jesus"
 books:
   - Genesis
   - Psalms

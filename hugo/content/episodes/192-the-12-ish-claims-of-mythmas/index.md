@@ -40,6 +40,7 @@ tags:
   - Samuel
   - Isaiah
   - Luke
+  - "Mary, mother of Jesus"
 books:
   - Luke
   - Matthew

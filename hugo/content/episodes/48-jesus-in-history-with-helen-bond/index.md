@@ -34,6 +34,7 @@ tags:
   - Nazareth
   - Pliny the Younger
   - Solomon
+  - "Mary, mother of Jesus"
 books:
   - Isaiah
   - Romans

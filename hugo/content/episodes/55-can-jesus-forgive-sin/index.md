@@ -48,6 +48,7 @@ tags:
   - Second Maccabees
   - Solomon
   - Naboth
+  - "Mary, mother of Jesus"
 books:
   - 2 Kings
   - 2 Chronicles

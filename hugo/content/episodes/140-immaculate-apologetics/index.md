@@ -36,6 +36,7 @@ tags:
   - Passover
   - Pliny the Younger
   - Protestantism
+  - "Mary, mother of Jesus"
 books:
   - John
   - Matthew

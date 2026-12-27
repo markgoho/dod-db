@@ -46,6 +46,7 @@ tags:
   - Naomi
   - Boaz
   - Ugaritic literature
+  - "Mary, mother of Jesus"
 books:
   - Isaiah
   - Psalms

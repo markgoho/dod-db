@@ -33,6 +33,7 @@ tags:
   - Sarah
   - John
   - Wisdom Christology
+  - "Mary, mother of Jesus"
 books:
   - John
   - Proverbs

@@ -32,6 +32,7 @@ tags:
   - Moses
   - Protestantism
   - Ugaritic literature
+  - "Mary, mother of Jesus"
 books:
   - Exodus
   - Judges

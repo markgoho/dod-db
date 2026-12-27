@@ -34,6 +34,7 @@ tags:
   - John Chrysostom
   - Luke
   - Syria
+  - "Mary, mother of Jesus"
 books:
   - Matthew
   - John

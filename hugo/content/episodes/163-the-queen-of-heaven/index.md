@@ -24,6 +24,7 @@ tags:
   - Protestantism
   - Moab
   - Deism
+  - "Mary, mother of Jesus"
 books:
   - Jeremiah
   - 2 Kings

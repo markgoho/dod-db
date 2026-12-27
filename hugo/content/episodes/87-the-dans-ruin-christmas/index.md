@@ -45,6 +45,7 @@ tags:
   - Maccabees
   - Romans
   - Seleucid Empire
+  - "Mary, mother of Jesus"
 books:
   - James
   - Isaiah

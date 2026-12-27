@@ -47,6 +47,7 @@ tags:
   - Isaiah
   - Aaron
   - Luke
+  - "Mary, mother of Jesus"
 books:
   - Leviticus
   - Luke

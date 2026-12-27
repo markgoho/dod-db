@@ -28,6 +28,7 @@ tags:
   - Gabriel
   - Martin Luther
   - Peter
+  - "Mary, mother of Jesus"
 books:
   - Psalms
   - Proverbs

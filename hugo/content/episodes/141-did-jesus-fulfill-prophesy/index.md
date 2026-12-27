@@ -32,6 +32,7 @@ tags:
   - Passover
   - Peter
   - Rachel
+  - "Mary, mother of Jesus"
 books:
   - Luke
   - Matthew
