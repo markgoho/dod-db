@@ -1,0 +1,777 @@
+# Review record for /scholarship/gospels-dating-and-order/ (#93 shape). Not rendered.
+# agent: results of the agent first pass (2026-12-27). That pass does not count toward publish. No GitHub issue exists for this subject; it came from the candidate file.
+# owner: empty (""). The owner delegated the publish review (#93, 2026-11-23). The independent second agent pass has NOT run, so there is no `delegation.secondPass` and the page stays draft.
+# Page or Timeline: the candidate entry warned that the subject may feed the Timeline (#108) more than a page. Seven of the twelve questions are not a composition date (which came first, why, Q, Matthew or Luke, why Mark is dated by the Temple, John and the other three, authorship), so a page stands. The Timeline has no entry for any of the four Gospels; mark-date, matthew-luke-date and john-date hold sources for them. Precedent: daniel-date and the `daniel` entry.
+# Sourcing test: gate 1, 26 Trigger Claims in 14 Episodes. Gate 2, the core: the candidate “Mark is the earliest Gospel, written around 70 CE” was split. Priority is stated at “most scholars” strength (HarperCollins, Becker, Rollens), so it is the core. The date is its own statement, because Becker (after 70), Hombana (mid to late 60s) and Martin (right before or around 70) differ. Gate 3: 4 independent authors on the core statement (Powell ed., Becker, Ehrman, Goodacre), none Host-authored. Gate 4: 12 statements.
+# First pass: every source was fetched with curl on 2026-12-27 and its text saved; all 72 page quotes were matched by script (whitespace, soft hyphens and PDF line-break hyphens normalised) against the saved texts, 0 misses. All 26 Trigger Claims were matched by script to Episode, Speaker, timestamp and text, and read with about two minutes either side. The second pass must re-fetch.
+# Flags for the second pass: (1) 7 Reference sources are Bible Odyssey pages: independent authors, one platform. (2) matthew-or-luke: two Trigger Claims (43@00:23:25, 172@00:37:02) say most scholars put Luke after Matthew; no source read says so in words, though Bernier's majority column implies it. Decide whether they stay or become a logged conflict. (3) mark-date: two sources describe the balance differently (Becker, Hombana), so no “most scholars” wording on before or after 70. Ehrman's “Scholars agree” covers “around 70” only. (4) john-synoptics rests on Ehrman's summary and the open part of Bowes. (5) luke-second-century: Seccombe and Tyson write about Luke-Acts and Acts; only Bernier's table dates Luke by itself. (6) john-date: no source read says “most scholars” in words; the short says “usually”, from four authors who agree. (7) why-mark-first: Quarles notes Matthew generally shortens Mark, so the text does not say Matthew expands it throughout.
+review: null
+delegation:
+  by: owner
+  date: 2026-11-23
+  issue: "#93"
+citations:
+  mark-first/1:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  mark-first/2:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  mark-first/3:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  mark-first/4:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  mark-first/5:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  why-mark-first/1:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  why-mark-first/2:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  why-mark-first/3:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  why-mark-first/4:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  why-mark-first/5:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  q-source/1:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  q-source/2:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  q-source/3:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  q-source/4:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  q-source/5:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  q-source/6:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  matthew-or-luke/1:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  matthew-or-luke/2:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  matthew-or-luke/3:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  matthew-or-luke/4:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  matthew-or-luke/5:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  matthew-or-luke/6:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  matthew-or-luke/7:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  mark-date/1:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  mark-date/2:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  mark-date/3:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  mark-date/4:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  mark-date/5:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  mark-date/6:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  mark-date/7:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  mark-date/8:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  why-70/1:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  why-70/2:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  why-70/3:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  why-70/4:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  why-70/5:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  why-70/6:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  matthew-luke-date/1:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  matthew-luke-date/2:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  matthew-luke-date/3:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  matthew-luke-date/4:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  matthew-luke-date/5:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  matthew-luke-date/6:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  john-date/1:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  john-date/2:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  john-date/3:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  john-date/4:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  john-date/5:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  john-date/6:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  before-70/1:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  before-70/2:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  before-70/3:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  before-70/4:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  before-70/5:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  before-70/6:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  before-70/7:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  luke-second-century/1:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  luke-second-century/2:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  luke-second-century/3:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  luke-second-century/4:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  luke-second-century/5:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  luke-second-century/6:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  john-synoptics/1:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  john-synoptics/2:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  john-synoptics/3:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  john-synoptics/4:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  authors/1:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  authors/2:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  authors/3:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  authors/4:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  authors/5:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+  authors/6:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched against saved text; surrounding passage read.",
+    }
+triggers:
+  32@00:03:15:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  50@00:07:49:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read. The clause before it says the order “depends on, on where you put Luke”.",
+    }
+  69@00:33:59:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  50@00:09:12:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  172@00:36:00:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read. Said while setting aside Q as the source of one parable; the point about Q itself is a gloss.",
+    }
+  43@00:23:25:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read. Flag: stronger than the short, which reports the question as debated; the text carries the majority chronology that puts Luke later.",
+    }
+  172@00:37:02:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read. Flag: as 43@00:23:25.",
+    }
+  193@00:06:56:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read. The candidate entry's pointer. Trimmed; “since we know that, that” precedes it and “probably” is kept.",
+    }
+  43@00:07:50:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read. The sentence breaks off in the Transcript; the next one finishes it (Judaism would reorganize).",
+    }
+  49@00:15:45:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  143@00:23:32:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  189@00:33:49:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read. Patel reports the argument and says earlier in the turn that they do not care about the date of Luke.",
+    }
+  146@00:25:33:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  180@00:18:02:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  189@00:34:56:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  50@00:07:59:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  112@00:43:43:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  128@00:53:11:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  43@00:23:29:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  69@00:47:23:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read. Preceded by “I'm not sure yet”.",
+    }
+  112@00:43:15:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read. McClellan reports James Barker's book; the turn opens by calling the question “still being debated”.",
+    }
+  128@00:49:20:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read. “It” is Méndez's own book.",
+    }
+  35@00:29:27:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  49@00:21:25:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  69@00:30:52:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+  128@00:06:11:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: matched by script; about two minutes either side read.",
+    }
+rules:
+  publish-rule:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: 12 statements. Core mark-first cites HarperCollins (Powell, ed., Reference), Becker 2023 (Scholarly), Ehrman (Reference) and Goodacre (Reference): 4 independent authors, none Host-authored. The rule is met.",
+    }
+  consensus-wording:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: “Most scholars” in mark-first is HarperCollins's and Becker's; in authors, Ehrman's and Lamerson's. “Broad consensus” in matthew-luke-date is Taylor's (“clear consensus”, p. 284; “broad consensus”, p. 287, of Matthew). “Most popular” in q-source and matthew-or-luke is Andrejevs's. “Minority” in before-70 is Taylor's of Luke, and follows from Bernier's “most” for the middle chronology.",
+    }
+  dissent-attributed:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Griesbach supporters via Goodacre; Q skeptics via Goodacre; Bernier, Quarles and Seccombe named for early dates; Taylor named for the Caligula reading; Bowes named on John.",
+    }
+  tradition-named:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: no Tradition source is cited.",
+    }
+sources:
+  harpercollins-2009-dictionary:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: already in the registry; re-fetched and re-read.",
+    }
+  becker-2023-mark-war:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Scholarly (peer-reviewed journal). English article; Becker favors a date after 70, so “dominating” is attributed.",
+    }
+  ehrman-brief-5e-ch5-summary:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: already in the registry; re-fetched and re-read.",
+    }
+  goodacre-bo-gospel-dates:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Reference; year not on page; Society of Biblical Literature website, video with transcript, open.",
+    }
+  goodacre-bo-q-source:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Reference; year not on page; Society of Biblical Literature website, open.",
+    }
+  rollens-bo-gospels-know:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Reference; year not on page; Society of Biblical Literature website, open.",
+    }
+  martin-rlst152-l6:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: already in the registry; re-fetched and re-read.",
+    }
+  martin-rlst152-l7:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Reference; 2009; University courseware, open.",
+    }
+  andrejevs-bo-sayings-gospel-q:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Reference; 2024; Society of Biblical Literature website, open.",
+    }
+  bernier-2022-rethinking-dates:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Scholarly (academic publisher). The table's middle column follows Harnack “with some modification” to represent the majority view c. 2022, per its own note; Bernier argues for the lower chronology. Only the publisher's excerpt was read.",
+    }
+  ehrman-brief-5e-ch4-summary:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: already in the registry; re-fetched and re-read.",
+    }
+  hombana-2024-mark-13:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Scholarly. Its “broader scholarly consensus” on the mid to late 60s rests on Brown 1997, Cranfield 1959 and Meier 2001 and conflicts with Becker; the page reports a dispute.",
+    }
+  taylor-2003-destruction-discourse:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Scholarly; 2003, inside the 30-year window.",
+    }
+  quarles-2021-oath-formulas:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Scholarly (peer-reviewed journal; class follows venue, #80). Cited for the early-date argument and for its report of the majority view it opposes.",
+    }
+  martin-rlst152-l12:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Reference; 2009; University courseware, open.",
+    }
+  anderson-bo-johannine-community:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Reference; 2015; Society of Biblical Literature website, open.",
+    }
+  seccombe-2020-dating-luke-acts:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: already in the registry; re-fetched and re-read.",
+    }
+  tyson-2011-when-why-acts:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: already in the registry; re-fetched and re-read.",
+    }
+  ehrman-brief-5e-ch8-summary:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Reference; 2020; Publisher companion page, open.",
+    }
+  bowes-2023-john-synoptics:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Scholarly (peer-reviewed society journal; class follows venue, #80). Only the open abstract and opening paragraphs were read; every quote is from them.",
+    }
+  lamerson-bo-authorship:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Reference; year not on page; Society of Biblical Literature website, open.",
+    }
+  attridge-bo-apostle-john:
+    {
+      agent: pass,
+      owner: "",
+      note: "First pass 2026-12-27: Reference; 2016; Society of Biblical Literature website, open.",
+    }
+leads:
+  - "Mark Goodacre, The Fourth Synoptic Gospel (Eerdmans 2025), and James W. Barker, Writing and Rewriting the Gospels (Eerdmans 2025): the case that John used all three; known only from reviews and publisher copy. Would strengthen john-synoptics."
+  - "Mihăilă, “John and the Synoptic Gospels”, Perichoresis 22.2 (2024): open access, but the publisher refuses scripted requests (403); open in a browser. Says there is no consensus, per a search summary."
+  - "George van Kooten, “An Archimedean Point for Dating the Gospels” (Cambridge repository 1810/383469): argues John predates 66 CE; not read. Would add to before-70."
+  - "Alan Garrow, “Gnats, Camels and Matthew's Use of Luke”, JSNT (2023), White Rose repository: open access; not read. Matthew's use of Luke, for matthew-or-luke."
+  - "James Crossley, The Date of Mark's Gospel (2004): late 30s to early 40s; known only from the publisher's description."
+  - "Christopher Zeichmann, “The Date of Mark's Gospel apart from the Temple and Rumors of War”, CBQ 79 (2017): not earlier than August 71 CE; abstract only."
+  - "Simon Gathercole, “The Alleged Anonymity of the Canonical Gospels”, JTS 69 (2018): argues against anonymity; no open copy found. The authors statement needs this dissent if it can be read."
+  - "Brent Nongbri on P52 (HTR 2005; NTS 2020): the papyrus and John's latest date; not read in full."
+uncited:
+  - "NABRE introductions to Mark and John: read; New Testament introductions are outside the 30-year window (#86, #108), so not cited for the state of the field."
+  - "S. G. F. Brandon, “The Date of the Markan Gospel”, NTS 7 (1961), extract: read; outside the window (“general consensus … A.D. 65–75”)."
+  - "Tyler Blaine Wilson, review of Goodacre 2025, Ancient Jew Review (2026): read; a book note by a doctoral student, class unclear."
+  - "Bible Odyssey, “John–The Fourth Synoptic Gospel?” (podcast page, 2025): read; “routine for scholars to see John as independent”; unsigned publicity copy with an SBL disclaimer."
+  - "Ehrman ch. 6 summary, “The Gospel was written between 80–85 CE”: read; ch. 4 carries the date."
+  - "Taylor 2003, p. 287, “There is a broad consensus in scholarship that Matthew was written some years after 70 CE”: read; matthew-luke-date/1 carries it for both Gospels."
+  - "Armstrong 2017 (JGRChJ 13): read in part; argues for an early Acts, and before-70 already has Seccombe for Luke and Acts together."

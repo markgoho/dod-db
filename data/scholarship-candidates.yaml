@@ -33,37 +33,6 @@
 # sourcing-tested; #85 tested only the three built subjects.
 
 subjects:
-  - slug: gospels-dating-and-order
-    subject: "When the Gospels were written, and in what order"
-    status: candidate
-    core: "Mark is the earliest Gospel, written around 70 CE."
-    basis: "Inventory rank 6: 8 Episodes, 14 claims, 10 majority strength, 5 from Guest Speakers."
-    notes: "Inventory: mostly dating claims, so it may feed the Timeline (#108) more than a page. Gospel authorship and Q are a thinner separate set (6 Episodes, 10 claims, no consensus-strength wording)."
-    watch:
-      [
-        synoptic,
-        earliest gospel,
-        earliest of the gospels,
-        first gospel,
-        Mark is the earliest,
-        Mark's the earliest,
-        Mark was the first,
-        Mark is the first,
-        Markan,
-        Matthean,
-        Lukan,
-        Q source,
-        Quelle,
-        two source,
-        gospels were written,
-        anonymous gospel,
-      ]
-    triggers:
-      - episode: 193
-        speaker: "Dan McClellan"
-        timestamp: "00:06:56.920"
-        text: "And that's probably not true since we know that, that Luke is probably, as we discussed in our pregame, that the Luke had Matthew and Matthew had Mark. And so they were relying on each other. And if Mark is your, like, if you, if Matthew is your source and Mark is Matthew's source, you're not going all the way back to the beginning. You're going to 40 years after Jesus died."
-
   - slug: pentateuch-authorship
     subject: "Who wrote the Pentateuch"
     status: candidate
