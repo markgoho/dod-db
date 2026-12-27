@@ -11,7 +11,6 @@ topics:
   - King James Bible
   - Decalogue
   - John the Baptist
-  - Mary Magdalene
   - Didache
   - Holy Spirit
   - Univocality
@@ -26,6 +25,7 @@ tags:
   - Flood
   - Isaac
   - Southern Baptist Convention
+  - "Mary, mother of Jesus"
 books:
   - Exodus
   - Jeremiah

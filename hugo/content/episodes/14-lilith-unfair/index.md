@@ -17,7 +17,6 @@ topics:
   - Jacob
   - Arad
   - Dead Sea Scrolls
-  - Mary Magdalene
   - Asherah Pole
   - "Aaron's Rod"
 tags:

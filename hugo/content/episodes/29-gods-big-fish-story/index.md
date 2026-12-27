@@ -38,7 +38,6 @@ books:
   - Jonah
   - Genesis
   - 2 Kings
-  - Isaiah
   - Numbers
   - Titus
   - Hebrews

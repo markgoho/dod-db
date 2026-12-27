@@ -24,7 +24,6 @@ tags:
   - The Reformation
 books:
   - Ezekiel
-  - Revelation
 segments:
   - Chapter and Verse
 segmentData:

@@ -6,7 +6,6 @@ videoId: VEfI1TgWVHY
 aliases:
   - /episodes/141/
 topics:
-  - Mary Magdalene
   - Paul
   - Septuagint
   - David
@@ -33,6 +32,7 @@ tags:
   - Passover
   - Peter
   - Rachel
+  - "Mary, mother of Jesus"
 books:
   - Luke
   - Matthew

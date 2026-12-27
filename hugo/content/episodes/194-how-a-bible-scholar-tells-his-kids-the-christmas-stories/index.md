@@ -36,6 +36,7 @@ tags:
   - Gabriel
   - Jonah
   - Judas Iscariot
+  - "Mary, mother of Jesus"
 books:
   - Luke
   - Matthew

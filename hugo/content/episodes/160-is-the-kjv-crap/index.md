@@ -50,7 +50,6 @@ books:
   - Deuteronomy
   - Psalms
   - Genesis
-  - Isaiah
   - Exodus
 segments:
   - Twisted Scripture

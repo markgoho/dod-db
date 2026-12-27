@@ -9,7 +9,6 @@ topics:
   - Magi
   - Star of Bethlehem
   - Christmas
-  - Mary Magdalene
   - Crucifixion
   - Septuagint
 tags:
@@ -28,6 +27,7 @@ tags:
   - Melchizedek
   - Second Temple period
   - Supersessionism
+  - "Mary, mother of Jesus"
 books:
   - Luke
   - Matthew

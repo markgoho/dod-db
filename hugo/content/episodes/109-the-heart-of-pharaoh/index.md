@@ -22,7 +22,6 @@ tags:
   - Syria
 books:
   - Exodus
-  - Isaiah
 segments:
   - Taking Issue
   - Chapter and Verse

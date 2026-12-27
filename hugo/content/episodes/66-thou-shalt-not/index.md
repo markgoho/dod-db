@@ -15,7 +15,6 @@ topics:
   - King James Bible
   - David
   - Elephantine
-  - Mary Magdalene
   - Masoretic Text
   - Satan
   - Tel Dan Stele
@@ -33,9 +32,9 @@ tags:
   - Moses
   - Protestantism
   - Ugaritic literature
+  - "Mary, mother of Jesus"
 books:
   - Exodus
-  - Habakkuk
   - Judges
   - Leviticus
   - Genesis
@@ -55,7 +54,7 @@ draft: false
 {{< line >}}[00:00:43.900] Dan Beecher: You know, we try. We're. We're maybe a couple weeks late, but it's okay.{{< /line >}}
 {{< line >}}[00:00:48.220] Dan McClellan: Like an effective cream. Today, we're. We're topical. We're going to be talking about recent legislation that was signed into law by the... the... Landry... no, the governor of Louisiana.{{< /line >}}
 {{< line >}}[00:01:02.980] Dan Beecher: Yeah.{{< /line >}}
-{{< line >}}[00:01:03.780] Dan McClellan: {{< scripture ref="Habakkuk 71" >}}, House Bill 71, which requires that all public school classrooms have prominently posted a specific version of the Ten Commandments. Yeah. And we're going to talk a little bit about what specific version they're using and why, and then get into some of these commandments, how they're. How they're written up, why it's a little confusing, and then talk more about some of these commandments and. And then move on to some name of God stuff. You know, just... your... just an average Thursday.{{< /line >}}
+{{< line >}}[00:01:03.780] Dan McClellan: HB 71, House Bill 71, which requires that all public school classrooms have prominently posted a specific version of the Ten Commandments. Yeah. And we're going to talk a little bit about what specific version they're using and why, and then get into some of these commandments, how they're. How they're written up, why it's a little confusing, and then talk more about some of these commandments and. And then move on to some name of God stuff. You know, just... your... just an average Thursday.{{< /line >}}
 {{< line >}}[00:01:37.530] Dan Beecher: Yeah, exactly. I. It's gonna.{{< /line >}}
 {{< line >}}[00:01:39.730] Dan McClellan: Or Monday, whatever. I don't know. When you're listening to this.{{< /line >}}
 {{< line >}}[00:01:42.090] Dan Beecher: Yeah, you listen whenever you listen. It's Thursday for us. But time is a flat circle, so it all. None of it makes any sense. All right, well, let's. Let's dive in.{{< /line >}}

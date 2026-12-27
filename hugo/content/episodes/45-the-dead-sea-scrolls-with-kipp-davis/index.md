@@ -49,9 +49,9 @@ books:
   - Deuteronomy
   - Daniel
   - Jeremiah
-  - Isaiah
   - 1 Samuel
   - Psalms
+  - Isaiah
   - Exodus
   - Esther
   - Nehemiah

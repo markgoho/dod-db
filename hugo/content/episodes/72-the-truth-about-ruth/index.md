@@ -15,7 +15,6 @@ topics:
   - Arad
   - David
   - King James Bible
-  - Mary Magdalene
 tags:
   - Hezekiah
   - Naomi

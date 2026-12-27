@@ -32,7 +32,6 @@ books:
   - Romans
   - 2 Kings
   - Genesis
-  - Isaiah
   - 1 Samuel
   - Matthew
 segments:

@@ -8,7 +8,6 @@ aliases:
 topics:
   - Paul
   - Crucifixion
-  - Mary Magdalene
   - Salvation
 tags:
   - Papias of Hierapolis
@@ -24,6 +23,7 @@ tags:
   - Martin Luther
   - Protestantism
   - Second Temple period
+  - "Mary, mother of Jesus"
 books:
   - Mark
 guests:

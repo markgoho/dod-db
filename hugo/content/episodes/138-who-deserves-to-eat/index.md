@@ -25,7 +25,6 @@ tags:
 books:
   - 2 Thessalonians
   - Genesis
-  - Isaiah
   - 2 Timothy
   - Luke
 segments:

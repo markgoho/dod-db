@@ -10,7 +10,6 @@ topics:
   - King James Bible
   - Adultery
   - Satan
-  - Mary Magdalene
   - Shepherd of Hermas
   - Salvation
   - Decalogue
@@ -47,6 +46,7 @@ tags:
   - Naomi
   - Boaz
   - Ugaritic literature
+  - "Mary, mother of Jesus"
 books:
   - Isaiah
   - Psalms

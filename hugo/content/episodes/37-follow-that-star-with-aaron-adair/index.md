@@ -17,7 +17,6 @@ topics:
   - Dead Sea Scrolls
   - Jacob
   - King James Bible
-  - Mary Magdalene
   - Nephilim
   - Satan
   - Second Coming
@@ -41,6 +40,7 @@ tags:
   - Joshua
   - Peter
   - J.R.R. Tolkien
+  - "Mary, mother of Jesus"
 books:
   - Matthew
   - Numbers

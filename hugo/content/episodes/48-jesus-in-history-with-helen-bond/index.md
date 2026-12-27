@@ -7,9 +7,9 @@ aliases:
   - /episodes/48/
 topics:
   - Paul
-  - Mary Magdalene
   - John the Baptist
   - Flavius Josephus
+  - Mary Magdalene
   - Holy Spirit
   - Second Coming
   - David
@@ -34,6 +34,7 @@ tags:
   - Nazareth
   - Pliny the Younger
   - Solomon
+  - "Mary, mother of Jesus"
 books:
   - Isaiah
   - Romans

@@ -13,7 +13,6 @@ topics:
   - Abortion
   - Moloch
   - Satan
-  - Mary Magdalene
   - Hell
   - Witch of Endor
   - Second Coming
@@ -31,7 +30,6 @@ tags:
   - Red Sea
   - Samuel
 books:
-  - Isaiah
   - Revelation
   - Daniel
   - Ephesians

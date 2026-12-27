@@ -6,7 +6,6 @@ videoId: H2pVUWUFUts
 aliases:
   - /episodes/136/
 topics:
-  - Mary Magdalene
   - Deutero-Isaiah
   - Junia
   - Paul
@@ -14,6 +13,7 @@ topics:
   - Book of Enoch
   - Crucifixion
   - Hell
+  - Mary Magdalene
   - Prototype Theory
 tags:
   - Catholicism
@@ -28,6 +28,7 @@ tags:
   - Gabriel
   - Martin Luther
   - Peter
+  - "Mary, mother of Jesus"
 books:
   - Psalms
   - Proverbs

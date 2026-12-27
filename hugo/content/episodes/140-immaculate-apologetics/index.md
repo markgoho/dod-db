@@ -6,7 +6,6 @@ videoId: XC0oJyopPgo
 aliases:
   - /episodes/140/
 topics:
-  - Mary Magdalene
   - Flavius Josephus
   - Crucifixion
   - Immaculate Conception
@@ -37,6 +36,7 @@ tags:
   - Passover
   - Pliny the Younger
   - Protestantism
+  - "Mary, mother of Jesus"
 books:
   - John
   - Matthew

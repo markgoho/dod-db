@@ -26,7 +26,6 @@ books:
   - Ephesians
   - Acts
   - Revelation
-  - Isaiah
   - 1 Peter
   - 1 Timothy
 segments:

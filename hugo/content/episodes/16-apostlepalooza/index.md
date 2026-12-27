@@ -8,7 +8,6 @@ aliases:
 topics:
   - Junia
   - Paul
-  - Mary Magdalene
   - Gnosticism
   - King James Bible
   - YHWH
@@ -35,6 +34,7 @@ tags:
   - John Chrysostom
   - Luke
   - Syria
+  - "Mary, mother of Jesus"
 books:
   - Matthew
   - John

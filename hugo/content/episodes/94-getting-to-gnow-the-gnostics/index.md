@@ -8,13 +8,13 @@ aliases:
 topics:
   - Gnosticism
   - Codex Sinaiticus
-  - Mary Magdalene
   - Satan
   - Baptism
   - John the Baptist
   - YHWH
   - Adultery
   - James
+  - Mary Magdalene
   - Paul
   - Salvation
   - Hell

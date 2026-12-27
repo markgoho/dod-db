@@ -17,7 +17,6 @@ topics:
   - Hell
   - Holy Spirit
   - Marriage
-  - Mary Magdalene
   - Paul
   - Polygamy
 tags:

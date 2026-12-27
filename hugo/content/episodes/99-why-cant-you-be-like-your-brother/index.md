@@ -10,7 +10,6 @@ topics:
   - Masoretic Text
   - Flavius Josephus
   - Paul
-  - Mary Magdalene
   - Masoretes
   - Marriage
   - King James Bible
@@ -51,6 +50,7 @@ tags:
   - Sanhedrin
   - Sea of Galilee
   - Torah
+  - "Mary, mother of Jesus"
 books:
   - James
   - Matthew

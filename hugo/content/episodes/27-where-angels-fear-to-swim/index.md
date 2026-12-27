@@ -40,7 +40,6 @@ books:
   - Genesis
   - Jude
   - Psalms
-  - Isaiah
 segments:
   - "All Right, Let's See It"
   - Chapter and Verse

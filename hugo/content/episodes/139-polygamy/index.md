@@ -47,7 +47,6 @@ books:
   - Matthew
   - 1 Kings
   - 2 Samuel
-  - Isaiah
   - 2 Chronicles
   - Ephesians
   - John

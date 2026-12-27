@@ -18,7 +18,6 @@ topics:
   - Dead Sea Scrolls
   - Demon
   - Hagar
-  - Mary Magdalene
   - Saul
   - YHWH
 tags:
@@ -49,6 +48,7 @@ tags:
   - Second Maccabees
   - Solomon
   - Naboth
+  - "Mary, mother of Jesus"
 books:
   - 2 Kings
   - 2 Chronicles

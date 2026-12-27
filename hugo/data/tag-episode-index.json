@@ -16803,23 +16803,85 @@
   "Mary Magdalene": [
     {
       "ep": 12,
-      "m": 168,
+      "m": 80,
       "title": "Episode 12 (June 26, 2023), \"The Blessing of the Magdalene\" w/ Elizabeth Schrader Polczer"
     },
     {
-      "ep": 140,
+      "ep": 123,
+      "m": 7,
+      "title": "Jezebel!"
+    },
+    {
+      "ep": 50,
+      "m": 4,
+      "title": "Episode 50 (March 18, 2024), \"Easter and the Undead\""
+    },
+    {
+      "ep": 48,
+      "m": 4,
+      "title": "Episode 48 (March 4, 2024), \"Jesus in History\" with Helen Bond"
+    },
+    {
+      "ep": 133,
+      "m": 2,
+      "title": "The Adult(ery) Episode"
+    },
+    {
+      "ep": 94,
+      "m": 2,
+      "title": "Episode 94 (January 20, 2025), \"Getting to Gnow the Gnostics\""
+    },
+    {
+      "ep": 189,
+      "m": 1,
+      "title": "Magic or Miracle? Shaily Patel on Policing Divine Power"
+    },
+    {
+      "ep": 185,
+      "m": 1,
+      "title": "How Lady Wisdom Became Flesh with Dustin Smith"
+    },
+    {
+      "ep": 148,
+      "m": 1,
+      "title": "Unforgivable!"
+    },
+    {
+      "ep": 136,
+      "m": 1,
+      "title": "Close Encounters of the Catholic Kind"
+    },
+    {
+      "ep": 127,
+      "m": 1,
+      "title": "The Indiana Jones Episode!"
+    },
+    {
+      "ep": 84,
+      "m": 1,
+      "title": "Episode 84 (November 11, 2024), \"The Demon Haunted Bible\""
+    }
+  ],
+  "Mary, mother of Jesus": [
+    {
+      "ep": 194,
       "m": 23,
+      "title": "How a Bible Scholar Tells His Kids the Christmas Stories"
+    },
+    {
+      "ep": 140,
+      "m": 22,
       "title": "Immaculate Apologetics?"
+    },
+    {
+      "ep": 193,
+      "m": 19,
+      "title": "What Child Is This? (It's John)"
     },
     {
       "ep": 87,
       "m": 17,
       "title": "Episode 87 (December 2, 2024), \"The Dans Ruin Christmas\""
-    },
-    {
-      "ep": 50,
-      "m": 14,
-      "title": "Episode 50 (March 18, 2024), \"Easter and the Undead\""
     },
     {
       "ep": 141,
@@ -16828,28 +16890,13 @@
     },
     {
       "ep": 136,
-      "m": 11,
+      "m": 10,
       "title": "Close Encounters of the Catholic Kind"
     },
     {
       "ep": 192,
-      "m": 9,
-      "title": "The 12-ish Claims of Mythmas"
-    },
-    {
-      "ep": 48,
-      "m": 8,
-      "title": "Episode 48 (March 4, 2024), \"Jesus in History\" with Helen Bond"
-    },
-    {
-      "ep": 185,
-      "m": 7,
-      "title": "How Lady Wisdom Became Flesh with Dustin Smith"
-    },
-    {
-      "ep": 123,
       "m": 6,
-      "title": "Jezebel!"
+      "title": "The 12-ish Claims of Mythmas"
     },
     {
       "ep": 99,
@@ -16857,19 +16904,24 @@
       "title": "Episode 99 (February 24, 2025), \"Why Can't You Be Like Your Brother?\""
     },
     {
-      "ep": 94,
+      "ep": 185,
       "m": 5,
-      "title": "Episode 94 (January 20, 2025), \"Getting to Gnow the Gnostics\""
+      "title": "How Lady Wisdom Became Flesh with Dustin Smith"
+    },
+    {
+      "ep": 48,
+      "m": 4,
+      "title": "Episode 48 (March 4, 2024), \"Jesus in History\" with Helen Bond"
     },
     {
       "ep": 38,
-      "m": 5,
+      "m": 4,
       "title": "Episode 38 (December 25, 2023), \"The [Three] [Wise Men]\" With Eric Vanden Eykel"
     },
     {
-      "ep": 170,
+      "ep": 12,
       "m": 4,
-      "title": "Faith vs. Works vs. Chaos Monsters"
+      "title": "Episode 12 (June 26, 2023), \"The Blessing of the Magdalene\" w/ Elizabeth Schrader Polczer"
     },
     {
       "ep": 163,
@@ -16882,31 +16934,6 @@
       "title": "Episode 28 (October 16, 2023), \"Angels and Demons\""
     },
     {
-      "ep": 16,
-      "m": 3,
-      "title": "Apostlepalooza!"
-    },
-    {
-      "ep": 189,
-      "m": 2,
-      "title": "Magic or Miracle? Shaily Patel on Policing Divine Power"
-    },
-    {
-      "ep": 148,
-      "m": 2,
-      "title": "Unforgivable!"
-    },
-    {
-      "ep": 133,
-      "m": 2,
-      "title": "The Adult(ery) Episode"
-    },
-    {
-      "ep": 84,
-      "m": 2,
-      "title": "Episode 84 (November 11, 2024), \"The Demon Haunted Bible\""
-    },
-    {
       "ep": 23,
       "m": 2,
       "title": "Episode 23 (September 11, 2023), \"Abortion and the Bible\""
@@ -16917,44 +16944,9 @@
       "title": "Episode 5 (May 8, 2023), \"Betrayed by Dan Brown\""
     },
     {
-      "ep": 190,
+      "ep": 170,
       "m": 1,
-      "title": "Devils of Democracy with Michael Heyes"
-    },
-    {
-      "ep": 159,
-      "m": 1,
-      "title": "Mysterious Texts"
-    },
-    {
-      "ep": 153,
-      "m": 1,
-      "title": "Everyone is Wrong About 2 John!"
-    },
-    {
-      "ep": 144,
-      "m": 1,
-      "title": "Bring Me the Head of John the Baptist!"
-    },
-    {
-      "ep": 128,
-      "m": 1,
-      "title": "\"John!\" with Hugo Méndez"
-    },
-    {
-      "ep": 127,
-      "m": 1,
-      "title": "The Indiana Jones Episode!"
-    },
-    {
-      "ep": 91,
-      "m": 1,
-      "title": "Episode 91 (December 30, 2024), \"Star Spangled Christian Nationalism\" With April Ajoy"
-    },
-    {
-      "ep": 72,
-      "m": 1,
-      "title": "Episode 72 (August 19, 2024), \"The Truth About Ruth\""
+      "title": "Faith vs. Works vs. Chaos Monsters"
     },
     {
       "ep": 66,
@@ -16967,16 +16959,6 @@
       "title": "Episode 55 (April 22, 2024), \"Can Jesus Forgive Sin?\""
     },
     {
-      "ep": 54,
-      "m": 1,
-      "title": "Episode 54 (April 15, 2024), \"Black Hole Sun\""
-    },
-    {
-      "ep": 52,
-      "m": 1,
-      "title": "Episode 52 (April 1, 2024), \"What is a Woman... Biblically?\""
-    },
-    {
       "ep": 49,
       "m": 1,
       "title": "Episode 49 (March 11, 2024), \"Christian Slavery\" with Candida Moss"
@@ -16987,9 +16969,9 @@
       "title": "Episode 37 (December 18, 2023), \"Follow That Star!\" with Aaron Adair"
     },
     {
-      "ep": 14,
+      "ep": 16,
       "m": 1,
-      "title": "Episode 14 (July 10, 2023), \"Lilith Unfair\""
+      "title": "Apostlepalooza!"
     }
   ],
   "Masoretes": [

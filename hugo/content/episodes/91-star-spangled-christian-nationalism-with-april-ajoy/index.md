@@ -17,7 +17,6 @@ topics:
   - Beatitudes
   - Christmas
   - Marriage
-  - Mary Magdalene
   - Omni Attributes
   - Paul
   - Rapture

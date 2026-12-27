@@ -31,7 +31,6 @@ tags:
   - Samuel
   - Esther
 books:
-  - Isaiah
   - John
   - 3 John
   - Genesis

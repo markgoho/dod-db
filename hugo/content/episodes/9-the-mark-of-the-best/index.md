@@ -24,7 +24,6 @@ tags:
   - Quran
 books:
   - Revelation
-  - Isaiah
   - Mark
   - Genesis
   - Deuteronomy

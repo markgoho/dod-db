@@ -43,7 +43,6 @@ books:
   - 1 Corinthians
   - Proverbs
   - Romans
-  - Isaiah
 guests:
   - David A. Burnett
 draft: false

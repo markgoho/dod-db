@@ -45,8 +45,8 @@ tags:
 books:
   - Exodus
   - Deuteronomy
-  - Isaiah
   - Acts
+  - Isaiah
 segments:
   - "It's the Law"
   - Chapter and Verse

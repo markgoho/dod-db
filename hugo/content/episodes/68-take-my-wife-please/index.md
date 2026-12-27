@@ -30,7 +30,6 @@ books:
   - Leviticus
   - Matthew
   - Genesis
-  - Isaiah
   - Exodus
 segments:
   - Chapter and Verse

@@ -257,12 +257,23 @@ export const tagVocabulary: TagDefinition[] = [
   },
   {
     canonical: "Mary Magdalene",
-    variations: ["Mary"],
+    // Not a bare "Mary": that goes to "Mary, mother of Jesus" for verification.
+    variations: ["Magdalene"],
     category: "character",
     status: "accepted",
+    episodes: [12, 48, 50, 84, 94, 123, 127, 133, 136, 148, 185, 189],
+  },
+  {
+    canonical: "Mary, mother of Jesus",
+    variations: ["Virgin Mary", "Mary"],
+    category: "character",
+    llmVerify: true,
+    description:
+      "Mary, the mother of Jesus and wife of Joseph, including the Virgin Mary of later Christian tradition and Catholic veneration. Not Mary Magdalene, Mary of Bethany (sister of Martha and Lazarus), Mary of Clopas, Mary the mother of James, the Mary greeted in Romans 16, the Gospel of Mary, or any modern person, film or band named Mary",
+    status: "accepted",
     episodes: [
-      5, 12, 14, 16, 23, 28, 37, 38, 48, 49, 50, 52, 54, 55, 66, 72, 84, 87, 91,
-      94, 99, 123, 127, 128, 133, 136,
+      5, 12, 16, 23, 28, 37, 38, 48, 49, 55, 66, 87, 99, 136, 140, 141, 163,
+      170, 185, 192, 193, 194,
     ],
   },
   {

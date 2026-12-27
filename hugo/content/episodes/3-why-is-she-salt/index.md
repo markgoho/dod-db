@@ -49,7 +49,6 @@ tags:
 books:
   - Genesis
   - Deuteronomy
-  - Isaiah
   - Judges
 segments:
   - What Does That Mean?

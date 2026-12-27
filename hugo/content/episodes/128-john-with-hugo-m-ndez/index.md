@@ -11,7 +11,6 @@ topics:
   - Baptism
   - Flavius Josephus
   - Gnosticism
-  - Mary Magdalene
   - Septuagint
   - Transfiguration
   - Trinity
@@ -38,7 +37,6 @@ books:
   - Psalms
   - 2 John
   - Revelation
-  - Isaiah
 guests:
   - Hugo Méndez
 draft: false

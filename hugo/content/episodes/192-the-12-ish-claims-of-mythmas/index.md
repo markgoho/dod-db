@@ -15,7 +15,6 @@ topics:
   - Marriage
   - Asherah
   - Atheism
-  - Mary Magdalene
   - John the Baptist
   - Josiah
   - David
@@ -41,10 +40,11 @@ tags:
   - Samuel
   - Isaiah
   - Luke
+  - "Mary, mother of Jesus"
 books:
-  - Isaiah
   - Luke
   - Matthew
+  - Isaiah
   - Jeremiah
 segments:
   - Lightning Round
