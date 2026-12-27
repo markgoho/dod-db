@@ -1,48 +1,32 @@
 #!/bin/bash
+# Format and lint what is staged. `bun fmt --staged` picks the files itself, so
+# this covers every file type that `bun run format:check` checks. Hugo templates
+# are the exception: Prettier formats those.
 
-PRETTIER_EXIT=0
-BUNFMT_EXIT=0
-OXLINT_EXIT=0
-HAS_FORMAT_TARGETS=false
+FAILED=0
 
-run_with_paths() {
-  local command=("$@")
-  shift $#
-}
+bun fmt --staged || FAILED=1
 
 while IFS= read -r -d '' staged_file; do
   case "$staged_file" in
     hugo/layouts/shortcodes/*.html)
       ;;
-    hugo/*.html|hugo/**/*.html)
-      HAS_FORMAT_TARGETS=true
-      bunx prettier --write "$staged_file" || PRETTIER_EXIT=$?
-      if [ $PRETTIER_EXIT -eq 0 ]; then
+    hugo/*.html)
+      if bunx prettier --write "$staged_file"; then
         git add "$staged_file"
+      else
+        FAILED=1
       fi
       ;;
-    *.ts|*.js|*.tsx|*.jsx|*.mts|*.cts|*.json|*.md|*.css|*.scss|*.yml|*.yaml)
-      HAS_FORMAT_TARGETS=true
-      bun fmt "$staged_file" || BUNFMT_EXIT=$?
-      if [ $BUNFMT_EXIT -eq 0 ]; then
-        git add "$staged_file"
-      fi
-      if [[ "$staged_file" != functions/* ]] && [[ "$staged_file" =~ \.(ts|js|tsx|jsx|mts|cts)$ ]]; then
-        bunx oxlint "$staged_file" || OXLINT_EXIT=$?
-      fi
+    functions/*)
       ;;
-    *)
+    *.ts|*.js|*.tsx|*.jsx|*.mts|*.cts)
+      bunx oxlint "$staged_file" || FAILED=1
       ;;
   esac
-done < <(git diff --cached --name-only --diff-filter=ACM -z)
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
 
-if [ "$HAS_FORMAT_TARGETS" = false ] && [ $OXLINT_EXIT -eq 0 ]; then
-  exit 0
-fi
-
-echo "Running bun fmt, Prettier, and Oxlint on staged files..."
-
-if [ $PRETTIER_EXIT -ne 0 ] || [ $BUNFMT_EXIT -ne 0 ] || [ $OXLINT_EXIT -ne 0 ]; then
+if [ $FAILED -ne 0 ]; then
   echo ""
   echo "❌ Pre-commit checks failed!"
   echo "Fix the issues above and try again."

@@ -1,0 +1,22 @@
+#!/bin/bash
+# Refuse a push to trunk while any check fails. Other branches are checked by
+# the Checks workflow on their pull request.
+
+PUSHES_TRUNK=false
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  if [ "$remote_ref" = "refs/heads/trunk" ] && [[ ! "$local_sha" =~ ^0+$ ]]; then
+    PUSHES_TRUNK=true
+  fi
+done
+
+[ "$PUSHES_TRUNK" = true ] || exit 0
+
+# Git sets these for hooks; the checks must not inherit them.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+
+echo "Running all checks before pushing to trunk..."
+if ! bun run check:all; then
+  echo ""
+  echo "❌ Push to trunk refused: fix the failing check above and push again."
+  exit 1
+fi

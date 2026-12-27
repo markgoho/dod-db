@@ -17,6 +17,7 @@
     "format:check:prettier": "prettier --check \"hugo/**/*.html\"",
     "format:check": "bun fmt --check && bun run format:check:prettier",
     "check": "bun run lint && bun run typecheck && bun run format:check",
+    "check:all": "bun run check && bun run check:quotes && bun run check:scholarship && bun run check:timeline && bun test",
     "check:quotes": "bun run src/hugo/check-quote-citations.ts",
     "check:scholarship": "bun run src/hugo/check-scholarship.ts",
     "check:timeline": "bun run src/hugo/check-timeline.ts",
