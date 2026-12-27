@@ -472,6 +472,18 @@ triggers:
       owner: "",
       note: "Added by process-next-episode (Ep 193), statement hebrew-bible. Substring of the 00:50:14.460 Dan McClellan turn in data/transcripts/2026-12-13-what-child-is-this-its-john.txt; speaker and text matched by script. Substring from the middle of the turn; around it is his hedged opinion on when these laws were enforced, which the quote does not carry. Read 00:47:57 to 00:52:19. Agrees with the statement’s report that the legal materials contradict one another (Hayes). Pass.",
     }
+  194@00:49:51:
+    {
+      agent: pass,
+      owner: "",
+      note: "Added by process-next-episode (Ep 194), statement gospels. Substring of the 00:49:51.970 Dan McClellan turn in data/transcripts/2026-12-20-how-a-bible-scholar-tells-his-kids-the-christmas-stories.txt; speaker and text matched by script. “This” is Matthew 2, set against the Gospel Coalition's harmony, which has the family return to Nazareth; the next turn (00:50:55) gives Luke's yearly trips from Nazareth. Read 00:47:11 to 00:53:19. No hedge dropped. Agrees with the statement's report that none of the specific birth stories are the same (Ehrman summary). Pass.",
+    }
+  194@00:51:20:
+    {
+      agent: pass,
+      owner: "",
+      note: "Added by process-next-episode (Ep 194), statement gospels. Substring of the 00:51:20.350 Dan McClellan turn in data/transcripts/2026-12-20-how-a-bible-scholar-tells-his-kids-the-christmas-stories.txt; speaker and text matched by script. Subject: harmonizing Matthew's and Luke's birth stories. The turn goes on with the flight to Egypt, which the quote does not carry. Read 00:47:11 to 00:53:19. No hedge dropped. Agrees with the statement's report that the birth narratives are very difficult to harmonize (Martin). Pass.",
+    }
 rules:
   publish-rule:
     {

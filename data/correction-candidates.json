@@ -1584,9 +1584,15 @@
       "original": "James version",
       "corrected": "James Version",
       "category": "capitalization",
-      "totalOccurrences": 8,
-      "episodeCount": 4,
-      "episodes": ["naI65ELNhRw", "lHoBSsJoacQ", "9pKuCIMUV4s", "KDkyHw3nE0w"],
+      "totalOccurrences": 11,
+      "episodeCount": 5,
+      "episodes": [
+        "naI65ELNhRw",
+        "lHoBSsJoacQ",
+        "9pKuCIMUV4s",
+        "KDkyHw3nE0w",
+        "178757575"
+      ],
       "examples": [
         "\"the King James version of the\"",
         "\"1611 King James version, it's going\"",
@@ -1599,9 +1605,9 @@
       ],
       "timestamps": ["00:13:37.400", "00:32:25.049", "00:11:27.400"],
       "episodeIds": ["naI65ELNhRw", "naI65ELNhRw", "lHoBSsJoacQ"],
-      "confidence": 80,
+      "confidence": 85,
       "firstSeen": "2026-01-11T20:29:33.102Z",
-      "lastSeen": "2026-01-15T04:29:15.006Z",
+      "lastSeen": "2026-12-27T21:40:57.817Z",
       "status": "approved",
       "reviewedAt": "2026-01-13T17:49:19.696Z",
       "reviewedBy": "UI Review"
@@ -9014,15 +9020,16 @@
       "original": "Data over",
       "corrected": "Data Over",
       "category": "capitalization",
-      "totalOccurrences": 12,
-      "episodeCount": 6,
+      "totalOccurrences": 14,
+      "episodeCount": 7,
       "episodes": [
         "164852788",
         "166129945",
         "168709095",
         "170040765",
         "174036223",
-        "177387766"
+        "177387766",
+        "178757575"
       ],
       "examples": [
         "\"Data over dogma is\"",
@@ -9036,22 +9043,23 @@
       "episodeIds": ["164852788", "164852788"],
       "confidence": 85,
       "firstSeen": "2026-08-02T19:33:45.769Z",
-      "lastSeen": "2026-12-12T22:08:46.574Z",
+      "lastSeen": "2026-12-27T21:40:57.817Z",
       "status": "pending"
     },
     "over dogma→Over Dogma": {
       "original": "over dogma",
       "corrected": "Over Dogma",
       "category": "capitalization",
-      "totalOccurrences": 12,
-      "episodeCount": 6,
+      "totalOccurrences": 14,
+      "episodeCount": 7,
       "episodes": [
         "164852788",
         "166129945",
         "168709095",
         "170040765",
         "174036223",
-        "177387766"
+        "177387766",
+        "178757575"
       ],
       "examples": [
         "\"Data over dogma is a\"",
@@ -9065,7 +9073,7 @@
       "episodeIds": ["164852788", "164852788"],
       "confidence": 85,
       "firstSeen": "2026-08-02T19:33:45.769Z",
-      "lastSeen": "2026-12-12T22:08:46.574Z",
+      "lastSeen": "2026-12-27T21:40:57.817Z",
       "status": "pending"
     },
     "adherence→adherents": {
@@ -10116,7 +10124,111 @@
       "firstSeen": "2026-12-12T22:08:46.574Z",
       "lastSeen": "2026-12-12T22:08:46.574Z",
       "status": "pending"
+    },
+    "tree SAP→tree sap": {
+      "original": "tree SAP",
+      "corrected": "tree sap",
+      "category": "capitalization",
+      "totalOccurrences": 2,
+      "episodeCount": 1,
+      "episodes": ["178757575"],
+      "examples": [
+        "\"of dried tree SAP that smells\"",
+        "\"of dried tree SAP that smells\""
+      ],
+      "correctedExamples": [
+        "\"of dried tree sap that smells\"",
+        "\"of dried tree sap that smells\""
+      ],
+      "timestamps": ["00:15:41.730", "00:15:41.730"],
+      "episodeIds": ["178757575", "178757575"],
+      "confidence": 10,
+      "firstSeen": "2026-12-27T21:40:57.817Z",
+      "lastSeen": "2026-12-27T21:40:57.817Z",
+      "status": "pending"
+    },
+    "Textus receptus→Textus Receptus": {
+      "original": "Textus receptus",
+      "corrected": "Textus Receptus",
+      "category": "capitalization",
+      "totalOccurrences": 2,
+      "episodeCount": 1,
+      "episodes": ["178757575"],
+      "examples": [
+        "\"is a Textus receptus reading.\"",
+        "\"a. A Textus receptus slash critical\""
+      ],
+      "correctedExamples": [
+        "\"is a Textus Receptus reading.\"",
+        "\"a. A Textus Receptus slash critical\""
+      ],
+      "timestamps": ["00:24:30.620", "00:24:54.230"],
+      "episodeIds": ["178757575", "178757575"],
+      "confidence": 10,
+      "firstSeen": "2026-12-27T21:40:57.817Z",
+      "lastSeen": "2026-12-27T21:40:57.817Z",
+      "status": "pending"
+    },
+    "Melamu→melammu": {
+      "original": "Melamu",
+      "corrected": "melammu",
+      "category": "spelling",
+      "totalOccurrences": 2,
+      "episodeCount": 1,
+      "episodes": ["178757575"],
+      "examples": [
+        "\"literature called Melamu, which was\"",
+        "\"wary of melamu because it\""
+      ],
+      "correctedExamples": [
+        "\"literature called melammu, which was\"",
+        "\"wary of melammu because it\""
+      ],
+      "timestamps": ["00:33:31.020", "00:33:31.020"],
+      "episodeIds": ["178757575", "178757575"],
+      "confidence": 10,
+      "firstSeen": "2026-12-27T21:40:57.817Z",
+      "lastSeen": "2026-12-27T21:40:57.817Z",
+      "status": "pending"
+    },
+    "Malamu→melammu": {
+      "original": "Malamu",
+      "corrected": "melammu",
+      "category": "spelling",
+      "totalOccurrences": 2,
+      "episodeCount": 1,
+      "episodes": ["178757575"],
+      "examples": [
+        "\"to see Malamu was terrifying.\"",
+        "\"in that malamu. And the\""
+      ],
+      "correctedExamples": [
+        "\"to see melammu was terrifying.\"",
+        "\"in that melammu. And the\""
+      ],
+      "timestamps": ["00:33:31.020", "00:33:59.230"],
+      "episodeIds": ["178757575", "178757575"],
+      "confidence": 10,
+      "firstSeen": "2026-12-27T21:40:57.817Z",
+      "lastSeen": "2026-12-27T21:40:57.817Z",
+      "status": "pending"
+    },
+    "hoodas→Judas": {
+      "original": "hoodas",
+      "corrected": "Judas",
+      "category": "proper-noun",
+      "totalOccurrences": 2,
+      "episodeCount": 1,
+      "episodes": ["178757575"],
+      "examples": ["\"of the hoodas.\"", "\"to your hoodas. And it,\""],
+      "correctedExamples": ["\"of the Judas.\"", "\"to your Judas. And it,\""],
+      "timestamps": ["00:57:41.550", "00:58:29.140"],
+      "episodeIds": ["178757575", "178757575"],
+      "confidence": 15,
+      "firstSeen": "2026-12-27T21:40:57.817Z",
+      "lastSeen": "2026-12-27T21:40:57.817Z",
+      "status": "pending"
     }
   },
-  "lastUpdated": "2026-12-22T15:52:03.118Z"
+  "lastUpdated": "2026-12-27T21:40:57.817Z"
 }
