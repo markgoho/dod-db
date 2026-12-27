@@ -827,6 +827,12 @@ triggers:
       owner: "",
       note: "First pass 2026-12-27: moved from the candidate file; verbatim in the final Transcript at timestamp and speaker (Dan McClellan); the conflict it was logged for is met: the statement now says that sources date the identification differently. Second pass 2026-12-27: matched verbatim in the final Transcript at timestamp and speaker; about two minutes either side read, where Wisdom 2:24 is called a loose connection at most. It sides with Dolansky's later date, which the statement reports beside the earlier one; her talk does not give the second and third centuries. Lucifer clause fits the lucifer statement's church fathers. Kept, flagged.",
     }
+  194@00:32:14:
+    {
+      agent: pass,
+      owner: "",
+      note: "Added by process-next-episode (Ep 194), statement angels. Substring of the 00:32:14.890 Dan McClellan turn in data/transcripts/2026-12-20-how-a-bible-scholar-tells-his-kids-the-christmas-stories.txt; speaker and text matched by script. Subject: how an angel was pictured in the time of the birth stories, against the winged figure on a nativity set. The next turns (00:32:32) add that angels shone. Read 00:31:40 to 00:34:19. Hedge “I believe” is on the Ezekiel 10 reference and is kept. Agrees with the statement's report that angels sent by God appeared for the most part in human form (Fallon). Pass.",
+    }
 rules:
   publish-rule:
     {
