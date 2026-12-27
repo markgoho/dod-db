@@ -273,7 +273,7 @@ export const tagVocabulary: TagDefinition[] = [
     status: "accepted",
     episodes: [
       5, 12, 16, 23, 28, 37, 38, 48, 49, 55, 66, 87, 99, 136, 140, 141, 163,
-      170, 185, 192, 193,
+      170, 185, 192, 193, 194,
     ],
   },
   {
@@ -10371,6 +10371,22 @@ export const tagVocabulary: TagDefinition[] = [
     status: "proposed",
     addedInEpisode: 193,
     episodes: [193],
+  },
+  {
+    canonical: "Nativity",
+    variations: [
+      "nativities",
+      "nativity scene",
+      "nativity scenes",
+      "infancy narratives",
+      "infancy narrative",
+    ],
+    category: "theology",
+    description:
+      "The birth of Jesus as narrated in the infancy accounts of the Gospels of Matthew and Luke, as well as the Christian artistic and cultural traditions depicting it.",
+    status: "proposed",
+    addedInEpisode: 194,
+    episodes: [194],
   },
 ];
 
