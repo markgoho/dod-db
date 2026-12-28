@@ -43,6 +43,7 @@ const HOSTS = new Set([
   "opg.optica.org",
   "ejournals.library.vanderbilt.edu",
   "jgrchj.net",
+  "levantineceramics.org",
   "bibleinterp.arizona.edu",
   // Reference works.
   "en.wikipedia.org",

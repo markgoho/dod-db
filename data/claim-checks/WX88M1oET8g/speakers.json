@@ -1,0 +1,15 @@
+{
+  "speakers": [
+    {
+      "label": "A",
+      "name": "Henry Smith",
+      "role": "host/interviewer (Digging for Truth, Associates for Biblical Research)"
+    },
+    {
+      "label": "B",
+      "name": "Bryan Windle",
+      "role": "archaeologist and presenter of the countdown; apologist"
+    }
+  ],
+  "apologistLabels": ["B"]
+}

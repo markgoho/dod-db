@@ -1,0 +1,2288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Claim Check: Top 10 Biblical Archaeology Discoveries of 2026 | Digging for
+      Truth
+    </title>
+    <style>
+      :root {
+        --bg: #0f1115;
+        --panel: #171a21;
+        --line: #2a2f3a;
+        --text: #e8eaf0;
+        --muted: #9aa3b2;
+        --false: #ef4444;
+        --consensus: #f97316;
+        --misleading: #eab308;
+        --fallacy: #a855f7;
+        --disputed: #3b82f6;
+        --supported: #22c55e;
+        --none: #6b7280;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          15px/1.45 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      header {
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        gap: 16px;
+        align-items: baseline;
+        flex-wrap: wrap;
+      }
+      header h1 {
+        font-size: 18px;
+        margin: 0;
+      }
+      header .meta {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 400px;
+        gap: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .player-wrap {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: #000;
+      }
+      .player-wrap iframe,
+      #player {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .sidebar {
+        background: var(--panel);
+        border-left: 1px solid var(--line);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        overflow: auto;
+        max-height: calc((100vw - 400px) * 9 / 16);
+      }
+      .sidebar .empty {
+        color: var(--muted);
+        margin: auto;
+        text-align: center;
+        font-size: 14px;
+      }
+      .card {
+        border-radius: 10px;
+        background: #1e222b;
+        border-left: 6px solid var(--none);
+        padding: 12px 14px;
+        animation: in 0.25s ease-out;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateX(12px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .card .tags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 6px;
+      }
+      .tag {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 2px 7px;
+        border-radius: 99px;
+        background: var(--none);
+        color: #fff;
+      }
+      .card h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        line-height: 1.3;
+      }
+      .card .quote {
+        color: var(--muted);
+        font-style: italic;
+        font-size: 13px;
+        margin: 0 0 8px;
+      }
+      .card p {
+        margin: 0 0 6px;
+      }
+      .card .src {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .card .src a {
+        color: #93c5fd;
+      }
+      .v-false {
+        border-color: var(--false);
+      }
+      .t-false {
+        background: var(--false);
+      }
+      .v-contrary-to-consensus {
+        border-color: var(--consensus);
+      }
+      .t-contrary-to-consensus {
+        background: var(--consensus);
+      }
+      .v-misleading {
+        border-color: var(--misleading);
+      }
+      .t-misleading {
+        background: var(--misleading);
+        color: #111;
+      }
+      .v-fallacy {
+        border-color: var(--fallacy);
+      }
+      .t-fallacy {
+        background: var(--fallacy);
+      }
+      .v-disputed {
+        border-color: var(--disputed);
+      }
+      .t-disputed {
+        background: var(--disputed);
+      }
+      .v-supported {
+        border-color: var(--supported);
+      }
+      .t-supported {
+        background: var(--supported);
+        color: #111;
+      }
+      .t-contested {
+        background: #be123c;
+      }
+      .t-verified {
+        background: #0f766e;
+      }
+      .t-pending {
+        background: #374151;
+      }
+      .t-approved {
+        background: #15803d;
+      }
+      .t-rejected {
+        background: #7f1d1d;
+      }
+      main {
+        padding: 16px 24px 64px;
+        max-width: 1200px;
+      }
+      .toolbar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .toolbar label {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      button,
+      select {
+        background: #252a35;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 5px 10px;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #4b5563;
+      }
+      button.primary {
+        background: #2563eb;
+        border-color: #2563eb;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 70px minmax(0, 1fr) 190px;
+        gap: 14px;
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+      .row.active {
+        background: #1a1f29;
+      }
+      .row .time {
+        font-variant-numeric: tabular-nums;
+        color: #93c5fd;
+        cursor: pointer;
+      }
+      .row h4 {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+      .row .claim {
+        margin: 0 0 6px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .row details {
+        font-size: 13px;
+        color: #cbd5e1;
+      }
+      .row details p {
+        margin: 6px 0;
+      }
+      .row .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        align-items: stretch;
+      }
+      .row textarea,
+      .row input {
+        width: 100%;
+        background: #0b0d11;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 6px;
+        font: inherit;
+        font-size: 13px;
+      }
+      .row .edit {
+        display: none;
+        margin-top: 8px;
+        gap: 6px;
+        flex-direction: column;
+      }
+      .row.editing .edit {
+        display: flex;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .stats {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 900px) {
+        .stage {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          max-height: none;
+        }
+        .row {
+          grid-template-columns: 60px 1fr;
+        }
+        .row .actions {
+          grid-column: 2;
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 id="title"></h1>
+      <span class="meta" id="meta"></span>
+    </header>
+    <section class="stage">
+      <div class="player-wrap"><div id="player"></div></div>
+      <aside class="sidebar" id="sidebar" aria-live="polite">
+        <div class="empty">Cards appear here as claims are made.</div>
+      </aside>
+    </section>
+    <main>
+      <div class="toolbar">
+        <label
+          >Show
+          <select id="filter">
+            <option value="flagged">Flagged claims</option>
+            <option value="all">All claims</option>
+            <option value="approved">Approved only</option>
+            <option value="contested">
+              Contested (second check disagreed)
+            </option>
+          </select></label
+        >
+        <label
+          ><input type="checkbox" id="sidebarApproved" /> Sidebar: approved
+          only</label
+        >
+        <span class="stats" id="stats"></span>
+        <span style="flex: 1"></span>
+        <button class="primary" id="export">Export reviewed claims.json</button>
+      </div>
+      <p class="note">
+        Review is saved in this browser. Export, then replace
+        <code>data/claim-checks/&lt;id&gt;/claims.json</code> with the file and
+        re-run the render stage. Only approved claims go into the rendered
+        video.
+      </p>
+      <div id="list"></div>
+    </main>
+    <script id="data" type="application/json">
+      {
+        "metadata": {
+          "videoId": "WX88M1oET8g",
+          "url": "https://www.youtube.com/watch?v=WX88M1oET8g",
+          "title": "Top 10 Biblical Archaeology Discoveries of 2026 | Digging for Truth",
+          "channel": "Associates for Biblical Research",
+          "durationSeconds": 1631,
+          "description": "Archaeologist Bryan Windle counts down the top ten discoveries of the year, related to the Bible.\n\n00:00 Intro\n01:31 Criteria for making the list\n03:29 10. Discoveries at El-Araj\n05:34 9. Stele of Tiberius\n07:15 8. Pharaoh Hophra Structure\n09:29 7. Nebuchadnezzar Inscriptions\n11:11 6. Jerusalem Figurine Mold\n13:17 5. Image of King Hezekiah\n15:59 4. Nineveh Gate\n18:07 3. Lost Pages Found\n21:00 2. Discoveries at Shiloh\n24:24 1. Burnt Jerusalem Beams",
+          "videoFile": "data/claim-checks/.media/WX88M1oET8g/WX88M1oET8g.video.mp4"
+        },
+        "speakers": {
+          "speakers": [
+            {
+              "label": "A",
+              "name": "Henry Smith",
+              "role": "host/interviewer (Digging for Truth, Associates for Biblical Research)"
+            },
+            {
+              "label": "B",
+              "name": "Bryan Windle",
+              "role": "archaeologist and presenter of the countdown; apologist"
+            }
+          ],
+          "apologistLabels": ["B"]
+        },
+        "claims": {
+          "videoId": "WX88M1oET8g",
+          "generatedAt": "2026-12-28T05:04:25.434Z",
+          "teaserEndMs": 38000,
+          "claims": [
+            {
+              "id": "c001",
+              "speaker": "Bryan Windle",
+              "quote": "But the excavations at El Araj continue to provide evidence of first century occupation of a, of a thriving fishing village right on the Sea of Galilee at that particular time.",
+              "claim": "Excavations at El Araj continue to yield evidence of a first-century thriving fishing village on the Sea of Galilee.",
+              "kind": "historical",
+              "argumentRole": "Supports the Bethsaida identification and the program’s broader claim that archaeology illuminates the first-century Galilean setting of the Gospels.",
+              "start": 238770,
+              "end": 251210,
+              "timing": "word",
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "El-Araj yields first-century fishing evidence",
+                "explanation": "Excavators report first-century occupation, fishing weights, Herodian lamps and chalkstone vessels, plus mosaics and glassware. The Bethsaida identification remains debated, but this evidence claim is broadly sound.",
+                "note": "El-Araj has yielded first-century occupation and fishing-related finds; its identification as Bethsaida is still debated.",
+                "detail": "The El-Araj Excavation Project reports first-century CE occupation, fishing weights, an inkwell found in a house with many weights, Herodian lamps made before 70 CE, and chalkstone vessels. The Biblical Archaeology Society describes El-Araj as a northeast-shore site with first-century BCE fishing-village remains and first-century CE Roman-era material including a bathhouse, mosaics, coins and fishing weights. Scholars still dispute whether El-Araj or et-Tell is biblical Bethsaida, but the narrower claim—that the dig continues to produce evidence of first-century occupation and a fishing economy—is supported. 'Thriving' is an interpretation, though it is based on luxury finds such as glassware and frescoed walls.",
+                "steelman": "The statement is carefully framed as evidence for a first-century fishing settlement, not as proof that El-Araj is certainly Bethsaida.",
+                "confidence": 0.86,
+                "sources": [
+                  {
+                    "title": "Biblical Archaeology Society — Digging In: El-Araj",
+                    "url": "https://www.biblicalarchaeology.org/daily/bas-onsite/digging-in-el-araj/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Biblical Archaeology Society — Where Is Biblical Bethsaida?",
+                    "url": "https://www.biblicalarchaeology.org/daily/news/where-is-biblical-bethsaida/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Museum of the Bible — Updates from the Field: El-Araj with Dr. Steven R. Notley",
+                    "url": "https://www.museumofthebible.org/magazine/featured/updates-from-the-field-el-araj-with-dr.-r.-steven-notley",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Bethsaida-Julias Excavation Project — Season 10 summary",
+                    "url": "https://www.bethsaida-julias.com/post/season-10-s02-wo4-summary-the-final-week-of-excavations",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "More First-Century Artifacts Discovered At El-Araj (Bethsaida?) | Associates For Biblical Research",
+                    "url": "https://biblearchaeology.org/more-first-century-artifacts-discovered-at-el-araj-bethsaida/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "New Discoveries At El-Araj Continue To Reinforce Claims That It Is Bethsaida | Associates For Biblical Research",
+                    "url": "https://biblearchaeology.org/new-discoveries-at-el-araj-continue-to-reinforce-claims-that-it-is-bethsaida/",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            },
+            {
+              "id": "c021",
+              "speaker": "Bryan Windle",
+              "quote": "Those Herodian lamps were only made pre 70ad so we know we're into the first part of the, of the first century.",
+              "claim": "Herodian oil lamps were only made before AD 70, so finding them dates an occupation layer to the early first century.",
+              "kind": "historical",
+              "argumentRole": "Dates the el-Araj fishing village to the time of Jesus",
+              "start": 260600,
+              "end": 270200,
+              "timing": "word",
+              "flagged": false,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Herodian lamps span c. 30 BCE-AD 70, not just the early first century",
+                "explanation": "Knife-pared Herodian lamps were made from roughly the late first century BCE until AD 70. They support a pre-70, first-century context, but the type does not distinguish the early first century from the decades nearer 70.",
+                "note": "Herodian lamps were made from roughly 30 BCE to AD 70. They support a pre-70 date but do not by themselves pinpoint the early first century.",
+                "detail": "Standard typologies place knife-pared 'Herodian' lamps in production from roughly 30 BCE until AD 70, when Jerusalem production ceased. The official El-Araj summary and the ABR report say these lamps were made in Jerusalem before 70 ([bethsaida-julias.com](https://www.bethsaida-julias.com/post/season-10-s02-wo4-summary-the-final-week-of-excavations); [biblearchaeology.org](https://biblearchaeology.org/more-first-century-artifacts-discovered-at-el-araj-bethsaida/)). That is compatible with occupation in the time of Jesus, but the lamp type brackets a broad span, from the late first century BCE through AD 70. A lamp could also be residual or remain in use after manufacture. Secure stratigraphy and coins are needed to date a layer more precisely to the early first century. The 'pre-70' point is sound; the jump to 'early first century' is over-specific.",
+                "steelman": "The pre-70 manufacture date is broadly correct, and such lamps are legitimate evidence for Jewish occupation in first-century Galilee before the Temple's destruction.",
+                "sources": [
+                  {
+                    "title": "El-Araj Excavation Project, Season 10 Summary: The Final Week of Excavations",
+                    "url": "https://www.bethsaida-julias.com/post/season-10-s02-wo4-summary-the-final-week-of-excavations",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "More First-Century Artifacts Discovered at el-Araj (Bethsaida?)",
+                    "url": "https://biblearchaeology.org/more-first-century-artifacts-discovered-at-el-araj-bethsaida/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Biblical Sites: Is el-Araj Bethsaida?",
+                    "url": "https://biblearchaeologyreport.com/2019/09/11/biblical-sites-is-el-araj-bethsaida/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "El Araj Excavations Unearth First-Century Artifacts And A Byzantine Church | Associates For Biblical Research",
+                    "url": "https://biblearchaeology.org/el-araj-excavations-unearth-first-century-artifacts-and-a-byzantine-church/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "El-Araj 2026 Excavation Discoveries | Bethsaida Archaeology News",
+                    "url": "https://conference.hebrew.edu.rs/el-araj-2026-discoveries/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Archaeologists Say They’ve Found The Lost Biblical City Where Jesus Performed Miracles | WLT Report",
+                    "url": "https://wltreport.com/2026/08/29/archaeologists-found-lost-biblical-city-bethsaida-jesus-miracles/",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.78,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "verification": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Herodian lamps were indeed made only before AD 70",
+                "explanation": "Correct: knife-pared Herodian lamps were produced in Jerusalem until the Temple's destruction in 70 CE. They establish first-century (pre-70) Jewish occupation at el-Araj, though not the exact decade.",
+                "note": "Knife-pared Herodian lamps were made only in Jerusalem up to 70 CE; their presence indicates pre-70 first-century Jewish occupation at el-Araj.",
+                "detail": "Bryan Windle's statement matches the published reports of the El-Araj Excavation Project. Herodian (knife-pared) oil lamps were manufactured in Jerusalem during the Second Temple period and ceased with the destruction in 70 CE; the excavation team and the Associates for Biblical Research both state this explicitly. Three intact Herodian lamps plus a discus lamp were among the 2026 season's finds, alongside more than 150 coins, chalkstone vessel fragments, fishing weights, and a taboon. The lamps, together with earlier seasons' finds (a Nero coin, Herodian lamp spouts, chalkstone vessels and fishing weights), support the conclusion that el-Araj was occupied by a Jewish fishing community in the first century CE — the period in which the Gospels place Bethsaida. One nuance: a pre-70 lamp dates a layer broadly to the first century before 70, not to a precise decade, so on its own it shows the layer could fall anywhere up to 70 CE; the fuller dating rests on the coins and pottery assemblage. That does not contradict what Windle said.",
+                "steelman": "The lamps genuinely do function as a terminus: because production stopped in 70 CE, their presence securely dates the layer to first-century occupation, exactly as the excavation reports argue.",
+                "sources": [
+                  {
+                    "title": "More First-Century Artifacts Discovered at el-Araj (Bethsaida?) – Associates for Biblical Research",
+                    "url": "https://biblearchaeology.org/more-first-century-artifacts-discovered-at-el-araj-bethsaida/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "El-Araj 2026 Excavation Discoveries – Bethsaida Archaeology News",
+                    "url": "https://conference.hebrew.edu.rs/el-araj-2026-discoveries/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Biblical Sites: Is el-Araj Bethsaida? – Bible Archaeology Report",
+                    "url": "https://biblearchaeologyreport.com/2019/09/11/biblical-sites-is-el-araj-bethsaida/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "El-Araj Excavation Project Season 10 Final Week Summary",
+                    "url": "https://www.bethsaida-julias.com/post/season-10-s02-wo4-summary-the-final-week-of-excavations",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "El Araj Excavations Unearth First-Century Artifacts And A Byzantine Church | Associates For Biblical Research",
+                    "url": "https://biblearchaeology.org/el-araj-excavations-unearth-first-century-artifacts-and-a-byzantine-church/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Archaeologists Say They’ve Found The Lost Biblical City Where Jesus Performed Miracles | WLT Report",
+                    "url": "https://wltreport.com/2026/08/29/archaeologists-found-lost-biblical-city-bethsaida-jesus-miracles/",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.85,
+                "model": "z-ai/glm-5.3"
+              },
+              "contested": true
+            },
+            {
+              "id": "c002",
+              "speaker": "Bryan Windle",
+              "quote": "The results of this excavation continue to challenge the oft repeated mistaken notion in scholarship that Galilee and the north were some backwater, poor, illiterate peasants.",
+              "claim": "Stephen Notley, quoted approvingly by Windle, says El Araj’s results challenge the supposedly mistaken scholarly notion that Galilee and the north were a poor, illiterate backwater.",
+              "kind": "consensus",
+              "argumentRole": "Supports the critique of scholarly reconstructions of Galilee and the larger argument that archaeology corrects supposed academic skepticism about the Gospel setting.",
+              "start": 305660,
+              "end": 316140,
+              "timing": "word",
+              "check": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Notley's 'backwater Galilee' target is largely outdated",
+                "explanation": "Notley did say this, but mainstream study of early Roman Galilee no longer treats the region as uniformly poor and illiterate; that caricature was being dismantled decades ago. El-Araj adds prosperity and some literacy, not a reversal of current consensus.",
+                "note": "Notley did say this, but mainstream scholars no longer depict Galilee as a uniformly poor, illiterate backwater.",
+                "detail": "The quotation is accurately reported: Notley's 2026 season summary and his Museum of the Bible interview make the same argument. The problem is the implied state of scholarship. Since the 1980s, Seán Freyne, Eric Meyers, Jonathan Reed and others have portrayed early Roman Galilee as regionally varied and integrated into wider trade and urban life, not a uniformly poor, illiterate backwater; that caricature belongs more to older scholarship and popular retellings. Literacy was limited but not absent (Catherine Hezser), and an inkwell in one fisherman's house shows a literate individual, not general literacy. El-Araj's lamps, chalkstone vessels, fishing weights, glass and frescoes fit a thriving Jewish fishing site, but the 2026 season is preliminary and the identification as Bethsaida is not universally accepted. The quote therefore attacks an outdated view as if it were still 'oft repeated' in current scholarship.",
+                "steelman": "Notley is right that archaeology has dismantled older caricatures of Galilee as uniformly impoverished and that Bethsaida was a prosperous fishing community with Jewish purity practices.",
+                "confidence": 0.78,
+                "sources": [
+                  {
+                    "title": "More First-Century Artifacts Discovered At El-Araj (Bethsaida?)",
+                    "url": "https://biblearchaeology.org/more-first-century-artifacts-discovered-at-el-araj-bethsaida/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Updates from the Field: El-Araj with Dr. Steven R. Notley",
+                    "url": "https://www.museumofthebible.org/magazine/featured/updates-from-the-field-el-araj-with-dr.-r.-steven-notley",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Bethsaida by Accumulation: What El-Araj’s 2026 Excavation Season Actually Added",
+                    "url": "https://www.byronhatcher.me/post/bethsaida-by-accumulation-what-el-araj-s-2026-excavation-season-actually-added",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Jewish Literacy in Roman Palestine (Catherine Hezser)",
+                    "url": "https://www.mohr.de/en/book/jewish-literacy-in-roman-palestine-9783161475467",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "The Galilean Economy in the Time of Jesus (Fiensy and Hawkins, eds.)",
+                    "url": "https://www.sbl-site.org/publications/Books.aspx?BookId=82496",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "New Discoveries At El-Araj Continue To Reinforce Claims That It Is Bethsaida | Associates For Biblical Research",
+                    "url": "https://biblearchaeology.org/new-discoveries-at-el-araj-continue-to-reinforce-claims-that-it-is-bethsaida/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Publications | Bethsaida - Julias EAEP",
+                    "url": "https://www.bethsaida-julias.com/publications",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" },
+              "verification": {
+                "verdict": "disputed",
+                "fallacies": [],
+                "headline": "Scholars still debate how poor and how literate Roman Galilee was",
+                "explanation": "Notley is quoted accurately and the finds are real, but the state of scholarship is contested: the 'backwater' stereotype was largely dropped decades ago, while peasant-poverty and low-literacy views (e.g., Horsley; Hezser) still have serious scholarly support.",
+                "note": "Roman Galilee's prosperity and literacy levels are actively debated; the 'backwater' stereotype is widely rejected, but low-literacy estimates remain common.",
+                "detail": "The quotation is genuine: R. Steven Notley's statement appears in the El-Araj Excavation Project's 2026 season summary, is reproduced by ABR, and Windle repeats it almost verbatim; the finds behind it (a discus lamp, three intact Herodian lamps, chalkstone vessel fragments, many fishing weights and 150+ coins, plus previously reported frescoed walls, fine glassware, and an inkwell in a house full of fishing weights) are documented. What is contested is the characterization of scholarship. A significant school does portray first-century Galilee as an exploited, hard-pressed peasant society (Richard Horsley, Galilee: History, Politics, People, 1995; Hanson and Oakman, Palestine in the Time of Jesus, 1998), and the standard studies estimate that only a small minority of Jews in Roman Palestine could read or write (Catherine Hezser, Jewish Literacy in Roman Palestine, 2001; cf. William V. Harris, Ancient Literacy, 1989), though Alan Millard (Reading and Writing in the Time of Jesus, 2000) argues for broader basic literacy. At the same time, mainstream scholarship largely moved past the naive 'isolated backwater' picture of Galilee decades ago, after Sean Freyne's work and the Sepphoris excavations (see also Mark Chancey, The Myth of a Gentile Galilee, 2002). So whether the 'poor, illiterate backwater' notion is both 'oft repeated' and 'mistaken' is itself a live dispute: the El-Araj finds genuinely add evidence for a fishing settlement of some means and some literacy, but they weigh on one side of an ongoing debate rather than overturning a settled consensus. The identification of El-Araj as Bethsaida (versus et-Tell) itself also remains contested.",
+                "steelman": "The quote is accurately attributed and the finds are real: frescoed walls, fine glassware, and an inkwell from a fishing household genuinely cut against the strongest claims that Bethsaida's fishermen were destitute and illiterate.",
+                "sources": [
+                  {
+                    "title": "More First-Century Artifacts Discovered at el-Araj (Bethsaida?) – Associates for Biblical Research (Aug 2026)",
+                    "url": "https://biblearchaeology.org/more-first-century-artifacts-discovered-at-el-araj-bethsaida/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Season 10, Week 4 Summary: The Final Week of Excavations – Bethsaida-Julias Excavation Project (original of Notley's quote)",
+                    "url": "https://www.bethsaida-julias.com/post/season-10-s02-wo4-summary-the-final-week-of-excavations",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "New Discoveries at El-Araj Continue to Reinforce Claims That It Is Bethsaida – ABR (Aug 2023; inkwell in a fishing household)",
+                    "url": "https://biblearchaeology.org/new-discoveries-at-el-araj-continue-to-reinforce-claims-that-it-is-bethsaida/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Bethsaida by Accumulation: What El-Araj's 2026 Excavation Season Actually Added – Byron Hatcher",
+                    "url": "https://www.byronhatcher.me/post/bethsaida-by-accumulation-what-el-araj-s-2026-excavation-season-actually-added",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Catherine Hezser, Jewish Literacy in Roman Palestine (Mohr Siebeck, 2001)",
+                    "url": "https://scholar.google.com/scholar?q=Hezser+Jewish+Literacy+in+Roman+Palestine",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Richard Horsley, Galilee: History, Politics, People (Trinity Press International, 1995)",
+                    "url": "https://scholar.google.com/scholar?q=Horsley+Galilee+History+Politics+People",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Mark Chancey, The Myth of a Gentile Galilee (Cambridge University Press, 2002)",
+                    "url": "https://scholar.google.com/scholar?q=Chancey+Myth+of+a+Gentile+Galilee",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Sean Freyne, Galilee from Alexander the Great to Hadrian (University of Notre Dame Press, 1980)",
+                    "url": "https://scholar.google.com/scholar?q=Freyne+Galilee+from+Alexander+the+Great+to+Hadrian",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Archaeologists find trove at site where Jesus performed miracles",
+                    "url": "https://nypost.com/2026/08/29/world-news/archaeologists-find-trove-at-site-where-jesus-performed-miracles/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Publications | Bethsaida - Julias EAEP",
+                    "url": "https://www.bethsaida-julias.com/publications",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.7,
+                "model": "z-ai/glm-5.3"
+              },
+              "contested": true
+            },
+            {
+              "id": "c022",
+              "speaker": "Bryan Windle",
+              "quote": "The evidence of the Gospels is that Jesus and those who heard him were anything but illiterate.",
+              "claim": "Reading R. Steven Notley's statement with approval, Windle says the evidence shows Jesus and those who heard him in Galilee were anything but illiterate.",
+              "kind": "historical",
+              "argumentRole": "Uses frescoes and glassware at el-Araj to argue that ordinary Galileans were literate",
+              "start": 316620,
+              "end": 321840,
+              "timing": "word",
+              "flagged": true,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Wealth at el-Araj does not show ordinary Galileans were literate",
+                "explanation": "The Gospels depict Jesus reading Scripture, but they do not show his audiences were literate, and frescoes and glassware indicate prosperity, not reading ability. Mainstream estimates put literacy in Roman Palestine at only a small minority.",
+                "note": "The Gospels depict Jesus reading Scripture, but not that his audiences were literate. Frescoes and glassware show prosperity, not reading ability.",
+                "detail": "The quoted line comes from R. Steven Notley in the el-Araj season report, where it follows finds such as lamps, chalkstone vessels, fishing weights, and references to frescoes and glassware ([biblearchaeology.org](https://biblearchaeology.org/more-first-century-artifacts-discovered-at-el-araj-bethsaida/)). Those finds support a prosperous fishing town and push back on a stereotype of uniformly poor Galilee. They do not measure reading or writing. William Harris's Ancient Literacy and Catherine Hezser's Jewish Literacy in Roman Palestine place literacy in the Roman world and Roman Palestine at a low minority; material wealth is not a literacy indicator. The Gospels are literary works: Luke 4 has Jesus read Isaiah and John 8 has him write, but these scenes do not show that 'those who heard him' generally could read. Oral instruction and memorized Scripture did not require literacy. An inkwell found in a fisherman's house at el-Araj in 2023 may indicate some literate fishermen; it cannot support 'anything but illiterate' for Galilean hearers as a class. Jesus' own literacy is debated, but even scholars who argue for scribal literacy do not infer mass Galilean literacy.",
+                "steelman": "The el-Araj finds do challenge the caricature of Galilee as uniformly impoverished, and the Gospels portray Jesus as able to read and debate Scripture.",
+                "sources": [
+                  {
+                    "title": "Associates for Biblical Research — More First-Century Artifacts Discovered at el-Araj (Bethsaida?)",
+                    "url": "https://biblearchaeology.org/more-first-century-artifacts-discovered-at-el-araj-bethsaida/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Biblical Archaeology Society — Searching for Bethsaida: The Case for El-Araj",
+                    "url": "https://library.biblicalarchaeology.org/article/searching-for-bethsaida-the-case-for-el-araj/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Catherine Hezser, Jewish Literacy in Roman Palestine (Mohr Siebeck, 2001)",
+                    "url": "https://www.mohr.de/en/book/jewish-literacy-in-roman-palestine-9783161470263",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "William V. Harris, Ancient Literacy (Harvard University Press, 1989)",
+                    "url": "https://www.hup.harvard.edu/books/9780674033817",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Chris Keith, Jesus' Literacy: Scribal Culture and the Teacher from Galilee (T&T Clark, 2011)",
+                    "url": "https://www.bloomsbury.com/us/jesuss-literacy-9780567112940/",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Top 10 Biblical Archaeology Discoveries Of 2026 | Digging for Truth | Gan Jing World",
+                    "url": "https://www.ganjingworld.com/video/1j3koj0ffsm2ttk2R0uTz6e1R1ne1c",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Biblical Archaeology Society - R. Steven Notley",
+                    "url": "https://www.biblicalarchaeology.org/scholar/r-steven-notley/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "New Discoveries At El-Araj Continue To Reinforce Claims That It Is Bethsaida | Associates For Biblical Research",
+                    "url": "https://biblearchaeology.org/new-discoveries-at-el-araj-continue-to-reinforce-claims-that-it-is-bethsaida/",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.8,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "verification": {
+                "verdict": "contrary-to-consensus",
+                "fallacies": [],
+                "headline": "Scholars estimate only a few percent of Galileans could read",
+                "explanation": "Frescoes and glassware at el-Araj show prosperity, not literacy. The standard studies (Harris 1989; Hezser 2001) put literacy in Roman Palestine at only a few percent, and Acts 4:13 calls Peter and John 'unlettered.' Jesus' own literacy is debated, not settled.",
+                "note": "Standard studies put literacy in Roman Palestine at a few percent of the population; frescoed walls and glassware indicate wealth, not reading ability.",
+                "detail": "The claim being endorsed comes from R. Steven Notley of the El-Araj Excavation Project, and in context it is meant to argue that Jesus' Galilean audiences — including the fishermen among his followers — could read. Two problems arise. First, the finds actually cited here (Herodian and discus lamps, chalkstone vessels, fishing weights, frescoed walls, fine glassware) are evidence of a prosperous lakeside village, not of literacy; in the Roman world, wealth and the ability to read were two different things. Second, the scholarly literature on ancient literacy points the other way: William Harris's Ancient Literacy (1989) puts literacy in the classical world at roughly 10–15% at the very most, and Catherine Hezser's Jewish Literacy in Roman Palestine (2001), the standard study, concludes that only a small minority — estimates commonly run to around 3% — could read, with writing rarer still. Acts 4:13 even describes Peter and John as 'unlettered and ordinary men' (agrammatoi), though some scholars read that as 'lacking formal scribal training.' Jesus' own literacy is genuinely debated; many scholars doubt the historicity of his synagogue reading in Luke 4:16–20, which has no parallel in Mark. The strongest literacy clue from el-Araj itself is an inkwell found in a fisherman's house in 2023 — suggestive, but one object from one house does not show that villagers broadly could read. What the excavations do support is that el-Araj was a thriving fishing village and that the older 'destitute backwater' caricature of Galilee has been revised.",
+                "steelman": "The el-Araj excavations genuinely undercut the older stereotype of Galilee as a destitute backwater: first-century villages on the lake were thriving and well-connected, a conclusion much recent scholarship shares.",
+                "sources": [
+                  {
+                    "title": "Catherine Hezser, Jewish Literacy in Roman Palestine (Mohr Siebeck, 2001)",
+                    "url": "https://www.mohrsiebeck.com/en/book/jewish-literacy-in-roman-palestine-9783161476463",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "William V. Harris, Ancient Literacy (Harvard University Press, 1989)",
+                    "url": "https://www.hup.harvard.edu/books/9780674033801",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Season 10 Excavation Summary, El-Araj Excavation Project (origin of the Notley quote)",
+                    "url": "https://www.bethsaida-julias.com/post/season-10-s02-wo4-summary-the-final-week-of-excavations",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "More First-Century Artifacts Discovered at el-Araj (Bethsaida?), Associates for Biblical Research — documents the claim and its use",
+                    "url": "https://biblearchaeology.org/more-first-century-artifacts-discovered-at-el-araj-bethsaida/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "New Discoveries at el-Araj (the 2023 inkwell and the literacy argument), Associates for Biblical Research",
+                    "url": "https://biblearchaeology.org/new-discoveries-at-el-araj-continue-to-reinforce-claims-that-it-is-bethsaida/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top 10 Biblical Archaeology Discoveries Of 2026 | Digging for Truth | Gan Jing World",
+                    "url": "https://www.ganjingworld.com/video/1j3koj0ffsm2ttk2R0uTz6e1R1ne1c",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Biblical Archaeology Society - R. Steven Notley",
+                    "url": "https://www.biblicalarchaeology.org/scholar/r-steven-notley/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Searching for Bethsaida: The Case for El-Araj - The BAS Library",
+                    "url": "https://library.biblicalarchaeology.org/article/searching-for-bethsaida-the-case-for-el-araj/",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.7,
+                "model": "z-ai/glm-5.3"
+              }
+            },
+            {
+              "id": "c003",
+              "speaker": "Bryan Windle",
+              "quote": "And so workers restoring the Karnak Temple in Luxor, Egypt unearthed this stone monument. And it depicts Tiberius as a pharaoh.",
+              "claim": "A stone monument unearthed during restoration at Karnak depicts the Roman emperor Tiberius as a pharaoh.",
+              "kind": "historical",
+              "argumentRole": "Supports treating the discovery as a direct extrabiblical link to Tiberius, who is mentioned in Luke 3:1.",
+              "start": 353240,
+              "end": 360080,
+              "timing": "word",
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Restoration at Karnak did uncover a stela of Tiberius as pharaoh",
+                "explanation": "Egypt's Ministry of Tourism and Antiquities announced the sandstone stela in April 2026, found during restoration work at Karnak. It shows Tiberius in Egyptian royal dress before Amun, Mut and Khonsu, with hieroglyphs recording temple restorations from his reign.",
+                "note": "Egyptian authorities reported a sandstone stela found during Karnak restoration showing Tiberius in pharaonic dress before Amun, Mut and Khonsu.",
+                "detail": "The find was reported in April 2026 by Egypt's Ministry of Tourism and Antiquities and covered by Live Science, Smithsonian Magazine, Archaeology Magazine and Biblical Archaeology Review-type outlets. The roughly 60 x 40 cm sandstone slab was recovered during restoration of a gateway built under Ramesses III (with reused blocks of Amenhotep III) at the Karnak complex in Luxor. It depicts the emperor Tiberius (r. 14–37 CE) wearing pharaonic regalia, including the double crown, standing before the Theban triad Amun, Mut and Khonsu, with five lines of hieroglyphs recording restoration of an enclosure wall of the Amun temple. The Franco-Egyptian center (CFEETK) co-director Abdelghaffar Wagdy described it as a standard statement of imperial piety toward the local cult, consistent with Egyptian-style depictions of Roman emperors on temple monuments; the British Museum holds a comparable Tiberius stela from Karnak (EA398). The claim as stated — a monument unearthed at Karnak during restoration depicting Tiberius as pharaoh — matches the reports. Context worth keeping in mind: the stela is a general expression of imperial patronage of Egyptian temples, not a document naming anyone from the New Testament; Tiberius is named in hieroglyphs as reigning ruler, which is the basis for connecting it with Luke 3:1.",
+                "steelman": "The restated claim is accurately reported: the stela was genuinely unearthed in restoration work at Karnak, and its pharaonic depiction of Tiberius is described by the excavation's Egyptian co-director and multiple independent outlets.",
+                "confidence": 0.93,
+                "sources": [
+                  {
+                    "title": "Live Science: Ancient Egyptian stone monument depicting a Roman emperor as a pharaoh discovered in Luxor",
+                    "url": "https://www.livescience.com/archaeology/ancient-egyptians/ancient-egyptian-stone-monument-depicting-a-roman-emperor-as-a-pharaoh-discovered-in-luxor",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Smithsonian Magazine: Why Does This Newly Discovered 2,000-Year-Old Stone Slab Depict a Roman Emperor as an Egyptian Pharaoh?",
+                    "url": "https://www.smithsonianmag.com/smart-news/why-does-this-newly-discovered-2000-year-old-stone-slab-depict-a-roman-emperor-as-an-egyptian-pharaoh-180988549/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Archaeology Magazine: Roman Emperor Identified on Karnak Stela",
+                    "url": "https://archaeology.org/news/2026/04/14/roman-emperor-identified-on-karnak-stele/",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "British Museum: stela of Tiberius from Karnak (EA398)",
+                    "url": "https://www.britishmuseum.org/collection/object/Y_EA398",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Stela From Karnak Temple Depicts Roman Emperor | Associates For Biblical Research",
+                    "url": "https://biblearchaeology.org/stela-from-karnak-temple-depicts-roman-emperor/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Biblical Archaeology Society - Egyptian Stela Depicts Emperor Tiberius as Pharaoh",
+                    "url": "https://www.biblicalarchaeology.org/daily/news/egyptian-stela-depicts-tiberius-as-pharaoh/",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            },
+            {
+              "id": "c004",
+              "speaker": "Bryan Windle",
+              "quote": "And they unearthed a limestone structure that they believe was part of a temple, that of Pharaoh Apres. That's his Greek name.",
+              "claim": "Excavators found a limestone structure believed to be part of a temple of Pharaoh Apries, whose name is said to be Greek.",
+              "kind": "historical",
+              "argumentRole": "Lays the basis for linking the Memphis discovery to Pharaoh Hophra, mentioned in Jeremiah 44:30.",
+              "start": 454380,
+              "end": 462930,
+              "timing": "word",
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Limestone structure at Memphis likely part of Pharaoh Apries' temple",
+                "explanation": "Egypt's Supreme Council of Antiquities, Peking University and Shandong Institute reported a limestone structure at Tel Aziz (Mit Rahina/ancient Memphis) that may belong to King Apries' temple, with blocks bearing his cartouches. Apries is the standard Greek form of his name; Hebrew is Hophra, Egyptian Wahibre.",
+                "note": "Excavators at Tel Aziz (Memphis) found a limestone structure they think was part of Apries' temple, with blocks bearing his cartouche. Apries is the Greek form of the name; the Bible's Hophra is the Hebrew form.",
+                "detail": "In February 2026 the joint Egyptian-Chinese mission (Supreme Council of Antiquities, Peking University, Shandong Institute of Cultural Relics and Archaeology) announced that excavations at Tel Aziz, east of Mit Rahina in Giza — the area of ancient Memphis — had uncovered a limestone structure believed to be part of the temple of the 26th-Dynasty king Apries, who ruled c. 589–570 BC. Alongside it were inscribed blocks carrying hieroglyphic texts for the god Ptah and cartouches of Apries, plus five headless sphinxes, pottery, glass vessels and copper coins pointing to use from the Late Period into the Roman era. The name point also holds: 'Apries' (Greek Ἀπρίης) is the name used by Greek writers such as Herodotus, while the Egyptian form is Wahibre and the Hebrew form used in Jeremiah 44:30 is Hophra. The claim as worded is therefore accurate, with the usual caveat that the temple identification is the excavators' preliminary interpretation, not a certainty.",
+                "steelman": "The claim is carefully hedged ('they believe was part of a temple') and correctly distinguishes Apries as the Greek name from the biblical Hophra.",
+                "confidence": 0.93,
+                "sources": [
+                  {
+                    "title": "Egyptian-Chinese mission uncovers new clues to King Apries' temple in Mit Rahina (Ahram Online)",
+                    "url": "https://english.ahram.org.eg/NewsContent/9/40/562666/Antiquities/Ancient-Egypt/EgyptianChinese-mission-uncovers-new-clues-to-king.aspx",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Egyptian King's Temple Explored in Ancient Memphis (Archaeology Magazine)",
+                    "url": "https://archaeology.org/news/2026/02/20/egyptian-kings-temple-explored-in-ancient-memphis/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Structure Linked to Pharaoh Hophra Unearthed at Ancient Memphis (Associates for Biblical Research)",
+                    "url": "https://biblearchaeology.org/structure-linked-to-pharaoh-hophra-unearthed-at-ancient-memphis/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Hophra: An Archaeological Biography (Bible Archaeology Report) — Hebrew Hophra, Greek Apries, Egyptian Wahibre",
+                    "url": "https://biblearchaeologyreport.com/2022/02/04/hophra-an-archaeological-biography/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Apries, king of Egypt (Encyclopaedia Britannica)",
+                    "url": "https://www.britannica.com/biography/Apries",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Top Three Reports in Biblical Archaeology – February 2026 – Bible Archaeology Report",
+                    "url": "https://biblearchaeologyreport.com/2026/03/04/top-three-reports-in-biblical-archaeology-february-2026/",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            },
+            {
+              "id": "c005",
+              "speaker": "Bryan Windle",
+              "quote": "They were discovered over a decade ago at Tell Al Uhaymir, but they were just recently published. And they detail Nebuchadnezzar's restoration of a ziggurat of the city's chief God of war, Zibaba, and that of the goddess Ishtar.",
+              "claim": "Recently published cuneiform cylinders discovered at Tell Al Uhaymir describe Nebuchadnezzar restoring a ziggurat of the city’s chief war god, Zibaba, and that of Ishtar.",
+              "kind": "textual",
+              "argumentRole": "Supports the use of extrabiblical inscriptions to illuminate Nebuchadnezzar’s reign and restoration projects.",
+              "start": 610880,
+              "end": 629680,
+              "timing": "word",
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Cylinders record Nebuchadnezzar restoring Kish’s ziggurat",
+                "explanation": "Two clay cylinders found in 2013 at Tell al-Uhaimir (ancient Kish) were published in Iraq in December 2025. They describe Nebuchadnezzar II restoring the ziggurat dedicated jointly to the war god Zababa (not \"Zibaba\") and Ishtar.",
+                "note": "Two cylinders found at Tell al-Uhaimir in 2013 were published in 2025; they describe Nebuchadnezzar restoring Kish’s ziggurat, dedicated to Zababa and Ishtar.",
+                "detail": "The peer-reviewed article “Two Inscribed Cylinders of Nebuchadnezzar II from the Ziggurat of Kish” (Iraq 87, December 2025, pp. 7–17; online 3 December 2025) publishes two barrel cylinders handed over to Iraq’s State Board of Antiquities and Heritage in December 2013 after being found on the surface of Tell al-Uhaimir. Both carry the same inscription concerning Nebuchadnezzar II’s restoration of the ziggurat é.u6.nir.ki.tuš.maḫ at Kish, dedicated to the god Zababa and the goddess Ishtar; it is described as the first foundation text documenting his work on Zababa’s ziggurat there. The main substance of the claim is therefore correct. The deity’s name is Zababa, and the inscription concerns one ziggurat dedicated jointly to Zababa and Ishtar rather than separate ziggurats, but these are minor points that do not undermine the claim.",
+                "steelman": "The core claim accurately summarizes the peer-reviewed publication: the Kish cylinders are a recent publication of an older discovery and concern Nebuchadnezzar’s restoration of a ziggurat associated with Zababa and Ishtar.",
+                "confidence": 0.97,
+                "sources": [
+                  {
+                    "title": "Two Inscribed Cylinders of Nebuchadnezzar II from the Ziggurat of Kish (IRAQ 87)",
+                    "url": "https://www.cambridge.org/core/journals/iraq/article/two-inscribed-cylinders-of-nebuchadnezzar-ii-from-the-ziggurat-of-kish/32331A4DFD3DA7030A28EA859EBE2B04",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Two New Inscriptions of Nebuchadnezzar Published",
+                    "url": "https://biblearchaeology.org/two-new-inscriptions-of-nebuchadnezzar-published/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Biblical Archaeology Society - Babylonian Texts Complicate Bible’s Image of Nebuchadnezzar",
+                    "url": "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/people-in-the-bible/babylonian-texts-complicate-bibles-image-of-nebuchadnezzar/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Nebuchadnezzar the Builder - The BAS Library",
+                    "url": "https://library.biblicalarchaeology.org/department/nebuchadnezzar-the-builder/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Do Clay Cylinders Found in Iraq Correspond to Nebuchad...",
+                    "url": "https://factually.co/fact-checks/history/clay-cylinders-nebuchadnezzar-iraq-77b548",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            },
+            {
+              "id": "c006",
+              "speaker": "Bryan Windle",
+              "quote": "So excavators at the Kishla within the Tower of David Museum unearthed this rare mold that was used in antiquity to produce female figurine faces.",
+              "claim": "Excavators at the Kishla within the Tower of David Museum found a rare mold used in antiquity to produce female figurine faces.",
+              "kind": "historical",
+              "argumentRole": "Supports the broader background claim that First Temple-period Judah practiced domestic religious practices resembling the idolatry condemned by the prophets.",
+              "start": 682840,
+              "end": 696350,
+              "timing": "word",
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Jerusalem dig yielded a first-of-its-kind figurine face mold",
+                "explanation": "The Israel Antiquities Authority announced in July 2026 that its excavation at the Kishle, inside the Tower of David Museum complex, recovered a clay mold for casting the faces of Judean pillar figurines — the first such mold found in Jerusalem.",
+                "note": "The Israel Antiquities Authority reported in July 2026 that a clay face-mold for Judean pillar figurines was found in sifted Iron Age fill at the Kishle, in the Tower of David Museum complex.",
+                "detail": "The Israel Antiquities Authority announced on 27 July 2026 that excavations it conducted at the Kishle, within the grounds of the Tower of David Jerusalem Museum, recovered a rare clay mold used to cast the face of a female figurine. Excavation directors Dr. Amit Re'em and Dr. Ayala Zilberstein explained that the mold was found while sifting soil removed from First Temple-period fills and accumulations, dating to roughly the 8th–6th centuries BCE. Conservation revealed finely modelled facial features and an elaborate curly hairstyle, and a modern cast was made to reconstruct the face. Re'em noted that while clay figurines are known from almost every excavation in Jerusalem and Judah, no production mold for them had previously been found in Jerusalem, so this is the first of its kind in the city — the first evidence that at least some were made locally. Lauren McCormick, writing for the Biblical Archaeology Society, adds the caution that this is the first mold found in Jerusalem, not the first ever found, contrary to some news coverage, and that because it came from sifted fill it cannot be tied to a specific workshop. None of this affects the substance of the stated claim. The transcript's garbled \"found in Phil\" is presumably \"found in fill,\" which matches the IAA report.",
+                "steelman": "The claim is a straightforward, accurate summary of the IAA's own press release, including the findspot (the Kishle, in the Tower of David Museum complex) and the mold's function (casting female figurine faces).",
+                "confidence": 0.93,
+                "sources": [
+                  {
+                    "title": "Rare First Temple Period Mold for Producing Figurines Discovered at the Tower of David Jerusalem Museum Excavations (Israel Antiquities Authority)",
+                    "url": "https://www.iaa.org.il/en/page/news-index",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Rare Figurine Mold Discovered in Jerusalem (Associates for Biblical Research)",
+                    "url": "https://biblearchaeology.org/rare-figurine-mold-discovered-in-jerusalem/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Rare Judean Pillar Figurine Discovery from Jerusalem (Biblical Archaeology Society)",
+                    "url": "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/judean-pillar-figurine-jerusalem/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top 10 Biblical Archaeology Discoveries Of 2026 | Digging for Truth | Gan Jing World",
+                    "url": "https://www.ganjingworld.com/video/1j3koj0ffsm2ttk2R0uTz6e1R1ne1c",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Rare First Temple Period Mold for Producing Figurines Discovered at the Tower of David Jerusalem Museum Excavations",
+                    "url": "https://www.iaa.org.il/en/page_news/page/%D7%AA%D7%91%D7%A0%D7%99%D7%AA-%D7%A0%D7%93%D7%99%D7%A8%D7%94-%D7%9C%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A6%D7%9C%D7%9E%D7%99%D7%95%D7%AA-%D7%94%D7%9E%D7%AA%D7%95%D7%90%D7%A8%D7%9B%D7%AA-%D7%9C%D7%99%D7%9E%D7%99-%D7%91%D7%99%D7%AA-%D7%A8%D7%90%D7%A9%D7%95%D7%9F--%D7%94%D7%AA%D7%92%D7%9C%D7%AA%D7%94-%D7%91%D7%97%D7%A4%D7%99%D7%A8%D7%95%D7%AA-%D7%91%D7%A9%D7%98%D7%97-%D7%9E%D7%95%D7%96%D7%99%D7%90%D7%95%D7%9F-%D7%9E%D7%92%D7%93%D7%9C-%D7%93%D7%95%D7%93-%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top Three Reports in Biblical Archaeology – July 2026 – Bible Archaeology Report",
+                    "url": "https://biblearchaeologyreport.com/2026/07/30/top-three-reports-in-biblical-archaeology-july-2026/",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            },
+            {
+              "id": "c007",
+              "speaker": "Bryan Windle",
+              "quote": "And so his theory is that this is depicting Jerusalem, which is consistent with Sennacherib's report that he. He shut King Hezekiah up in his city like a bird in a cage.",
+              "claim": "Stephen Compton’s theory is that the relief depicts Jerusalem, consistent with Sennacherib’s report of shutting Hezekiah up in his city like a bird in a cage.",
+              "kind": "historical",
+              "argumentRole": "Supports the possible identification of Jerusalem and Hezekiah on Sennacherib’s relief and the argument that the relief converges with the biblical account and Sennacherib’s own report.",
+              "start": 904390,
+              "end": 918800,
+              "timing": "word",
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Compton does propose the relief depicts Jerusalem",
+                "explanation": "Stephen Compton’s peer-reviewed Journal of Near Eastern Studies article argues Slab 28 depicts Jerusalem. Sennacherib’s annals say he trapped Hezekiah in Jerusalem “like a bird in a cage,” so the comparison is accurate. It remains a proposal, not consensus.",
+                "note": "Compton’s peer-reviewed proposal identifies Slab 28 as Jerusalem, a reading he links to Sennacherib’s boast of trapping Hezekiah “like a bird in a cage.” Other scholars have not yet settled the identification.",
+                "detail": "Stephen A. Compton’s article “Sennacherib’s Throne-Room Reliefs: On Jerusalem and the Misplaced City of Ushu” (Journal of Near Eastern Studies 84.2, 2025) argues that Slab 28 from Sennacherib’s throne room depicts an unbreached Jerusalem, with a solitary royal figure holding a standard on its walls. He connects this with Sennacherib’s annals, which boast that he shut Hezekiah up in Jerusalem, his royal city, “like a bird in a cage”—a claim that implicitly concedes the city was not captured. Compton’s identification is a published scholarly proposal, not an established consensus, and the speaker presents it as a theory.",
+                "steelman": "The claim accurately reports the substance and evidential logic of Compton’s published proposal without presenting the Jerusalem identification as proven.",
+                "confidence": 0.96,
+                "sources": [
+                  {
+                    "title": "Sennacherib’s Throne-Room Reliefs: On Jerusalem and the Misplaced City of Ushu (Journal of Near Eastern Studies)",
+                    "url": "https://www.journals.uchicago.edu/doi/10.1086/737400",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Like a Bird in a Cage: Jerusalem in Sennacherib’s Reliefs (BAS Library)",
+                    "url": "https://library.biblicalarchaeology.org/article/like-a-bird-in-a-cage-jerusalem-in-sennacheribs-reliefs/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Slab 28 and a possible depiction of Jerusalem (BAS Library)",
+                    "url": "https://library.biblicalarchaeology.org/article/like-a-bird-in-a-cage-jerusalem-in-sennacheribs-reliefs/slab-28-and-a-possible-depiction-of-jerusalem_ar6231820/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Scholar Proposes Sennacherib’s Reliefs Contain An Image Of Hezekiah On The Walls Of Jerusalem | Associates For Biblical Research",
+                    "url": "https://biblearchaeology.org/scholar-proposes-sennacheribs-reliefs-contain-an-image-of-hezekiah-on-the-walls-of-jerusalem/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Endnote 1 – Like a Bird in a Cage: Jerusalem in Sennacherib’s Reliefs - The BAS Library",
+                    "url": "https://library.biblicalarchaeology.org/endnote/endnote-1-like-a-bird-in-a-cage-jerusalem-in-sennacheribs-reliefs/",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            },
+            {
+              "id": "c023",
+              "speaker": "Bryan Windle",
+              "quote": "we only have one depiction of a Hebrew king that we know for sure, and that's Jehu on the black obelisk of Shalmanazer.",
+              "claim": "The kneeling figure on the Black Obelisk of Shalmaneser III is known for sure to be a depiction of King Jehu.",
+              "kind": "historical",
+              "argumentRole": "Sets up the Nineveh relief as a possible second depiction of a Hebrew king",
+              "start": 947170,
+              "end": 953690,
+              "timing": "word",
+              "flagged": false,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "disputed",
+                "fallacies": [],
+                "headline": "Jehu on the Black Obelisk: labelled, but not surely a portrait",
+                "explanation": "The obelisk's cuneiform caption names the tribute as Jehu of Israel's, which is why reference works call the figure Jehu. But scholars argue the kneeling image is a stock tribute-bearer rather than an actual likeness, so 'for sure' overstates it.",
+                "note": "The obelisk's inscription labels this tribute as Jehu's, but scholars debate whether the kneeling figure is a real likeness or a generic stock image.",
+                "detail": "The second register from the top of Shalmaneser III's Black Obelisk carries a cuneiform caption identifying the tribute as that of \"Jehu, son of Omri\" (i.e., the ruler of the House of Omri), and on the strength of that caption the panel is widely called \"Jehu of Israel\" — the only Assyrian royal relief commonly identified with a biblical king. That is why the statement is defensible: the identification comes from the accompanying text, not from guesswork about the carving. What is genuinely contested is the word \"depiction.\" Irit Ziffer (Biblical Archaeology Review, Sept/Oct 2013) argues there are \"severe problems\" with treating the prostrate figure as a portrait of Jehu, noting the panel sequence (the top register shows Sua of Gilzanu) and the standardised, propagandistic conventions of Assyrian tribute scenes, and proposes instead that the seated figure at Kuntillet 'Ajrud is the real candidate for Israelite royal monumental art. Other treatments likewise describe the obelisk figure as a likely stock image of a bowing king. So the tribute is Jehu's by inscription; whether the carved figure is a likeness of Jehu is disputed, and the Kuntillet 'Ajrud painting is an alternative candidate — meaning the tally of \"sure\" depictions is not as firm as stated.",
+                "steelman": "The obelisk's own caption names Jehu of Israel, so calling the panel the one securely identified depiction of a Hebrew king is the standard shorthand in reference works and museum labels.",
+                "sources": [
+                  {
+                    "title": "Biblical Archaeology Society — Israelite Kings Depicted in Ancient Art?",
+                    "url": "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-near-eastern-world/israelite-kings-depicted-in-ancient-art/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "The BAS Library — Black Obelisk, second register (Jehu, son of Omri)",
+                    "url": "https://library.biblicalarchaeology.org/images/bsao070503110ljpg/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Biblical Archaeology Society — The Kurkh Monolith and Black Obelisk",
+                    "url": "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-near-eastern-world/kurkh-monolith-black-obelisk/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top Ten Discoveries in Biblical Archaeology Relating to the Old Testament – Bible Archaeology Report",
+                    "url": "https://biblearchaeologyreport.com/2019/01/12/top-ten-discoveries-in-biblical-archaeology-relating-to-the-old-testament/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "King Jehu Of Israel: Digging For Truth Episode 167 | Associates For Biblical Research",
+                    "url": "https://biblearchaeology.org/digging-for-truth/videos/king-jehu-of-israel-digging-for-truth-episode-167/",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.62,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              }
+            },
+            {
+              "id": "c008",
+              "speaker": "Bryan Windle",
+              "quote": "And what they found was evidence of the defeat the fall of the city of Nineveh in 612. That includes arrowheads, bronze and iron arrowheads, skeletons, ash and charcoal from a burn layer there.",
+              "claim": "Excavations at Nineveh’s gate produced arrowheads, skeletons, ash, and charcoal interpreted as evidence of the city’s fall in 612 BC.",
+              "kind": "historical",
+              "argumentRole": "Supports the claim that archaeology provides physical evidence for the 612 BC fall of Nineveh.",
+              "start": 1002680,
+              "end": 1018920,
+              "timing": "word",
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Nineveh gate dig found 612 BC destruction debris",
+                "explanation": "A 2026 study in the journal Iraq reports bronze and iron arrowheads, fragmented human remains, and ash and charcoal in a destruction layer at the Shamash Gate, dated to the fall of Nineveh in 612 BC.",
+                "note": "The 2026 Iraq journal study reports arrowheads, human remains, and ash and charcoal at the Shamash Gate, dated to Nineveh's fall in 612 BC.",
+                "detail": "Timothy Harrison and colleagues published \"The Shamash Gate, Nineveh: A Window into Two Episodes of Instability\" in Iraq (Cambridge University Press, online 29 April 2026). In Operation 1, the western passageway of the gate, excavators found a late-seventh-century BC context containing large numbers of stela fragments, partially articulated human remains (at least four individuals, mostly very fragmented), bronze and iron arrowheads, ceramics and a decorated bone button, along with \"pockets of ash and charcoal\" from a conflagration. The authors state that \"the destruction of the gate dates almost certainly to the fall of Nineveh in 612 B.C.E.\" They also recovered 196 fragments of a smashed stela of Ashurbanipal, whose violent destruction is attributed to the same event. The speaker's summary — arrowheads of bronze and iron, skeletons, ash and charcoal from a burn layer — matches the published finds closely; the only softening is that the human remains were heavily fragmented rather than complete skeletons, and the dating is stated with appropriate caution (\"almost certainly\"). Nothing in the claim asserts more than the excavators themselves conclude.",
+                "steelman": "The summary accurately tracks the published excavation report, including the material types and the 612 BC attribution the excavators themselves make.",
+                "confidence": 0.93,
+                "sources": [
+                  {
+                    "title": "The Shamash Gate, Nineveh: A Window into Two Episodes of Instability (Iraq, Cambridge Core)",
+                    "url": "https://www.cambridge.org/core/journals/iraq/article/shamash-gate-nineveh-a-window-into-two-episodes-of-instability/86EE3C622258E35EAF5B5F0FEC4C86C7",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Associates for Biblical Research: Archaeological Evidence for the Fall of Nineveh Unearthed in the Shamash Gate",
+                    "url": "https://biblearchaeology.org/archaeological-evidence-for-the-fall-of-nineveh-unearthed-in-the-shamash-gate/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Biblical Archaeology Society: Archaeologists Begin Restoring Shamash Gate",
+                    "url": "https://www.biblicalarchaeology.org/daily/ancient-cultures/archaeologists-begin-restoring-shamash-gate/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Greek Reporter: Shamash Gate, Ancient Nineveh",
+                    "url": "https://greekreporter.com/2026/04/30/shamash-gate-ancient-nineveh-battles/",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Top 10 Biblical Archaeology Discoveries Of 2026 | Digging for Truth | Gan Jing World",
+                    "url": "https://www.ganjingworld.com/video/1j3koj0ffsm2ttk2R0uTz6e1R1ne1c",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "THE SHAMASH GATE, NINEVEH: AWINDOW INTO TWO EPISODES OF INSTABILITY",
+                    "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/86EE3C622258E35EAF5B5F0FEC4C86C7/S0021088926100424a.pdf/shamash_gate_nineveh_a_window_into_two_episodes_of_instability.pdf",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            },
+            {
+              "id": "c009",
+              "speaker": "Bryan Windle",
+              "quote": "Now, that's really important because were told in the Bible Both in Nahum 1:8 and in Zephaniah 2:13, these prophets predict the fall of Assyria, the fall of Nineveh in 612 B.C. and that happened to this coalition that came in and defeated them.",
+              "claim": "Nahum 1:8 and Zephaniah 2:13 predict the fall of Assyria and Nineveh in 612 BC at the hands of a coalition.",
+              "kind": "textual",
+              "argumentRole": "Combines with the Nineveh evidence to support the larger argument that archaeology corroborates biblical prophecy and historical reliability.",
+              "start": 1019480,
+              "end": 1044630,
+              "timing": "word",
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Nahum and Zephaniah do announce Nineveh's fall",
+                "explanation": "Both passages announce divine judgment on Assyria/Nineveh and are generally dated before 612 BCE; the city fell to Babylonians and Medes in 612. Neither text names the coalition or year — that comes from Babylonian Chronicle ABC 3.",
+                "note": "Nahum 1:8 and Zephaniah 2:13 announce Nineveh's destruction; its 612 BCE fall to Babylonians and Medes is recorded in Babylonian Chronicle ABC 3.",
+                "detail": "Zephaniah 2:13–15 explicitly says God will stretch out his hand against Assyria, make Nineveh a desolation, and end 'the exultant city that lived securely'; Nahum 1:8 sits within an oracle against Nineveh ('with an overwhelming flood he will make an end of his adversaries'). Mainstream dating places Nahum between the fall of Thebes (663 BCE) and Nineveh (612 BCE), and Zephaniah in the reign of Josiah (c. 640–609 BCE), so the prediction-before-fulfilment framing is consistent with critical scholarship. The fall of Nineveh in Nabopolassar's fourteenth year (612 BCE) to the Babylonian–Median coalition is attested independently in the Fall of Nineveh Chronicle (BM 21901 = ABC 3), which also records the siege months. What the biblical texts do not supply is the coalition, the date, or the mechanism; Nahum's flood imagery is a theophanic metaphor, though some scholars (e.g., Wiseman) have suggested flooding of the Khosr/Tigris may have contributed to the city's fall. The speaker's wording is loose in citing Nahum 1:8 rather than the book's core oracle, but the substance — prophets announcing Nineveh's fall, fulfilled in 612 by a coalition — is broadly accurate.",
+                "steelman": "Both passages are widely dated to before 612 BCE and genuinely announce Assyria's and Nineveh's destruction, and the 612 BCE fall by a Babylonian–Median coalition is securely attested outside the Bible.",
+                "confidence": 0.75,
+                "sources": [
+                  {
+                    "title": "Nahum and the Greek Tradition on the Fall of Nineveh (Journal of Hebrew Scriptures)",
+                    "url": "https://jhsonline.org/index.php/jhs/article/download/5690/4743/12722",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Palma, 'Nineveh, the Great City' (Rijksmuseum van Oudheden / Sidestone)",
+                    "url": "https://www.rmo.nl/wp-content/uploads/2022/01/2017-Palma-13-Nineveh-the-Great-City.pdf",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "The Fall of Nineveh — Nahum and the Babylonian Chronicles (Scripture & Record dossier, citing ABC 3 / BM 21901)",
+                    "url": "https://scriptureandrecord.com/dossier/fall-of-nineveh/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "The Fall of Ninevah",
+                    "url": "https://digitalcommons.andrews.edu/pubs/4902",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "ASSYRIA, what does the Bible say about it? - ChristianAnswers.Net",
+                    "url": "https://christiananswers.net/dictionary/assyria.html",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            },
+            {
+              "id": "c010",
+              "speaker": "Bryan Windle",
+              "quote": "The announcement was made in May of 2026 when a team of researchers from the University of Glasgow announced that they had discovered 42 lost pages from an important New Testament manuscript. Now, that manuscript is called Codex h.",
+              "claim": "In May 2026 a University of Glasgow team announced the discovery of 42 lost pages from a New Testament manuscript called Codex H.",
+              "kind": "textual",
+              "argumentRole": "Supports the value of the Codex H recovery for New Testament manuscript and transmission studies.",
+              "start": 1130990,
+              "end": 1147210,
+              "timing": "word",
+              "check": {
+                "verdict": "false",
+                "fallacies": [],
+                "headline": "Glasgow announced Codex H recovery on 24 April, not May",
+                "explanation": "The University of Glasgow's news release is dated 24 April 2026 and describes the recovery of 42 lost pages of Codex H. The discovery, team and manuscript are as described; only the month is off.",
+                "note": "The University of Glasgow announced the 42 recovered Codex H pages on 24 April 2026, not in May.",
+                "detail": "The University of Glasgow news page, published 24 April 2026, announces that Professor Garrick Allen's international team recovered 42 lost pages from Codex H, a sixth-century copy of Paul's letters, using multispectral imaging. Subsequent May coverage, including the Biblical Archaeology Society and University of Groningen, reports the same discovery, but the official university announcement is dated April 24. The substantive elements are accurate; the claimed May announcement date is wrong.",
+                "steelman": "The core claim is right: a University of Glasgow-led team recovered 42 lost pages of Codex H, and the story received wide coverage in May 2026.",
+                "confidence": 0.86,
+                "sources": [
+                  {
+                    "title": "42 lost pages of the new testament manuscript discovered",
+                    "url": "https://www.gla.ac.uk/news/archiveofnews/2026/april/headline_1263245_en.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Paul’s Lost Words Recovered",
+                    "url": "https://www.biblicalarchaeology.org/daily/ancient-cultures/daily-life-and-practice/pauls-lost-words-recovered/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Important 6th-century Bible manuscript rediscovered",
+                    "url": "https://www.rug.nl/news/2026/05/important-6th-century-bible-manuscript-rediscovered?lang=en",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top 10 Biblical Archaeology Discoveries Of 2026 | Digging for Truth | Gan Jing World",
+                    "url": "https://www.ganjingworld.com/video/1j3koj0ffsm2ttk2R0uTz6e1R1ne1c",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top Three Reports in Biblical Archaeology – May 2026 – Bible Archaeology Report",
+                    "url": "https://biblearchaeologyreport.com/2026/06/08/top-three-reports-in-biblical-archaeology-may-2026/",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" },
+              "verification": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Glasgow team really did recover 42 lost pages of Codex H",
+                "explanation": "The substance checks out: a Glasgow-led team recovered 42 lost pages of Codex H, a 6th-century manuscript of Paul's letters. Only the timing is slightly off — Glasgow's own announcement is dated 24 April 2026, not May.",
+                "note": "University of Glasgow researchers recovered 42 lost pages of Codex H, a 6th-century manuscript of Paul's letters; Glasgow announced this on 24 April 2026.",
+                "detail": "The University of Glasgow's news release, published 24 April 2026, confirms the core of the claim: an international team led by Professor Garrick Allen 'successfully recovered 42 lost pages' from Codex H, a 6th-century copy of the Letters of St Paul. The codex was disassembled at the Great Lavra Monastery on Mount Athos in the 13th century, its pages re-inked and reused as binding material and flyleaves, with surviving fragments scattered across libraries in Italy, Greece, Russia, Ukraine and France. The team used multispectral imaging to recover 'ghost' text from ink offset, and radiocarbon dating confirmed the 6th-century date; the recovered pages include the earliest known chapter lists for Paul's letters. The speaker's supporting details (Mount Athos, 13th-century disassembly, re-inking, reuse as binding, ghost text, multispectral imaging, earliest chapter divisions) all match the university's account. The one imprecision is the month: Glasgow announced on 24 April 2026, while a partner release from the University of Groningen (7 May 2026) and later coverage, such as the Biblical Archaeology Society's 18 May article, ran in May — likely the source of the 'May' framing. This does not affect the substance of the discovery or its relevance to New Testament manuscript and transmission studies.",
+                "steelman": "Every substantive element is accurate — the Glasgow-led team, the 42 recovered pages, the identification as Codex H, the 6th-century date, and the multispectral recovery of ghost text are all confirmed by the university's own announcement.",
+                "sources": [
+                  {
+                    "title": "University of Glasgow — 42 lost pages of the New Testament manuscript discovered (24 April 2026)",
+                    "url": "https://www.gla.ac.uk/news/archiveofnews/2026/april/headline_1263245_en.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "University of Groningen — Important 6th-century Bible manuscript rediscovered (7 May 2026)",
+                    "url": "https://www.rug.nl/news/2026/05/important-6th-century-bible-manuscript-rediscovered?lang=en",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Biblical Archaeology Society — Paul's Lost Words Recovered (18 May 2026)",
+                    "url": "https://www.biblicalarchaeology.org/daily/ancient-cultures/daily-life-and-practice/pauls-lost-words-recovered/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Bible Archaeology Report — Top Three Reports in Biblical Archaeology, May 2026",
+                    "url": "https://biblearchaeologyreport.com/2026/06/08/top-three-reports-in-biblical-archaeology-may-2026/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top 10 Biblical Archaeology Discoveries Of 2026 | Digging for Truth | Gan Jing World",
+                    "url": "https://www.ganjingworld.com/video/1j3koj0ffsm2ttk2R0uTz6e1R1ne1c",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.88,
+                "model": "z-ai/glm-5.3"
+              },
+              "contested": true
+            },
+            {
+              "id": "c011",
+              "speaker": "Bryan Windle",
+              "quote": "And so the recovered text, then this Codex H is the earliest known, interestingly, the earliest known example of the Epistles of Paul with chapters, chapter divisions in it.",
+              "claim": "Codex H (6th century) is the earliest known manuscript of Paul's epistles with chapter divisions in it.",
+              "kind": "textual",
+              "argumentRole": "Supports the significance of Codex H for the history of the Pauline Epistles and their chapter divisions.",
+              "start": 1211610,
+              "end": 1224050,
+              "timing": "word",
+              "flagged": false,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Codex H: earliest known chapter lists for Paul's letters",
+                "explanation": "The Glasgow team that recovered the 42 leaves states the pages contain the earliest known chapter lists for Paul's letters, and the JBL study calls Codex H the earliest witness to parts of the Euthalian apparatus in Greek. Radiocarbon dating confirms the 6th-century parchment.",
+                "note": "Glasgow researchers report Codex H holds the earliest surviving chapter lists for Paul's letters (not our modern chapters); its parchment dates to the 6th century.",
+                "detail": "Codex H (GA 015) is a disassembled majuscule copy of Paul's letters whose leaves are scattered across libraries in five countries. The University of Glasgow team led by Garrick Allen announced in 2026 the recovery of 42 lost pages using multispectral imaging of 'offset' text transferred to facing leaves. The team's announcement and reporting on it (phys.org, Bible Archaeology Report) state that the recovered text contains the earliest known chapter lists for Paul's letters, and note that these ancient divisions differ markedly from modern chapters. The peer-reviewed study by Allen and Kimberley Fowler (JBL 144, 2025) describes Codex H as 'likely the earliest witness to the Euthalian tradition to the New Testament' in Greek, with chapter lists preserved for Galatians, Hebrews, 1 Timothy, Titus and Philemon, plus chapter numbers and quotation markers. The Euthalian system itself is older than the manuscript; the claim concerns the earliest surviving manuscript witness, which is what the sources say. Radiocarbon dating performed in Paris supported a 6th-century date for the parchment, though one palaeographer (Elina Dobrynina) has argued for an 8th–9th-century date based on diacritical marks — a minority caution that does not affect the substance of the claim. Windle's caveat that these divisions differ from modern ones matches the sources.",
+                "steelman": "The claim accurately relays the research team's own published statement and is qualified by the speaker's note that these chapters differ from modern chapter divisions.",
+                "sources": [
+                  {
+                    "title": "42 lost pages of the New Testament manuscript discovered (University of Glasgow / phys.org)",
+                    "url": "https://phys.org/news/2026-04-lost-pages-testament-manuscript.html",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "University of Glasgow news: 42 lost pages of the New Testament manuscript discovered",
+                    "url": "https://www.gla.ac.uk/news/headline_1263245_en.html",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Allen & Fowler, 'The Story of Codex H (GA 015): Manuscript Migration and Primary Sources in Biblical Studies', JBL 144 (2025)",
+                    "url": "https://eprints.gla.ac.uk/342036/2/342036.pdf",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Codex H of the Pauline Epistles (GA 015): Introduction and Edition (University of Groningen)",
+                    "url": "https://research.rug.nl/en/publications/codex-h-of-the-pauline-epistles-ga-015-introduction-and-edition/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top Three Reports in Biblical Archaeology – May 2026 (Bible Archaeology Report)",
+                    "url": "https://biblearchaeologyreport.com/2026/06/08/top-three-reports-in-biblical-archaeology-may-2026/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top 10 Biblical Archaeology Discoveries Of 2026 | Digging for Truth | Gan Jing World",
+                    "url": "https://www.ganjingworld.com/video/1j3koj0ffsm2ttk2R0uTz6e1R1ne1c",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.85,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              }
+            },
+            {
+              "id": "c012",
+              "speaker": "Bryan Windle",
+              "quote": "Number one, right near me, actually in the square, right beside my square, we believe that we may have discovered the long sought southern wall of the monumental building.",
+              "claim": "ABR's Shiloh excavation may have found the long-sought southern wall of the monumental building.",
+              "kind": "historical",
+              "argumentRole": "Supports the significance of the Shiloh discovery and the possibility of reconstructing the monumental building's full dimensions.",
+              "start": 1289540,
+              "end": 1300420,
+              "timing": "word",
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "ABR reports southern wall at Shiloh's monumental building",
+                "explanation": "ABR's 2026 season report says excavators exposed the southern wall of the monumental building, enabling its full dimensions to be reconstructed; the wider identification of the building as the Tabernacle remains disputed.",
+                "note": "ABR's 2026 Shiloh report says the southern wall of the monumental building was exposed; the building's identification as the Tabernacle is still debated.",
+                "detail": "ABR's announcement for its eighth season (June 2026) states that archaeologists located the southern wall of the monumental building, which orients east-west and has proportions compared to the biblical tabernacle; ABR says the find now permits reconstruction of the building's full dimensions ([biblearchaeology.org](https://biblearchaeology.org/abr-announces-three-significant-discoveries-at-shiloh-from-2026-season/)). Bible Archaeology Report's June 24, 2026 field report repeats this ([biblearchaeologyreport.com](https://biblearchaeologyreport.com/2026/06/24/three-discoveries-from-season-eight-at-biblical-shiloh/)). A critical review agrees that ABR reported the southern wall but notes that other archaeologists, including Aren Maeir, challenge the Tabernacle identification and call for fuller publication ([heavenlycrafted.store](https://heavenlycrafted.store/blogs/case-notes/ark-of-the-covenant-cbn-shiloh-claim-2026)). The quoted claim is carefully hedged ('may have discovered') and reports the excavation team's interpretation rather than asserting a settled consensus.",
+                "steelman": "The statement is carefully hedged and accurately reports ABR's announced 2026 season find, while expressly treating the Tabernacle identification as a working hypothesis.",
+                "confidence": 0.84,
+                "sources": [
+                  {
+                    "title": "ABR Announces Three Significant Discoveries at Shiloh from 2026 Season",
+                    "url": "https://biblearchaeology.org/abr-announces-three-significant-discoveries-at-shiloh-from-2026-season/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Three Discoveries from Season Eight at Biblical Shiloh – Bible Archaeology Report",
+                    "url": "https://biblearchaeologyreport.com/2026/06/24/three-discoveries-from-season-eight-at-biblical-shiloh/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Did They Find the Ark of the Covenant? CBN's Shiloh Claim Investigated – Heavenly Crafted",
+                    "url": "https://heavenlycrafted.store/blogs/case-notes/ark-of-the-covenant-cbn-shiloh-claim-2026",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top 10 Biblical Archaeology Discoveries Of 2026 | Digging for Truth | Gan Jing World",
+                    "url": "https://www.ganjingworld.com/video/1j3koj0ffsm2ttk2R0uTz6e1R1ne1c",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top Three Reports in Biblical Archaeology – June 2026 – Bible Archaeology Report",
+                    "url": "https://biblearchaeologyreport.com/2026/07/11/top-three-reports-in-biblical-archaeology-june-2026/",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            },
+            {
+              "id": "c013",
+              "speaker": "Bryan Windle",
+              "quote": "It's this massive building that has the same proportions as the tabernacle, which dates to the time of the tabernacle, which, which faces east west like the tabernacle, which has worship related things in and around it, altar horns and pomegranates.",
+              "claim": "The monumental building at Shiloh is dated to the tabernacle period and shares the tabernacle's proportions and east-west orientation, with worship-related finds such as altar horns and pomegranates in and around it.",
+              "kind": "historical",
+              "argumentRole": "Supports the working hypothesis that the building may be the footprint of the tabernacle and increases the discovery's significance.",
+              "start": 1302900,
+              "end": 1319190,
+              "timing": "word",
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Shiloh building matches profile; tabernacle ID is a hypothesis",
+                "explanation": "Excavators report an east–west building with 2:1 proportions, a Late Bronze–Iron I phase, and altar horns and pomegranates nearby. They explicitly call a tabernacle link a working hypothesis, not proof.",
+                "note": "The building is east–west with 2:1 proportions, and altar horns and pomegranates were found nearby. Any tabernacle identification remains a working hypothesis.",
+                "detail": "ABR's 2026 report describes a monumental structure oriented east–west with proportions compared to the biblical tabernacle, plus altar horns, ceramic pomegranates and murex shells from its area. Its reports give the building an MB III foundation with later Late Bronze and Iron Age use; Scott Stripling describes the relevant occupation as roughly 1250–1175 BCE. Tim Lopez's conference abstract says the building has Iron Age phases and that the archaeological record does not yet provide direct evidence linking it to Israelite tabernacle activity. Thus the stated architectural and artifactual profile is fairly reported, but 'tabernacle period' is broad and the identification is explicitly a hypothesis rather than an established conclusion.",
+                "steelman": "The statement carefully presents the tabernacle connection as a working hypothesis and only cites the building's proportions, orientation, date range and nearby cultic objects as supporting considerations.",
+                "confidence": 0.76,
+                "sources": [
+                  {
+                    "title": "ABR Announces Three Significant Discoveries at Shiloh From 2026 Season",
+                    "url": "https://biblearchaeology.org/abr-announces-three-significant-discoveries-at-shiloh-from-2026-season/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "The Shiloh Excavations: Summary of the 2025 Fieldwork",
+                    "url": "https://biblearchaeology.org/images/The-Shiloh-Excavations--Summary-of-the-2025-Fieldwork.pdf",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Tim Lopez — Monumental Building at Shiloh & Israelite Tabernacle",
+                    "url": "https://conference.hebrew.edu.rs/presentations/tim-lopez-shiloh-tabernacle/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Touring Tel Shiloh",
+                    "url": "https://armstronginstitute.org/1281-touring-tel-shiloh",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Horns of an Ancient Altar Discovered at Shiloh, Israel",
+                    "url": "https://biblearchaeology.org/horns-of-an-ancient-altar-discovered-at-shiloh-israel/",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            },
+            {
+              "id": "c014",
+              "speaker": "Bryan Windle",
+              "quote": "And within the room there were three giant pithoi storage jars that, that were filled with the burned remains of olives and lentils.",
+              "claim": "A room in Area D at Shiloh contained three large pithoi storage jars filled with burned olive and lentil remains.",
+              "kind": "historical",
+              "argumentRole": "Provides the archaeological context for the radiocarbon sample used in the chronological argument.",
+              "start": 1358100,
+              "end": 1367990,
+              "timing": "word",
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Three burned-food jars at Shiloh, though details vary",
+                "explanation": "ABR's own report confirms three Middle Bronze Age pithoi in Area D, two with charred olives and one with grain. But ABR's release says that grain was wheat while other reports say lentils, and the 'room' setting is not yet confirmed.",
+                "note": "ABR found three Middle Bronze Age jars in Area D, two with olives and one with grain — wheat per ABR's release, lentils per other reports. A 'room' context is unconfirmed.",
+                "detail": "ABR's official 2026 season announcement reports three restorable Middle Bronze Age pithoi found while excavating toward bedrock in Area D at Shiloh, beneath the Late Bronze favissa and a collapse of stones and mudbrick. It states that two jars held charred olives and the third held wheat, and that radiocarbon testing on the contents is planned. Bryan Windle's own Bible Archaeology Report, and Fox News' interview with dig director Scott Stripling, instead describe the third jar's contents as lentils (Fox adds that one vessel held roughly 500 burned olive pits). So the number of jars, their findspot and the olive remains are consistently reported by the excavation team, but the identity of the third jar's grain is reported inconsistently within the team's own output. Separately, Stripling told Fox News that the team will expand excavations next year to determine whether the jars were stored in a kitchen, a storage room, or some other part of the settlement — so a 'room' is not yet an established feature.",
+                "steelman": "The claim closely follows the judge's own published field reports: three large storage jars in Area D containing charred olive and lentil remains, from the team that excavated them.",
+                "confidence": 0.72,
+                "sources": [
+                  {
+                    "title": "ABR Announces Three Significant Discoveries at Shiloh from 2026 Season",
+                    "url": "https://biblearchaeology.org/abr-announces-three-significant-discoveries-at-shiloh-from-2026-season/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Three Discoveries from Season Eight at Biblical Shiloh – Bible Archaeology Report",
+                    "url": "https://biblearchaeologyreport.com/2026/06/24/three-discoveries-from-season-eight-at-biblical-shiloh/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Ancient olive pits and lentils discovered at biblical Shiloh site by experts – Fox News",
+                    "url": "https://www.foxnews.com/travel/archaeologists-make-unusual-find-near-site-where-ark-covenant-once-kept",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top Three Reports in Biblical Archaeology – June 2026 – Bible Archaeology Report",
+                    "url": "https://biblearchaeologyreport.com/2026/07/11/top-three-reports-in-biblical-archaeology-june-2026/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "THE SHILOH EXCAVATIONS: SUMMARY OF THE 2025 FIELDWORK",
+                    "url": "https://biblearchaeology.org/images/The-Shiloh-Excavations--Summary-of-the-2025-Fieldwork.pdf",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            },
+            {
+              "id": "c015",
+              "speaker": "Bryan Windle",
+              "quote": "And when they did radiocarbon dating on it, and this is new and I do have permission to share this, it came back at about 1530. So we're in that transition period from the lb, Middle Bronze three into the Late Bronze Age one.",
+              "claim": "Radiocarbon dating of the burned contents returned about 1530, placing the context in the Middle Bronze III to Late Bronze I transition.",
+              "kind": "scientific",
+              "argumentRole": "Supports ABR's revised chronology for the overlying favisa and the broader Israelite-period interpretation.",
+              "start": 1366870,
+              "end": 1383190,
+              "timing": "word",
+              "check": {
+                "verdict": "not-checkable",
+                "fallacies": [],
+                "headline": "Shiloh 1530 radiocarbon date is unpublished",
+                "explanation": "The specific lab result has not been published with lab, sample, or calibrated range. Windle's 2026 article cites radiocarbon on animal bones from the favissa pointing to LB IIA, not a 1530 date for the olives and lentils in the room below.",
+                "note": "The 1530 result is unpublished with no lab report or calibrated range; the room beneath the favissa gives only a maximum age for it.",
+                "detail": "Assuming “1530” means calibrated BCE, the figure sits near the conventional MB III/LB I boundary (roughly 1550–1500 BCE), so the broad chronological description is plausible. But the result is described as new and permission-only: no lab number, sample details, uncertainty, or calibration curve are public. Windle's 2026 article in the Journal of Anthropological and Archaeological Sciences [lupinepublishers.com](https://lupinepublishers.com/anthropological-and-archaeological-sciences/pdf/JAAS.MS.ID.000405.pdf) cites radiocarbon on animal bones from the Shiloh favissa pointing to an LB IIA terminus post quem, not a 1530 date for the burned olives and lentils in the underlying room. Stratigraphically, a date two meters below the favissa is a terminus post quem for the overlying deposit, not a direct date for it; it cannot by itself force LB IIA over Finkelstein's LB I–IIA range. The claim is too preliminary and underspecified to verify.",
+                "steelman": "A calibrated date around 1530 BCE on charred short-lived plants would be consistent with the conventional MB III–LB I transition and with the excavators' broader argument.",
+                "confidence": 0.62,
+                "sources": [
+                  {
+                    "title": "Reassessing the Terminal Canaanite Occupation at Jericho: Sultan IV or Sultan V?",
+                    "url": "https://lupinepublishers.com/anthropological-and-archaeological-sciences/pdf/JAAS.MS.ID.000405.pdf",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "New Research on the Fall of Jericho | Digging for Truth Episodes 278/279",
+                    "url": "https://www.youtube.com/watch?v=a8fBPn6xALA",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "The Fall of Jericho: The Latest Research (featuring Bryan Windle)",
+                    "url": "https://www.youtube.com/watch?v=WjaqgFJBNOk",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Did The Israelites Conquer Jericho? A New Look At The Archaeological Evidence | Associates For Biblical Research",
+                    "url": "https://biblearchaeology.org/research-articles/did-the-israelites-conquer-jericho-a-new-look-at-the-archaeological-evidence/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Digging Into Truth: 5 Archaeological Finds That Confirm the Old Testament, with Bryan Windle",
+                    "url": "https://preparedtoanswer.buzzsprout.com/1007194/episodes/18817274-digging-into-truth-5-archaeological-finds-that-confirm-the-old-testament-with-bryan-windle",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            },
+            {
+              "id": "c016",
+              "speaker": "Bryan Windle",
+              "quote": "Now Israel Finkelstein said that was a Late Bronze Age one favisa, but two meters under that favisa, we now have radiocarbon dates that come to the late Bronze Age 1 period. So we are dating that favisa to late Bronze Age 2.",
+              "claim": "Israel Finkelstein identified the favisa as Late Bronze I, but because new radiocarbon dates two meters beneath it fall in Late Bronze I, ABR dates the favisa itself to Late Bronze II.",
+              "kind": "argument",
+              "argumentRole": "Supports ABR's chronological revision of the Shiloh favisa and challenges the earlier Late Bronze I dating.",
+              "start": 1388270,
+              "end": 1402030,
+              "timing": "word",
+              "check": {
+                "verdict": "misleading",
+                "fallacies": [],
+                "headline": "Dates beneath the favissa only set a terminus post quem",
+                "explanation": "Finkelstein's original range was LB I/IIA, not just LB I. The new dates below the favissa (storage jars, c. 1530–1544 BCE) only give a date after which it must be later; ABR's LB II date comes from the favissa's own bone samples and pottery.",
+                "note": "The lower storage-jar dates only give a terminus post quem; ABR's LB II date comes from the favissa's own bone and pottery evidence.",
+                "detail": "The 2026 excavation found three storage jars with charred olive pits and lentils beneath the favissa. The reported dates are around 1530–1544 BCE, the Middle Bronze III/Late Bronze I transition, so they establish only that the favissa is later than that early LB I material, not that the favissa itself is LB II. Finkelstein's original assignment was LB I/IIA, and ABR's LB IIA proposal is based on nine radiocarbon samples from Bos taurus bone in the favissa and on the pottery assemblage. The conference summary also notes the newer dating is the excavation team's interpretation, subject to publication, so it is not yet consensus.",
+                "steelman": "The lower dates are consistent with a later favissa and provide a valid terminus post quem, while the favissa's own bone and ceramic data are the stronger basis for ABR's LB II proposal.",
+                "confidence": 0.82,
+                "sources": [
+                  {
+                    "title": "The Shiloh Favissa: Israel's Only Levitically Sanctioned Cultic Deposit",
+                    "url": "https://biblearchaeology.org/wp-content/uploads/2026/07/The-Shiloh-Favissa-Israels-Only-Levitically-Sanctioned-Cultic-Deposit.pdf",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Shiloh Area D Ritual Deposits | Jordan McClinton",
+                    "url": "https://conference.hebrew.edu.rs/news/shiloh-area-d-ritual-deposits-favissa-jordan-mcclinton/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Biblical Shiloh Update 2026 Part 2 | Patterns of Evidence",
+                    "url": "https://www.patternsofevidence.com/2026/12/10/biblical-shiloh-update-2026-part-2/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Touring Tel Shiloh | ArmstrongInstitute.org",
+                    "url": "https://armstronginstitute.org/1281-touring-tel-shiloh",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Shiloh Sacrifices: Canaanite or Israelite? | ArmstrongInstitute.org",
+                    "url": "https://armstronginstitute.org/1242-shiloh-sacrifices-canaanite-or-israelite",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" },
+              "verification": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Radiocarbon dates support ABR's LB II dating of the Shiloh favissa",
+                "explanation": "The report matches the excavators' own publications. Finkelstein dated the favissa to LB I from pottery alone; ABR's new radiocarbon — olive pits c. 1530 BC in a storeroom 2 m below, and 14th–13th-century BC bone dates within the favissa — underpins their LB II redating.",
+                "note": "Excavators report c. 1530 BC olive pits two metres below the favissa and 14th–13th-century BC bone dates within it, backing their LB II dating.",
+                "detail": "Each element of the claim checks out against the excavators' reports. Finkelstein's 1980s Bar-Ilan team identified the Area D deposit as a favissa and dated it by ceramic typology alone; ABR's forthcoming paper describes his horizon as LB I/IIA with a terminus post quem as early as c. 1550 BC, and ABR staff regularly summarize this as 'LB I'. In the 2026 season ABR dug a probe roughly two metres below the favissa, through a destruction layer, into a storeroom with three pithoi containing lentils and hundreds of carbonized olive pits; radiocarbon on the pits returned c. 1530 BC (MB III/LB I transition). Bones from within the favissa itself produced calibrated dates clustering in the 14th–13th centuries BC, which ABR takes as the primary deposition. Strictly, material beneath a deposit fixes only a terminus post quem — a favissa above c. 1530 BC material could still be late LB I — so the LB II assignment rests chiefly on the favissa's own radiocarbon and pottery, which Windle cites in the same passage. The favissa's date remains contested between the original and current excavators, and ABR's results appear in their own forthcoming publication rather than an independent assessment, but the claim accurately reports Finkelstein's position, the new dates, and ABR's conclusion, with Windle openly disclosing his affiliation.",
+                "steelman": "Windle accurately reports Finkelstein's pottery-based LB I dating, the new radiocarbon results from beneath the favissa, and ABR's LB II conclusion, while openly disclosing his own role in the excavation.",
+                "sources": [
+                  {
+                    "title": "The Shiloh Favissa: Israel's Only Levitically Sanctioned Cultic Deposit (Stripling, forthcoming, ABR)",
+                    "url": "https://biblearchaeology.org/wp-content/uploads/2026/07/The-Shiloh-Favissa-Israels-Only-Levitically-Sanctioned-Cultic-Deposit.pdf",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Biblical Shiloh Update 2026 Part 2 — Patterns of Evidence (interviews with Scott Stripling and Jordan McClinton)",
+                    "url": "https://www.patternsofevidence.com/2026/12/10/biblical-shiloh-update-2026-part-2/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Shiloh Area D Ritual Deposits — Jordan McClinton (conference abstract)",
+                    "url": "https://conference.hebrew.edu.rs/news/shiloh-area-d-ritual-deposits-favissa-jordan-mcclinton/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Shiloh Sacrifices: Canaanite or Israelite? — Armstrong Institute",
+                    "url": "https://armstronginstitute.org/1242-shiloh-sacrifices-canaanite-or-israelite",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Touring Tel Shiloh | ArmstrongInstitute.org",
+                    "url": "https://armstronginstitute.org/1281-touring-tel-shiloh",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.65,
+                "model": "z-ai/glm-5.3"
+              },
+              "contested": true
+            },
+            {
+              "id": "c017",
+              "speaker": "Bryan Windle",
+              "quote": "And this along with our radiocarbon dating from the bones in the favisa, from the pottery seems to be yet another indication that that does date to the time when the Israelites were there. Sacrificing.",
+              "claim": "The Late Bronze Age II date of the Shiloh favissa indicates that it was Israelites who were sacrificing there at that time.",
+              "kind": "argument",
+              "argumentRole": "Supports the conclusion that the Shiloh favisa is evidence of Israelite sacrificial activity.",
+              "start": 1402430,
+              "end": 1414510,
+              "timing": "word",
+              "flagged": false,
+              "review": { "status": "pending" },
+              "check": {
+                "verdict": "contrary-to-consensus",
+                "fallacies": [],
+                "headline": "Shiloh favissa date does not identify Israelites",
+                "explanation": "The favissa's LB II date is compatible with Canaanite cult. Most archaeologists date Israelite settlement to Iron I (c. 1200–1000 BCE); Finkelstein dated this deposit earlier. The Israelite reading is the ABR team's interpretation.",
+                "note": "Radiocarbon dates the Shiloh favissa to Late Bronze II, but the date does not distinguish Israelite from Canaanite cult; mainstream archaeology dates Israelite settlement later.",
+                "detail": "The ABR team's 2026 paper ([biblearchaeology.org](https://biblearchaeology.org/wp-content/uploads/2026/07/The-Shiloh-Favissa-Israels-Only-Levitically-Sanctioned-Cultic-Deposit.pdf)) dates the Area D favissa to Late Bronze II (14th–13th c. BCE) from nine bone-collagen radiocarbon samples and pottery, and argues this aligns with early Israelite occupation. That identification is not the mainstream reading. Finkelstein, who excavated Shiloh, dated the favissa to LB I/IIA (terminus post quem as early as 1550 BCE) and places Israelite settlement around 1200 BCE; standard Syro-Palestinian archaeology associates Israelite emergence with Iron I. A cultic favissa with ash, animal bones and vessels is also known from Canaanite contexts. An independent conference summary ([conference.hebrew.edu.rs](https://conference.hebrew.edu.rs/news/shiloh-area-d-ritual-deposits-favissa-jordan-mcclinton/)) notes that the Israelite association is the excavation team's interpretation, subject to publication. The date is a chronological anchor, not a marker of ethnic identity.",
+                "steelman": "The deposit is genuinely cultic, and its radiocarbon date is a real chronological anchor consistent with a traditional biblical chronology that places Israel at Shiloh in Late Bronze II.",
+                "sources": [
+                  {
+                    "title": "The Shiloh Favissa: Israel’s Only Levitically Sanctioned Cultic Deposit (Moore, McClinton & Stripling, 2026)",
+                    "url": "https://biblearchaeology.org/wp-content/uploads/2026/07/The-Shiloh-Favissa-Israels-Only-Levitically-Sanctioned-Cultic-Deposit.pdf",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Shiloh Area D Ritual Deposits | Jordan McClinton (conference summary)",
+                    "url": "https://conference.hebrew.edu.rs/news/shiloh-area-d-ritual-deposits-favissa-jordan-mcclinton/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Finkelstein & Silberman, The Bible Unearthed",
+                    "url": "https://www.simonandschuster.com/books/The-Bible-Unearthed/Israel-Finkelstein/9780684869131",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Top 10 Biblical Archaeology Discoveries Of 2026 | Digging for Truth | Gan Jing World",
+                    "url": "https://www.ganjingworld.com/video/1j3koj0ffsm2ttk2R0uTz6e1R1ne1c",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Episode 67 - Digging In A Sacred Bone Deposit (Guest: Jordan McClinton) | Associates For Biblical Research",
+                    "url": "https://biblearchaeology.org/digging-for-truth/podcasts/episode-67-digging-in-a-sacred-bone-deposit-guest-jordan-mcclinton-2/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Shiloh Sacrifices: Canaanite or Israelite? | ArmstrongInstitute.org",
+                    "url": "https://armstronginstitute.org/1242-shiloh-sacrifices-canaanite-or-israelite",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.67,
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "verification": {
+                "verdict": "disputed",
+                "fallacies": [],
+                "headline": "Shiloh favissa: Israelite or Canaanite? Scholars are divided",
+                "explanation": "Radiocarbon on the bones does cluster in the 14th–13th c. BC, but a date shows when, not who. Finkelstein, who first dug the favissa, reads it as Canaanite, and many archaeologists place highland Israelite settlement only c. 1200 BC — so the identification is contested.",
+                "note": "Radiocarbon dates the bones to the 14th–13th c. BC, but whether the sacrificers were Israelites or Canaanites is debated among archaeologists.",
+                "detail": "The favissa in Area D at Shiloh was first excavated by Israel Finkelstein, who dated it to Late Bronze I/IIA (terminus post quem c. 1550 BC) and, holding that Israelites did not settle the central hill country until c. 1200 BC, understood it as Canaanite cultic material. The ABR team's renewed excavation produced nine radiocarbon dates on cattle-bone collagen: six fall roughly in 1422–1263 BC (one sample of 1629–1501 BC is treated as contamination from the Middle Bronze layer below, and two run to 1300–1111 BC), which they argue places the main deposit in the 14th–13th centuries BC, i.e. Late Bronze II (Moore, McClinton & Stripling 2026). Their paper adds content arguments — clean animal species, near-absence of iconography, and controlled disposal — said to match Levitical rules. But the team itself presents the Israelite association as provisional: a conference summary of area supervisor Jordan McClinton's lecture notes that the underlying c. 1544 BC sample 'constrains chronology; it does not directly date every overlying object,' that 18 Iron Age grain silos cut the deposit, and that the early-Israelite link is 'the excavation team's interpretation, subject to completion of analysis and publication.' Fundamentally, a radiocarbon date fixes when the bones were buried, not who buried them: an Israelite attribution requires the early-Exodus chronology (Israelites in Canaan by c. 1400 BC), which mainstream archaeology contests in favor of Iron Age I settlement (c. 1200 BC onward), under which a 14th-century deposit would be Canaanite. With the original excavator reading the deposit as Canaanite and the current team arguing Israelite — the Armstrong Institute's own interview with the excavators is titled 'Shiloh Sacrifices: Canaanite or Israelite?' — the question remains genuinely open.",
+                "steelman": "The new radiocarbon dates genuinely support a 14th–13th-century BC date for the deposit, which fits the biblical timeframe for Israelite worship at Shiloh on the early-Exodus chronology, and the deposit's clean animals and lack of iconography give the team substantive reasons to prefer an Israelite reading over a typical Canaanite one.",
+                "sources": [
+                  {
+                    "title": "J. Moore, J. McClinton & S. Stripling, 'The Shiloh Favissa: Israel's Only Levitically Sanctioned Cultic Deposit' (2026)",
+                    "url": "https://biblearchaeology.org/wp-content/uploads/2026/07/The-Shiloh-Favissa-Israels-Only-Levitically-Sanctioned-Cultic-Deposit.pdf",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "'Shiloh Area D Ritual Deposits — Jordan McClinton' (conference summary)",
+                    "url": "https://conference.hebrew.edu.rs/news/shiloh-area-d-ritual-deposits-favissa-jordan-mcclinton/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "'Shiloh Sacrifices: Canaanite or Israelite?' (Armstrong Institute)",
+                    "url": "https://armstronginstitute.org/1242-shiloh-sacrifices-canaanite-or-israelite",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "B. Windle, 'Episode 67 – Digging In A Sacred Bone Deposit (Guest: Jordan McClinton)' (Associates for Biblical Research)",
+                    "url": "https://biblearchaeology.org/digging-for-truth/podcasts/episode-67-digging-in-a-sacred-bone-deposit-guest-jordan-mcclinton-2/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top 10 Biblical Archaeology Discoveries Of 2026 | Digging for Truth | Gan Jing World",
+                    "url": "https://www.ganjingworld.com/video/1j3koj0ffsm2ttk2R0uTz6e1R1ne1c",
+                    "origin": "web"
+                  }
+                ],
+                "confidence": 0.7,
+                "model": "z-ai/glm-5.3"
+              },
+              "contested": true
+            },
+            {
+              "id": "c018",
+              "speaker": "Bryan Windle",
+              "quote": "And so archaeologists excavating at the Gavadi parking lot excavation, which is one of the most important excavations in Jerusalem, recently discovered charred wooden beams from the Babylonian destruction of King Nebuchadnezzar. And in 587, 586, these beams were likely part of a roof that had collapsed.",
+              "claim": "Excavators at the Gavadi parking lot in Jerusalem recently found charred wooden beams from Nebuchadnezzar's Babylonian destruction, dated to 587/586 BCE and likely part of a collapsed roof.",
+              "kind": "historical",
+              "argumentRole": "Supports the identification of the Jerusalem discovery as evidence of the Babylonian destruction and its ranking as number one.",
+              "start": 1485060,
+              "end": 1507230,
+              "timing": "word",
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Charred beams from Jerusalem's 586 BCE destruction confirmed",
+                "explanation": "The Israel Antiquities Authority and Tel Aviv University announced in July 2026 that burnt wooden beams were found at the Givati Parking Lot in the City of David. Excavators say they were the roof of an inner courtyard in a First Temple-period building, preserved when melted wall plaster sealed them.",
+                "note": "IAA and Tel Aviv University excavators reported charred roof beams at the Givati Parking Lot, dating to the Babylonian destruction of 586 BCE.",
+                "detail": "The claim matches the official announcement. In July 2026 the Israel Antiquities Authority and Tel Aviv University reported that massive charred wooden beams had been uncovered at the Givati Parking Lot excavation in the City of David, within the Jerusalem Walls National Park. Excavation director Efrat Bocher said the beams appear to have served as the roof of an inner courtyard in a First Temple-period building and collapsed onto the floor during the destruction; plaster cladding melted in the fire and sealed the charred wood, which is why it survived roughly 2,600 years. The destruction is dated to the Babylonian campaign of 587/586 BCE. This is the second set of beams found in the same building (the first, in its southern part, was identified as sycamore, with some conifer now also reported). One nuance worth keeping straight: radiocarbon work on the earlier beams indicated the trees were felled around 680 BCE, i.e. the wood predates the building's destruction and may relate to a renovation — that concerns when the beams were cut, not the date of the destruction the claim cites. The only error in the quote is the spelling \"Gavadi\" for Givati.",
+                "steelman": "Every element — the site, the find, the agency, the 587/586 BCE date and the collapsed-roof interpretation — is stated correctly and in line with the excavators' own statements.",
+                "confidence": 0.95,
+                "sources": [
+                  {
+                    "title": "Israel Antiquities Authority — Burnt Wooden Beams from the Destruction of Jerusalem during the First Temple Period Discovered in the City of David",
+                    "url": "https://www.iaa.org.il/en/page_news/page/%D7%A7%D7%95%D7%A8%D7%95%D7%AA-%D7%A2%D7%A5-%D7%A9%D7%A8%D7%95%D7%A4%D7%95%D7%AA-%D7%9E%D7%97%D7%95%D7%A8%D7%91%D7%9F-%D7%94%D7%91%D7%99%D7%AA-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%94%D7%AA%D7%92%D7%9C%D7%95-%D7%91%D7%A2%D7%99%D7%A8-%D7%93%D7%95%D7%93",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Tel Aviv University — Burnt Wooden Beams Discovered in Jerusalem Shed New Light on the First Temple's Destruction",
+                    "url": "https://english.tau.ac.il/research/burnt-wooden-beams-discovered",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Haaretz — Archaeologists Reveal More Massive, Charred Beams From Babylonian Attack on Ancient Jerusalem",
+                    "url": "https://www.haaretz.com/archaeology/2026-07-20/ty-article-magazine/archaeologists-reveal-more-massive-beams-from-babylonian-attack-on-ancient-jlem/0000019f-7ff5-d316-a9df-7fffa7c10000",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Associates for Biblical Research — Burnt Wooden Beams From Babylonian Destruction Discovered In Jerusalem",
+                    "url": "https://biblearchaeology.org/burnt-wooden-beams-from-babylonian-destruction-discovered-in-jerusalem/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top Three Reports in Biblical Archaeology – July 2026 – Bible Archaeology Report",
+                    "url": "https://biblearchaeologyreport.com/2026/07/30/top-three-reports-in-biblical-archaeology-july-2026/",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            },
+            {
+              "id": "c019",
+              "speaker": "Bryan Windle",
+              "quote": "And then with the fire, the conflagration, conflagration that happened, it covered the beams with the, the plaster from the walls that melted. And that's likely what preserved these wooden beams so well.",
+              "claim": "During the conflagration, melted wall plaster covered the wooden beams and likely preserved them exceptionally well.",
+              "kind": "scientific",
+              "argumentRole": "Explains the beams' preservation and supports their association with the destruction layer.",
+              "start": 1507230,
+              "end": 1520590,
+              "timing": "word",
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "Melted plaster likely sealed and preserved burnt Jerusalem beams",
+                "explanation": "The Israel Antiquities Authority says the beams likely formed an inner courtyard roof, collapsed in the fire, and were covered by wall plaster melted by the blaze, which enabled their rare preservation.",
+                "note": "Israel Antiquities Authority archaeologists say collapsed beams were sealed by wall plaster melted in the fire, enabling their rare preservation.",
+                "detail": "The claim closely follows the Israel Antiquities Authority's announcement about charred wooden beams found at the Givati Parking Lot in the City of David. Excavation director Efrat Bocher said the beams appear to have served as the roof of an inner courtyard in a First Temple-period building, collapsed onto the floor during the destruction, and were covered by plaster cladding melted by the fire. The IAA says this plaster seal ultimately enabled the beams' exceptional preservation. The Times of Israel reports the same explanation, attributing it to Bocher. The speaker's wording (\"likely\") matches the excavators' cautious interpretation rather than overstating it. See [iaa.org.il](https://www.iaa.org.il/en/page_news/page/%D7%A7%D7%95%D7%A8%D7%95%D7%AA-%D7%A2%D7%A5-%D7%A9%D7%A8%D7%95%D7%A4%D7%95%D7%AA-%D7%9E%D7%97%D7%95%D7%A8%D7%91%D7%9F-%D7%94%D7%91%D7%99%D7%AA-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%94%D7%AA%D7%92%D7%9C%D7%95-%D7%91%D7%A2%D7%99%D7%A8-%D7%93%D7%95%D7%93) and [timesofisrael.com](https://www.timesofisrael.com/rare-well-preserved-iron-age-wood-offers-evidence-of-first-temples-destruction-in-jerusalem/).",
+                "steelman": "The speaker accurately summarizes the excavators' announced explanation while appropriately qualifying it as \"likely.\"",
+                "confidence": 0.98,
+                "sources": [
+                  {
+                    "title": "Israel Antiquities Authority: Burnt Wooden Beams from the Destruction of Jerusalem during the First Temple Period Discovered in the City of David",
+                    "url": "https://www.iaa.org.il/en/page_news/page/%D7%A7%D7%95%D7%A8%D7%95%D7%AA-%D7%A2%D7%A5-%D7%A9%D7%A8%D7%95%D7%A4%D7%95%D7%AA-%D7%9E%D7%97%D7%95%D7%A8%D7%91%D7%9F-%D7%94%D7%91%D7%99%D7%AA-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%94%D7%AA%D7%92%D7%9C%D7%95-%D7%91%D7%A2%D7%99%D7%A8-%D7%93%D7%95%D7%93",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "The Times of Israel: Rare well-preserved Iron Age wood said to offer evidence of First Temple’s destruction",
+                    "url": "https://www.timesofisrael.com/rare-well-preserved-iron-age-wood-offers-evidence-of-first-temples-destruction-in-jerusalem/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Burnt Wooden Beams From Babylonian Destruction Discovered In Jerusalem | Associates For Biblical Research",
+                    "url": "https://biblearchaeology.org/burnt-wooden-beams-from-babylonian-destruction-discovered-in-jerusalem/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top Three Reports in Biblical Archaeology – July 2026 – Bible Archaeology Report",
+                    "url": "https://biblearchaeologyreport.com/2026/07/30/top-three-reports-in-biblical-archaeology-july-2026/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top 10 Biblical Archaeology Discoveries of 2026 | Digging for Truth - Zolotube.com",
+                    "url": "https://zolotube.com/watch?v=WX88M1oET8g",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            },
+            {
+              "id": "c020",
+              "speaker": "Bryan Windle",
+              "quote": "Now, given, as I've said, that the Babylonian destruction was so important and pivotal in Israel's history, in Judah's history, given that this event is recorded in the books of second Kings, second Chronicles, it's mentioned in Psalms and Jeremiah and Daniel and Ezekiel.",
+              "claim": "The Babylonian destruction is recorded in 2 Kings and 2 Chronicles and mentioned in Psalms, Jeremiah, Daniel, and Ezekiel.",
+              "kind": "textual",
+              "argumentRole": "Supports the claim that the destruction was pivotal and therefore justifies ranking the Jerusalem discovery first.",
+              "start": 1540230,
+              "end": 1558470,
+              "timing": "word",
+              "check": {
+                "verdict": "supported",
+                "fallacies": [],
+                "headline": "All six books do reference Jerusalem's Babylonian fall",
+                "explanation": "2 Kings 24–25 and 2 Chronicles 36 narrate the fall; Psalms 74, 79 and 137 lament it; Jeremiah 39/52, Ezekiel 24/33 and Daniel 9:2, 17–18 refer to the destruction or the resulting desolation.",
+                "note": "2 Kings and 2 Chronicles narrate Jerusalem's fall; Psalms, Jeremiah, Ezekiel and Daniel 9 all refer to the destruction or desolation.",
+                "detail": "The claim is a broad survey of biblical references and holds up. 2 Kings 24–25 and 2 Chronicles 36 describe Nebuchadnezzar's siege, the burning of the temple and the exile. Psalm 137 mourns the exile and asks God to remember Jerusalem's fall, while Psalms 74 and 79 lament the defiling of the temple. Jeremiah 39 and 52 narrate the capture of Jerusalem and the destruction of the city and temple; Ezekiel 24 and 33 refer to the siege and the fallen city. Daniel 9:2 explicitly cites Jeremiah's prophecy of seventy years for the devastation of Jerusalem, and 9:17–18 prays for the desolate sanctuary and city. Daniel's second-century dating, accepted by mainstream scholarship, does not affect the point: the book still refers back to the Babylonian destruction. The only mild nuance is that Daniel and some Psalms refer to the destruction and its aftermath rather than narrating it, but the speaker's wording ('mentioned in') covers that.",
+                "steelman": "The statement is a plain, accurate summary of which biblical books refer to the Babylonian destruction of Jerusalem.",
+                "confidence": 0.82,
+                "sources": [
+                  {
+                    "title": "2 Kings 25 (NRSVue) — Bible Gateway",
+                    "url": "https://www.biblegateway.com/passage/?search=2%20Kings%2025&version=NRSVUE",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "2 Chronicles 36 (NRSVue) — Bible Gateway",
+                    "url": "https://www.biblegateway.com/passage/?search=2%20Chronicles%2036&version=NRSVUE",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Psalm 137 (NRSVue) — Bible Gateway",
+                    "url": "https://www.biblegateway.com/passage/?search=Psalm%20137&version=NRSVUE",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Jeremiah 52 (NRSVue) — Bible Gateway",
+                    "url": "https://www.biblegateway.com/passage/?search=Jeremiah%2052&version=NRSVUE",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Ezekiel 24 (NRSVue) — Bible Gateway",
+                    "url": "https://www.biblegateway.com/passage/?search=Ezekiel%2024&version=NRSVUE",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Daniel 9 (NRSVue) — Bible Gateway",
+                    "url": "https://www.biblegateway.com/passage/?search=Daniel%209&version=NRSVUE",
+                    "origin": "model"
+                  },
+                  {
+                    "title": "Digging For Truth-Episode 82: Top Ten Discoveries Of 2019 In Biblical Archaeology (Part Two) | Associates For Biblical Research",
+                    "url": "https://biblearchaeology.org/digging-for-truth/videos/digging-for-truth-episode-82-top-ten-discoveries-of-2019-in-biblical-archaeology-part-two/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Top Ten Discoveries Related to the Book of Jeremiah – Bible Archaeology Report",
+                    "url": "https://biblearchaeologyreport.com/2024/09/27/top-ten-discoveries-related-to-the-book-of-jeremiah/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Jeremiah: The Top Ten Archaeological Discoveries | Digging for Truth Episode 256 - Zolotube.com",
+                    "url": "https://zolotube.com/watch?v=qLTliMT5oc8",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "Digging For Truth Episode 128: King Nebuchadnezzar | Associates For Biblical Research",
+                    "url": "https://biblearchaeology.org/digging-for-truth/videos/digging-for-truth-episode-128-king-nebuchadnezzar/",
+                    "origin": "web"
+                  },
+                  {
+                    "title": "The conquests of Jerusalem 597 BCE and 587 BCE in history and in biblical interpretation (2 Kings 24–25)",
+                    "url": "https://www.zora.uzh.ch/server/api/core/bitstreams/ec56b7aa-51ef-49aa-870d-db78dc11e040/content",
+                    "origin": "web"
+                  }
+                ],
+                "model": "deepseek/deepseek-v4.1-flash-1214"
+              },
+              "flagged": false,
+              "review": { "status": "pending" }
+            }
+          ]
+        }
+      }
+    </script>
+    <script>
+      const {
+        metadata,
+        speakers,
+        claims: file,
+      } = JSON.parse(document.getElementById("data").textContent);
+      const storeKey = "claim-check-review:" + metadata.videoId;
+      const saved = JSON.parse(localStorage.getItem(storeKey) || "{}");
+      for (const c of file.claims) if (saved[c.id]) c.review = saved[c.id];
+
+      const LABEL = {
+        false: "False",
+        "contrary-to-consensus": "Against consensus",
+        misleading: "Misleading",
+        disputed: "Disputed",
+        supported: "Supported",
+        "not-checkable": "Not checkable",
+      };
+      const $ = s => document.querySelector(s);
+      const esc = t =>
+        String(t ?? "").replace(
+          /[&<>"]/g,
+          ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch],
+        );
+      const clock = ms => {
+        const t = Math.floor(ms / 1000),
+          h = Math.floor(t / 3600),
+          m = Math.floor((t % 3600) / 60),
+          s = t % 60;
+        return (
+          (h ? h + ":" + String(m).padStart(2, "0") : m) +
+          ":" +
+          String(s).padStart(2, "0")
+        );
+      };
+      const headline = c => c.review.headline || c.check?.headline || c.claim;
+      const explanation = c =>
+        c.review.explanation || c.check?.explanation || "";
+      function kindClass(c) {
+        const v = c.check?.verdict;
+        if (
+          [
+            "false",
+            "contrary-to-consensus",
+            "misleading",
+            "disputed",
+            "supported",
+          ].includes(v)
+        )
+          return v;
+        return c.check?.fallacies?.length ? "fallacy" : "none";
+      }
+      function tags(c) {
+        const out = [];
+        const v = c.check?.verdict;
+        if (v && v !== "not-checkable")
+          out.push('<span class="tag t-' + v + '">' + LABEL[v] + "</span>");
+        for (const f of c.check?.fallacies || [])
+          out.push('<span class="tag t-fallacy">' + esc(f.name) + "</span>");
+        if (c.contested)
+          out.push('<span class="tag t-contested">Contested</span>');
+        else if (c.verification)
+          out.push('<span class="tag t-verified">2nd check agrees</span>');
+        return out.join("");
+      }
+      function sourcesHtml(c) {
+        const s = (c.check?.sources || []).filter(x => x.url).slice(0, 3);
+        if (!s.length) return "";
+        return (
+          '<div class="src">Sources: ' +
+          s
+            .map(
+              x =>
+                '<a href="' +
+                esc(x.url) +
+                '" target="_blank" rel="noopener">' +
+                esc(x.title.slice(0, 60)) +
+                "</a>",
+            )
+            .join(" · ") +
+          "</div>"
+        );
+      }
+
+      $("#title").textContent = "Claim Check: " + metadata.title;
+      const apologists = speakers.speakers
+        .filter(s => speakers.apologistLabels.includes(s.label))
+        .map(s => s.name)
+        .join(", ");
+      $("#meta").textContent =
+        metadata.channel +
+        " · claims by " +
+        apologists +
+        " · generated " +
+        file.generatedAt.slice(0, 10);
+
+      // Player
+      let player,
+        playerReady = false;
+      window.onYouTubeIframeAPIReady = () => {
+        player = new YT.Player("player", {
+          videoId: metadata.videoId,
+          playerVars: { rel: 0, modestbranding: 1 },
+          events: {
+            onReady: () => {
+              playerReady = true;
+            },
+          },
+        });
+      };
+      const api = document.createElement("script");
+      api.src = "https://www.youtube.com/iframe_api";
+      document.head.append(api);
+      function seek(ms) {
+        if (playerReady) {
+          player.seekTo(Math.max(0, ms / 1000 - 2), true);
+          player.playVideo();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Sidebar: a card stays up from the claim's start for at least 12 s.
+      const HOLD = 12000;
+      let shown = "";
+      function tick() {
+        if (!playerReady || typeof player.getCurrentTime !== "function") return;
+        const now = player.getCurrentTime() * 1000;
+        const approvedOnly = $("#sidebarApproved").checked;
+        const active = file.claims
+          .filter(
+            c =>
+              c.flagged &&
+              c.review.status !== "rejected" &&
+              (!approvedOnly || c.review.status === "approved") &&
+              now >= c.start &&
+              now <= Math.max(c.end, c.start + HOLD),
+          )
+          .slice(-3);
+        const key = active.map(c => c.id).join();
+        if (key === shown) return;
+        shown = key;
+        $("#sidebar").innerHTML = active.length
+          ? active
+              .map(
+                c =>
+                  '<div class="card v-' +
+                  kindClass(c) +
+                  '"><div class="tags">' +
+                  tags(c) +
+                  "</div><h3>" +
+                  esc(headline(c)) +
+                  '</h3><p class="quote">“' +
+                  esc(c.quote) +
+                  "” — " +
+                  esc(c.speaker) +
+                  "</p><p>" +
+                  esc(explanation(c)) +
+                  "</p>" +
+                  sourcesHtml(c) +
+                  "</div>",
+              )
+              .join("")
+          : '<div class="empty">Cards appear here as claims are made.</div>';
+        document.querySelectorAll(".row").forEach(r =>
+          r.classList.toggle(
+            "active",
+            active.some(c => c.id === r.dataset.id),
+          ),
+        );
+      }
+      setInterval(tick, 250);
+
+      // List and review
+      function save() {
+        const out = {};
+        for (const c of file.claims)
+          if (
+            c.review.status !== "pending" ||
+            c.review.headline ||
+            c.review.explanation ||
+            c.review.note
+          )
+            out[c.id] = c.review;
+        localStorage.setItem(storeKey, JSON.stringify(out));
+      }
+      function renderList() {
+        const filter = $("#filter").value;
+        const items = file.claims.filter(
+          c =>
+            filter === "all" ||
+            (filter === "flagged"
+              ? c.flagged
+              : filter === "contested"
+                ? c.contested
+                : c.review.status === "approved"),
+        );
+        const flagged = file.claims.filter(c => c.flagged);
+        $("#stats").textContent =
+          file.claims.length +
+          " claims · " +
+          flagged.length +
+          " flagged · " +
+          flagged.filter(c => c.review.status === "approved").length +
+          " approved · " +
+          flagged.filter(c => c.review.status === "pending").length +
+          " pending";
+        $("#list").innerHTML = items
+          .map(c => {
+            const ch = c.check;
+            const fallacies = (ch?.fallacies || [])
+              .map(
+                f =>
+                  "<p><b>" +
+                  esc(f.name) +
+                  ":</b> " +
+                  esc(f.explanation) +
+                  "</p>",
+              )
+              .join("");
+            const sources = (ch?.sources || [])
+              .map(
+                s =>
+                  "<li>" +
+                  (s.url
+                    ? '<a href="' +
+                      esc(s.url) +
+                      '" target="_blank" rel="noopener">' +
+                      esc(s.title) +
+                      "</a>"
+                    : esc(s.title)) +
+                  " <span class=note>(" +
+                  s.origin +
+                  ")</span></li>",
+              )
+              .join("");
+            return (
+              '<div class="row" data-id="' +
+              c.id +
+              '">' +
+              '<div class="time" data-seek="' +
+              c.start +
+              '">' +
+              clock(c.start) +
+              (c.timing === "turn" ? " ≈" : "") +
+              "</div>" +
+              "<div>" +
+              '<div class="tags">' +
+              tags(c) +
+              '<span class="tag t-' +
+              c.review.status +
+              '">' +
+              c.review.status +
+              "</span>" +
+              (ch
+                ? '<span class="tag">conf ' +
+                  Math.round(ch.confidence * 100) +
+                  "%</span>"
+                : "") +
+              "</div>" +
+              "<h4>" +
+              esc(headline(c)) +
+              "</h4>" +
+              '<p class="claim">“' +
+              esc(c.quote) +
+              "” — " +
+              esc(c.speaker) +
+              "</p>" +
+              (ch
+                ? "<details><summary>" +
+                  esc(explanation(c)) +
+                  "</summary><p>" +
+                  esc(ch.detail) +
+                  "</p>" +
+                  fallacies +
+                  (ch.steelman
+                    ? "<p><b>Steelman:</b> " + esc(ch.steelman) + "</p>"
+                    : "") +
+                  (c.verification
+                    ? "<p><b>Second check (" +
+                      esc(c.verification.model || "") +
+                      "):</b> " +
+                      esc(
+                        LABEL[c.verification.verdict] || c.verification.verdict,
+                      ) +
+                      (c.verification.fallacies.length
+                        ? "; " +
+                          c.verification.fallacies
+                            .map(f => esc(f.name))
+                            .join(", ")
+                        : "") +
+                      " — " +
+                      esc(c.verification.explanation) +
+                      "</p>"
+                    : "") +
+                  "<p><b>Claim:</b> " +
+                  esc(c.claim) +
+                  " <span class=note>(" +
+                  c.kind +
+                  "; supports: " +
+                  esc(c.argumentRole) +
+                  ")</span></p><ul>" +
+                  sources +
+                  "</ul></details>"
+                : "<p class=note>Not checked.</p>") +
+              '<div class="edit"><input data-field="headline" placeholder="Card headline" value="' +
+              esc(headline(c)) +
+              '"><textarea data-field="explanation" rows="3" placeholder="Card text">' +
+              esc(explanation(c)) +
+              '</textarea><input data-field="note" placeholder="Review note (not shown on screen)" value="' +
+              esc(c.review.note) +
+              '"></div>' +
+              "</div>" +
+              '<div class="actions"><button data-act="approved">Approve</button><button data-act="rejected">Reject</button><button data-act="pending">Reset</button><button data-act="edit">Edit card text</button></div>' +
+              "</div>"
+            );
+          })
+          .join("");
+        shown = "";
+      }
+      $("#list").addEventListener("click", e => {
+        const t = e.target.closest("[data-seek],[data-act]");
+        if (!t) return;
+        if (t.dataset.seek) return seek(Number(t.dataset.seek));
+        const row = t.closest(".row");
+        const c = file.claims.find(x => x.id === row.dataset.id);
+        if (t.dataset.act === "edit") {
+          row.classList.toggle("editing");
+          return;
+        }
+        c.review = { ...c.review, status: t.dataset.act };
+        save();
+        renderList();
+      });
+      $("#list").addEventListener("change", e => {
+        const field = e.target.dataset.field;
+        if (!field) return;
+        const c = file.claims.find(
+          x => x.id === e.target.closest(".row").dataset.id,
+        );
+        c.review = { ...c.review, [field]: e.target.value.trim() || undefined };
+        save();
+      });
+      $("#filter").addEventListener("change", renderList);
+      $("#export").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(file, null, 2) + "\n"], {
+          type: "application/json",
+        });
+        const a = Object.assign(document.createElement("a"), {
+          href: URL.createObjectURL(blob),
+          download: "claims.json",
+        });
+        a.click();
+      });
+      renderList();
+    </script>
+  </body>
+</html>
